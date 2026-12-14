@@ -1,0 +1,53 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				interface StudentOperation {
+					execute()
+					undo()
+				}
+				class SplitStudentOperation {
+					-receiver: StudentModel
+					<<Create>> SplitStudentOperation(r : StudentModel)
+					execute()
+					undo()
+				}
+				class ClearStudentOperation {
+					-receiver: StudentModel
+					<<Create>> ClearStudentOperation(r : StudentModel)
+					execute()
+					undo()
+				}
+				class AddStudentOperation {
+					-receiver: StudentModel
+					<<Create>> AddStudentOperation(r : StudentModel)
+					execute()
+					undo()
+				}
+				class StudentModel {
+					exportStudent(id : SynthSchool_v1.8.java.lang.String)
+					save()
+				}
+				class StudentToolbar {
+					-history: SynthSchool_v1.8.java.util.Stack
+					run(c : StudentOperation)
+					undoLast()
+				}
+				StudentOperation <|.. SplitStudentOperation
+				StudentOperation <|.. ClearStudentOperation
+				StudentOperation <|.. AddStudentOperation
+				StudentModel "receiver" <-- SplitStudentOperation
+				StudentModel "receiver" <-- ClearStudentOperation
+				StudentModel "receiver" <-- AddStudentOperation
+				SynthSchool_v1.8.java.util.Stack "history" <-- StudentToolbar
+				TranscriptHelper <|-- BatchTranscriptHelper
+				ClassroomDao <|-- DailyClassroomDao
+				SplitStudentOperation "splitStudentOperation" <-- StudentHelper
+				EnrollmentListener "enrollmentListener" <-- StudentModel
+				ClassroomManager "INSTANCE" <-- ClassroomManager
+			}
+		}
+	}
+}
+@enduml

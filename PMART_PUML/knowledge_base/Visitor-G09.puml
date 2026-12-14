@@ -1,0 +1,76 @@
+@startuml
+'Design pattern Visitor
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: visitor
+				interface SectionAnalyzer {
+					visitPageNode(e : PageNode)
+					visitTableNode(e : TableNode)
+					visitCommentNode(e : CommentNode)
+					visitOutlineNode(e : OutlineNode)
+				}
+				'DP role: element
+				abstract class SectionNode {
+					accept(v : SectionAnalyzer)
+				}
+				'DP role: concreteVisitor
+				class ValidateSectionAnalyzer {
+					-result: SynthDocs_v0.9.java.lang.String
+					visitPageNode(e : PageNode)
+					visitTableNode(e : TableNode)
+					visitCommentNode(e : CommentNode)
+					visitOutlineNode(e : OutlineNode)
+				}
+				'DP role: concreteVisitor
+				class ExportSectionAnalyzer {
+					-result: SynthDocs_v0.9.java.lang.String
+					visitPageNode(e : PageNode)
+					visitTableNode(e : TableNode)
+					visitCommentNode(e : CommentNode)
+					visitOutlineNode(e : OutlineNode)
+				}
+				'DP role: concreteVisitor
+				class CountSectionAnalyzer {
+					-result: SynthDocs_v0.9.java.lang.String
+					visitPageNode(e : PageNode)
+					visitTableNode(e : TableNode)
+					visitCommentNode(e : CommentNode)
+					visitOutlineNode(e : OutlineNode)
+				}
+				'DP role: concreteElement
+				class PageNode {
+					accept(v : SectionAnalyzer)
+					getTable(): SynthDocs_v0.9.java.lang.Object
+				}
+				'DP role: concreteElement
+				class TableNode {
+					accept(v : SectionAnalyzer)
+					getRevision(): SynthDocs_v0.9.java.lang.Object
+				}
+				'DP role: concreteElement
+				class CommentNode {
+					accept(v : SectionAnalyzer)
+					getDocument(): SynthDocs_v0.9.java.lang.Object
+				}
+				'DP role: concreteElement
+				class OutlineNode {
+					accept(v : SectionAnalyzer)
+					getPage(): SynthDocs_v0.9.java.lang.Object
+				}
+				SectionAnalyzer <|.. ValidateSectionAnalyzer
+				SectionAnalyzer <|.. ExportSectionAnalyzer
+				SectionAnalyzer <|.. CountSectionAnalyzer
+				SectionNode <|-- PageNode
+				SectionNode <|-- TableNode
+				SectionNode <|-- CommentNode
+				SectionNode <|-- OutlineNode
+				SynthDocs_v0.9.java.lang.String "result" <-- ValidateSectionAnalyzer
+				SynthDocs_v0.9.java.lang.String "result" <-- ExportSectionAnalyzer
+				SynthDocs_v0.9.java.lang.String "result" <-- CountSectionAnalyzer
+			}
+		}
+	}
+}
+@enduml

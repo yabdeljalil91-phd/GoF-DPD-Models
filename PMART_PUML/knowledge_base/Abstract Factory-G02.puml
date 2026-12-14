@@ -1,0 +1,99 @@
+@startuml
+'Design pattern Abstract Factory
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: abstractFactory
+				interface RouteToolkit {
+					createPacket(): PacketView
+					createPeer(): PeerView
+				}
+				'DP role: abstractProduct
+				interface PacketView {
+					publish()
+					getPacket(): SynthNet_v1.3.java.lang.Object
+				}
+				'DP role: abstractProduct
+				interface PeerView {
+					publish()
+					getPeer(): SynthNet_v1.3.java.lang.Object
+				}
+				'DP role: concreteFactory
+				class NativeRouteToolkit {
+					<<Create>> NativeRouteToolkit()
+					createPacket(): PacketView
+					createPeer(): PeerView
+				}
+				'DP role: product
+				class NativePacketView {
+					<<Create>> NativePacketView()
+					prepare()
+					getPacket(): SynthNet_v1.3.java.lang.Object
+				}
+				'DP role: product
+				class NativePeerView {
+					<<Create>> NativePeerView()
+					resolve()
+					getPeer(): SynthNet_v1.3.java.lang.Object
+					-logEvent(msg : SynthNet_v1.3.java.lang.String)
+				}
+				'DP role: concreteFactory
+				class AdvancedRouteToolkit {
+					<<Create>> AdvancedRouteToolkit()
+					createPacket(): PacketView
+					createPeer(): PeerView
+				}
+				'DP role: product
+				class AdvancedPacketView {
+					<<Create>> AdvancedPacketView()
+					submit()
+					getPacket(): SynthNet_v1.3.java.lang.Object
+					-logEvent(msg : SynthNet_v1.3.java.lang.String)
+				}
+				'DP role: product
+				class AdvancedPeerView {
+					<<Create>> AdvancedPeerView()
+					validate()
+					getPeer(): SynthNet_v1.3.java.lang.Object
+				}
+				'DP role: concreteFactory
+				class FastRouteToolkit {
+					<<Create>> FastRouteToolkit()
+					createPacket(): PacketView
+					createPeer(): PeerView
+				}
+				'DP role: product
+				class FastPacketView {
+					<<Create>> FastPacketView()
+					submit()
+					getPacket(): SynthNet_v1.3.java.lang.Object
+				}
+				'DP role: product
+				class FastPeerView {
+					<<Create>> FastPeerView()
+					refresh()
+					getPeer(): SynthNet_v1.3.java.lang.Object
+					getPacketCount(): JavaPrimitiveTypes.int
+				}
+				'DP role: client
+				class SessionScreen {
+					-factory: RouteToolkit
+					<<Create>> SessionScreen(factory : RouteToolkit)
+					build(): PacketView
+				}
+				RouteToolkit <|.. NativeRouteToolkit
+				PacketView <|.. NativePacketView
+				PeerView <|.. NativePeerView
+				RouteToolkit <|.. AdvancedRouteToolkit
+				PacketView <|.. AdvancedPacketView
+				PeerView <|.. AdvancedPeerView
+				RouteToolkit <|.. FastRouteToolkit
+				PacketView <|.. FastPacketView
+				PeerView <|.. FastPeerView
+				RouteToolkit "factory" <-- SessionScreen
+			}
+		}
+	}
+}
+@enduml

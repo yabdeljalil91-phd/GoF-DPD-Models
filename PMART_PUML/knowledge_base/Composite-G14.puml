@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Composite
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: component
+				interface ReactionElement {
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthChat_v0.7.java.lang.String
+				}
+				'DP role: leaf
+				class PostLeaf {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthChat_v0.7.java.lang.String
+				}
+				'DP role: leaf
+				class Thread {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthChat_v0.7.java.lang.String
+				}
+				'DP role: composite
+				class ReactionComposite {
+					-children: SynthChat_v0.7.java.util.ArrayList
+					add(c : ReactionElement)
+					remove(c : ReactionElement)
+					getChild(i : JavaPrimitiveTypes.int): ReactionElement
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthChat_v0.7.java.lang.String
+				}
+				ReactionElement <|.. PostLeaf
+				ReactionElement <|.. Thread
+				ReactionElement <|.. ReactionComposite
+				JavaPrimitiveTypes.int "value" <-- PostLeaf
+				JavaPrimitiveTypes.int "value" <-- Thread
+				SynthChat_v0.7.java.util.ArrayList "children" <-- ReactionComposite
+			}
+		}
+	}
+}
+@enduml

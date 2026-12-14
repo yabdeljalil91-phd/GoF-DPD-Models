@@ -1,0 +1,39 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				interface PlayerLoader {
+					getPlayer(id : SynthGame_v0.5.java.lang.String): SynthGame_v0.5.java.lang.Object
+					update()
+				}
+				class DatabasePlayerLoader {
+					<<Create>> DatabasePlayerLoader()
+					getPlayer(id : SynthGame_v0.5.java.lang.String): SynthGame_v0.5.java.lang.Object
+					update()
+					isValid(): JavaPrimitiveTypes.boolean
+				}
+				class LazyPlayerLoaderStub {
+					-real: DatabasePlayerLoader
+					-loaded: JavaPrimitiveTypes.boolean
+					getPlayer(id : SynthGame_v0.5.java.lang.String): SynthGame_v0.5.java.lang.Object
+					update()
+				}
+				class PlayerViewer {
+					-service: PlayerLoader
+					show()
+				}
+				PlayerLoader <|.. DatabasePlayerLoader
+				PlayerLoader <|.. LazyPlayerLoaderStub
+				DatabasePlayerLoader "real" <-- LazyPlayerLoaderStub
+				JavaPrimitiveTypes.boolean "loaded" <-- LazyPlayerLoaderStub
+				PlayerLoader "service" <-- PlayerViewer
+				EnemyLogger "enemyLogger" <-- DatabasePlayerLoader
+				PlayerLoader "playerLoader" <-- ScoreListener
+				PlayerViewer "playerViewer" <-- ArenaPanel
+				SpriteListener "spriteListener" <-- PlayerLoader
+			}
+		}
+	}
+}
+@enduml

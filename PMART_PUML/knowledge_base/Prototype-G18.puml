@@ -1,0 +1,52 @@
+@startuml
+'Design pattern Prototype
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: prototype
+				interface BranchTemplate {
+					clone(): SynthLibrary_v3.1.java.lang.Object
+					import()
+				}
+				'DP role: concretePrototype
+				class SimpleBranchTemplate {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> SimpleBranchTemplate(other : SimpleBranchTemplate)
+					clone(): SynthLibrary_v3.1.java.lang.Object
+					update()
+				}
+				'DP role: concretePrototype
+				class FastBranchTemplate {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> FastBranchTemplate(other : FastBranchTemplate)
+					clone(): SynthLibrary_v3.1.java.lang.Object
+					import()
+				}
+				'DP role: concretePrototype
+				class PortableBranchTemplate {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> PortableBranchTemplate(other : PortableBranchTemplate)
+					clone(): SynthLibrary_v3.1.java.lang.Object
+					resolve()
+				}
+				'DP role: client
+				class BranchPalette {
+					-prototypes: SynthLibrary_v3.1.java.util.HashMap
+					register(key : SynthLibrary_v3.1.java.lang.String, p : BranchTemplate)
+					create(key : SynthLibrary_v3.1.java.lang.String): BranchTemplate
+				}
+				SynthLibrary_v3.1.java.lang.Cloneable <|-- BranchTemplate
+				BranchTemplate <|.. SimpleBranchTemplate
+				BranchTemplate <|.. FastBranchTemplate
+				BranchTemplate <|.. PortableBranchTemplate
+				JavaPrimitiveTypes.int "weight" <-- SimpleBranchTemplate
+				JavaPrimitiveTypes.int "level" <-- FastBranchTemplate
+				JavaPrimitiveTypes.int "weight" <-- PortableBranchTemplate
+				SynthLibrary_v3.1.java.util.HashMap "prototypes" <-- BranchPalette
+				BranchTemplate "defaultPrototype" <-- BranchPalette
+			}
+		}
+	}
+}
+@enduml

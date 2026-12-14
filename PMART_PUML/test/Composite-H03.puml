@@ -1,0 +1,49 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				abstract class StationComponent {
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthWeather_v0.3.java.lang.String
+				}
+				class SatelliteLeaf {
+					-value: JavaPrimitiveTypes.int
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthWeather_v0.3.java.lang.String
+				}
+				class StormItem {
+					-value: JavaPrimitiveTypes.int
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthWeather_v0.3.java.lang.String
+				}
+				class HumidityItem {
+					-value: JavaPrimitiveTypes.int
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthWeather_v0.3.java.lang.String
+				}
+				class StationGroup {
+					-children: SynthWeather_v0.3.java.util.ArrayList
+					add(c : StationComponent)
+					remove(c : StationComponent)
+					getChild(i : JavaPrimitiveTypes.int): StationComponent
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthWeather_v0.3.java.lang.String
+				}
+				StationComponent <|-- SatelliteLeaf
+				StationComponent <|-- StormItem
+				StationComponent <|-- HumidityItem
+				StationComponent <|-- StationGroup
+				JavaPrimitiveTypes.int "value" <-- SatelliteLeaf
+				JavaPrimitiveTypes.int "value" <-- StormItem
+				JavaPrimitiveTypes.int "value" <-- HumidityItem
+				SynthWeather_v0.3.java.util.ArrayList "children" <-- StationGroup
+				StationComponent "stationComponent" <-- BulletinListener
+				SatelliteLeaf "satelliteLeaf" <-- SamplePanel
+				StationComponent "stationComponent" <-- SampleListener
+				StationGroup "stationGroup" <-- RegionUtil
+			}
+		}
+	}
+}
+@enduml

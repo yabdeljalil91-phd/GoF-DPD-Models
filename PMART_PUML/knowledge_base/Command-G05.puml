@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Command
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: command
+				abstract class TrackCommand {
+					execute()
+				}
+				'DP role: concreteCommand
+				class CopyTrackCommand {
+					-receiver: TrackBuffer
+					<<Create>> CopyTrackCommand(r : TrackBuffer)
+					execute()
+				}
+				'DP role: concreteCommand
+				class AddTrackCommand {
+					-receiver: TrackBuffer
+					<<Create>> AddTrackCommand(r : TrackBuffer)
+					execute()
+				}
+				'DP role: receiver
+				class TrackBuffer {
+					mergeTrack(id : SynthMedia_v2.1.java.lang.String)
+					render()
+					-logEvent(msg : SynthMedia_v2.1.java.lang.String)
+				}
+				'DP role: invoker
+				class TrackQueue {
+					-pending: SynthMedia_v2.1.java.util.ArrayList
+					run(c : TrackCommand)
+				}
+				TrackCommand <|-- CopyTrackCommand
+				TrackCommand <|-- AddTrackCommand
+				TrackBuffer "receiver" <-- CopyTrackCommand
+				TrackBuffer "receiver" <-- AddTrackCommand
+				SynthMedia_v2.1.java.util.ArrayList "pending" <-- TrackQueue
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+'Design pattern Template Method
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: abstractClass
+				abstract class AbstractTicketGenerator {
+					<<Create>> AbstractTicketGenerator()
+					execute(input : SynthTravel_v2.4.java.lang.Object): JavaPrimitiveTypes.boolean
+					#prepare(input : SynthTravel_v2.4.java.lang.Object)
+					#format(input : SynthTravel_v2.4.java.lang.Object)
+					#transform(input : SynthTravel_v2.4.java.lang.Object)
+					#notify(input : SynthTravel_v2.4.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class WeightedTicketGenerator {
+					#notify(input : SynthTravel_v2.4.java.lang.Object)
+					#transform(input : SynthTravel_v2.4.java.lang.Object)
+					#format(input : SynthTravel_v2.4.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class AdvancedTicketGenerator {
+					#transform(input : SynthTravel_v2.4.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class BatchTicketGenerator {
+					#transform(input : SynthTravel_v2.4.java.lang.Object)
+					getId(): JavaPrimitiveTypes.long
+				}
+				AbstractTicketGenerator <|-- WeightedTicketGenerator
+				AbstractTicketGenerator <|-- AdvancedTicketGenerator
+				AbstractTicketGenerator <|-- BatchTicketGenerator
+			}
+		}
+	}
+}
+@enduml

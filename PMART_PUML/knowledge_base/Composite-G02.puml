@@ -1,0 +1,51 @@
+@startuml
+'Design pattern Composite
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: component
+				abstract class PayrollItem {
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthHR_v4.2.java.lang.String
+				}
+				'DP role: leaf
+				class Appraisal {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthHR_v4.2.java.lang.String
+				}
+				'DP role: leaf
+				class EmployeeItem {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthHR_v4.2.java.lang.String
+				}
+				'DP role: leaf
+				class TimesheetEntry {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthHR_v4.2.java.lang.String
+				}
+				'DP role: composite
+				class PayrollGroup {
+					-children: SynthHR_v4.2.java.util.ArrayList
+					add(c : PayrollItem)
+					remove(c : PayrollItem)
+					getChild(i : JavaPrimitiveTypes.int): PayrollItem
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthHR_v4.2.java.lang.String
+				}
+				PayrollItem <|-- Appraisal
+				PayrollItem <|-- EmployeeItem
+				PayrollItem <|-- TimesheetEntry
+				PayrollItem <|-- PayrollGroup
+				JavaPrimitiveTypes.int "value" <-- Appraisal
+				JavaPrimitiveTypes.int "value" <-- EmployeeItem
+				JavaPrimitiveTypes.int "value" <-- TimesheetEntry
+				SynthHR_v4.2.java.util.ArrayList "children" <-- PayrollGroup
+			}
+		}
+	}
+}
+@enduml

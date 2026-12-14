@@ -1,0 +1,58 @@
+@startuml
+'Design pattern Command
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: command
+				interface LoanCommand {
+					execute()
+				}
+				'DP role: concreteCommand
+				class CopyLoanCommand {
+					-receiver: LoanEngine
+					<<Create>> CopyLoanCommand(r : LoanEngine)
+					execute()
+				}
+				'DP role: concreteCommand
+				class RenameLoanCommand {
+					-receiver: LoanEngine
+					<<Create>> RenameLoanCommand(r : LoanEngine)
+					execute()
+				}
+				'DP role: concreteCommand
+				class RemoveLoanCommand {
+					-receiver: LoanEngine
+					<<Create>> RemoveLoanCommand(r : LoanEngine)
+					execute()
+				}
+				'DP role: concreteCommand
+				class MoveLoanCommand {
+					-receiver: LoanEngine
+					<<Create>> MoveLoanCommand(r : LoanEngine)
+					execute()
+				}
+				'DP role: receiver
+				class LoanEngine {
+					refreshLoan(id : SynthLibrary_v3.1.java.lang.String)
+					check()
+				}
+				'DP role: invoker
+				class LoanQueue {
+					-pending: SynthLibrary_v3.1.java.util.ArrayList
+					run(c : LoanCommand)
+				}
+				LoanCommand <|.. CopyLoanCommand
+				LoanCommand <|.. RenameLoanCommand
+				LoanCommand <|.. RemoveLoanCommand
+				LoanCommand <|.. MoveLoanCommand
+				LoanEngine "receiver" <-- CopyLoanCommand
+				LoanEngine "receiver" <-- RenameLoanCommand
+				LoanEngine "receiver" <-- RemoveLoanCommand
+				LoanEngine "receiver" <-- MoveLoanCommand
+				SynthLibrary_v3.1.java.util.ArrayList "pending" <-- LoanQueue
+			}
+		}
+	}
+}
+@enduml

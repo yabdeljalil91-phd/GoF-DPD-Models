@@ -1,0 +1,56 @@
+@startuml
+'Design pattern Visitor
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: visitor
+				interface TrackVisitor {
+					visitStreamItem(e : StreamItem)
+					visitLibraryItem(e : LibraryItem)
+				}
+				'DP role: element
+				interface TrackItem {
+					accept(v : TrackVisitor)
+				}
+				'DP role: concreteVisitor
+				class ExportTrackVisitor {
+					-result: SynthMedia_v2.1.java.lang.String
+					visitStreamItem(e : StreamItem)
+					visitLibraryItem(e : LibraryItem)
+				}
+				'DP role: concreteVisitor
+				class PrintTrackVisitor {
+					-result: SynthMedia_v2.1.java.lang.String
+					visitStreamItem(e : StreamItem)
+					visitLibraryItem(e : LibraryItem)
+				}
+				'DP role: concreteVisitor
+				class PriceTrackVisitor {
+					-result: SynthMedia_v2.1.java.lang.String
+					visitStreamItem(e : StreamItem)
+					visitLibraryItem(e : LibraryItem)
+				}
+				'DP role: concreteElement
+				class StreamItem {
+					accept(v : TrackVisitor)
+					getClip(): SynthMedia_v2.1.java.lang.Object
+				}
+				'DP role: concreteElement
+				class LibraryItem {
+					accept(v : TrackVisitor)
+					getPlaylist(): SynthMedia_v2.1.java.lang.Object
+				}
+				TrackVisitor <|.. ExportTrackVisitor
+				TrackVisitor <|.. PrintTrackVisitor
+				TrackVisitor <|.. PriceTrackVisitor
+				TrackItem <|.. StreamItem
+				TrackItem <|.. LibraryItem
+				SynthMedia_v2.1.java.lang.String "result" <-- ExportTrackVisitor
+				SynthMedia_v2.1.java.lang.String "result" <-- PrintTrackVisitor
+				SynthMedia_v2.1.java.lang.String "result" <-- PriceTrackVisitor
+			}
+		}
+	}
+}
+@enduml

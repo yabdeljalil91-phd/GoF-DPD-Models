@@ -1,0 +1,32 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				interface BufferReader {
+					scheduleBuffer(id : SynthIDE_v1.1.java.lang.String): SynthIDE_v1.1.java.lang.Object
+					publish()
+				}
+				class ExternalBufferClient {
+					invokeRaw(code : JavaPrimitiveTypes.int): SynthIDE_v1.1.java.lang.String
+					connect(host : SynthIDE_v1.1.java.lang.String)
+					setName(name : SynthIDE_v1.1.java.lang.String)
+				}
+				class ExternalBufferClientConnector {
+					<<Create>> ExternalBufferClientConnector()
+					scheduleBuffer(id : SynthIDE_v1.1.java.lang.String): SynthIDE_v1.1.java.lang.Object
+					publish()
+				}
+				class BufferController {
+					-target: BufferReader
+					run()
+				}
+				BufferReader <|.. ExternalBufferClientConnector
+				ExternalBufferClient <|-- ExternalBufferClientConnector
+				BufferReader "target" <-- BufferController
+				SnippetDao <|-- AdvancedSnippetDao
+			}
+		}
+	}
+}
+@enduml

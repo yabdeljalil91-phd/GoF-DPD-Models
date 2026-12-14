@@ -1,0 +1,33 @@
+@startuml
+'Design pattern Adapter
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: client
+				class TruckMonitor {
+					-listeners: SynthLogistics_v2.0.java.util.Vector
+					addTruckListener(l : TruckListener)
+					removeTruckListener(l : TruckListener)
+					#fireClosed()
+					-logError(msg : SynthLogistics_v2.0.java.lang.String)
+				}
+				'DP role: target
+				interface TruckListener {
+					truckClosed(e : TruckEvent)
+					truckMoved(e : TruckEvent)
+				}
+				'DP role: adapter
+				class TruckAdapter {
+					<<Create>> TruckAdapter()
+					truckClosed(e : TruckEvent)
+					truckMoved(e : TruckEvent)
+				}
+				SynthLogistics_v2.0.java.util.EventListener <|-- TruckListener
+				TruckListener <|.. TruckAdapter
+				SynthLogistics_v2.0.java.util.Vector "listeners" <-- TruckMonitor
+			}
+		}
+	}
+}
+@enduml

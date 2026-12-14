@@ -1,0 +1,66 @@
+@startuml
+'Design pattern Visitor
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: visitor
+				abstract class PassengerInspector {
+					visitFlightPart(e : FlightPart)
+					visitItineraryPart(e : ItineraryPart)
+					visitFarePart(e : FarePart)
+					visitHotelPart(e : HotelPart)
+				}
+				'DP role: element
+				interface PassengerPart {
+					accept(v : PassengerInspector)
+				}
+				'DP role: concreteVisitor
+				class CountPassengerInspector {
+					-result: SynthTravel_v2.4.java.lang.String
+					visitFlightPart(e : FlightPart)
+					visitItineraryPart(e : ItineraryPart)
+					visitFarePart(e : FarePart)
+					visitHotelPart(e : HotelPart)
+				}
+				'DP role: concreteVisitor
+				class IndexPassengerInspector {
+					-result: SynthTravel_v2.4.java.lang.String
+					visitFlightPart(e : FlightPart)
+					visitItineraryPart(e : ItineraryPart)
+					visitFarePart(e : FarePart)
+					visitHotelPart(e : HotelPart)
+				}
+				'DP role: concreteElement
+				class FlightPart {
+					accept(v : PassengerInspector)
+					getHotel(): SynthTravel_v2.4.java.lang.Object
+				}
+				'DP role: concreteElement
+				class ItineraryPart {
+					accept(v : PassengerInspector)
+					getItinerary(): SynthTravel_v2.4.java.lang.Object
+				}
+				'DP role: concreteElement
+				class FarePart {
+					accept(v : PassengerInspector)
+					getHotel(): SynthTravel_v2.4.java.lang.Object
+				}
+				'DP role: concreteElement
+				class HotelPart {
+					accept(v : PassengerInspector)
+					getLounge(): SynthTravel_v2.4.java.lang.Object
+				}
+				PassengerInspector <|-- CountPassengerInspector
+				PassengerInspector <|-- IndexPassengerInspector
+				PassengerPart <|.. FlightPart
+				PassengerPart <|.. ItineraryPart
+				PassengerPart <|.. FarePart
+				PassengerPart <|.. HotelPart
+				SynthTravel_v2.4.java.lang.String "result" <-- CountPassengerInspector
+				SynthTravel_v2.4.java.lang.String "result" <-- IndexPassengerInspector
+			}
+		}
+	}
+}
+@enduml

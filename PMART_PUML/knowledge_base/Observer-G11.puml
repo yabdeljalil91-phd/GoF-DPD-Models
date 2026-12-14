@@ -1,0 +1,39 @@
+@startuml
+'Design pattern Observer
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: observer
+				interface LoanObserver {
+					onChange(source : SynthLibrary_v3.1.java.lang.Object)
+				}
+				'DP role: subject
+				class LoanFeed {
+					-observers: SynthLibrary_v3.1.java.util.Vector
+					attach(o : LoanObserver)
+					detach(o : LoanObserver)
+					#notifyObservers()
+					setLoan(v : SynthLibrary_v3.1.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class LoanLog {
+					onChange(source : SynthLibrary_v3.1.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class LoanMailer {
+					onChange(source : SynthLibrary_v3.1.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class LoanChart {
+					onChange(source : SynthLibrary_v3.1.java.lang.Object)
+				}
+				LoanObserver <|.. LoanLog
+				LoanObserver <|.. LoanMailer
+				LoanObserver <|.. LoanChart
+				SynthLibrary_v3.1.java.util.Vector "observers" <-- LoanFeed
+			}
+		}
+	}
+}
+@enduml

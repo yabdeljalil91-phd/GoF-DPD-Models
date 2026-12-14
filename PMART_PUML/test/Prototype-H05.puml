@@ -1,0 +1,50 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				abstract class SampleItem {
+					clone(): SynthWeather_v0.3.java.lang.Object
+					submit()
+					#sampleId: JavaPrimitiveTypes.int
+				}
+				class DailySampleItem {
+					-size: JavaPrimitiveTypes.int
+					<<Create>> DailySampleItem(other : DailySampleItem)
+					clone(): SynthWeather_v0.3.java.lang.Object
+					update()
+				}
+				class SimpleSampleItem {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> SimpleSampleItem(other : SimpleSampleItem)
+					clone(): SynthWeather_v0.3.java.lang.Object
+					archive()
+				}
+				class PortableSampleItem {
+					-size: JavaPrimitiveTypes.int
+					<<Create>> PortableSampleItem(other : PortableSampleItem)
+					clone(): SynthWeather_v0.3.java.lang.Object
+					validate()
+				}
+				class SampleCatalog {
+					-prototypes: SynthWeather_v0.3.java.util.HashMap
+					register(key : SynthWeather_v0.3.java.lang.String, p : SampleItem)
+					create(key : SynthWeather_v0.3.java.lang.String): SampleItem
+				}
+				SynthWeather_v0.3.java.lang.Cloneable <|.. SampleItem
+				SampleItem <|-- DailySampleItem
+				SampleItem <|-- SimpleSampleItem
+				SampleItem <|-- PortableSampleItem
+				JavaPrimitiveTypes.int "sampleId" <-- SampleItem
+				JavaPrimitiveTypes.int "size" <-- DailySampleItem
+				JavaPrimitiveTypes.int "level" <-- SimpleSampleItem
+				JavaPrimitiveTypes.int "size" <-- PortableSampleItem
+				SynthWeather_v0.3.java.util.HashMap "prototypes" <-- SampleCatalog
+				SatelliteEvent "satelliteEvent" <-- SimpleSampleItem
+				StormPanel "stormPanel" <-- DailySampleItem
+				RadarLogger <|-- BasicRadarLogger
+			}
+		}
+	}
+}
+@enduml

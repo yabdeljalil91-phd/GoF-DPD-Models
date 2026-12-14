@@ -1,0 +1,34 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				interface BufferRepository {
+					getBuffer(id : SynthIDE_v1.1.java.lang.String): SynthIDE_v1.1.java.lang.Object
+					import()
+				}
+				class RealBufferRepository {
+					<<Create>> RealBufferRepository()
+					getBuffer(id : SynthIDE_v1.1.java.lang.String): SynthIDE_v1.1.java.lang.Object
+					import()
+					getBufferCount(): JavaPrimitiveTypes.int
+				}
+				class CachingBufferRepositoryHandle {
+					-real: BufferRepository
+					-cache: SynthIDE_v1.1.java.util.HashMap
+					getBuffer(id : SynthIDE_v1.1.java.lang.String): SynthIDE_v1.1.java.lang.Object
+					import()
+				}
+				BufferRepository <|.. RealBufferRepository
+				BufferRepository <|.. CachingBufferRepositoryHandle
+				BufferRepository "real" <-- CachingBufferRepositoryHandle
+				SynthIDE_v1.1.java.util.HashMap "cache" <-- CachingBufferRepositoryHandle
+				SnippetConfig <|-- AdvancedSnippetConfig
+				CachingBufferRepositoryHandle "cachingBufferRepositoryHandle" <-- PluginPanel
+				SnippetHelper "snippetHelper" <-- BufferRepository
+				SymbolRegistry "INSTANCE" <-- SymbolRegistry
+			}
+		}
+	}
+}
+@enduml

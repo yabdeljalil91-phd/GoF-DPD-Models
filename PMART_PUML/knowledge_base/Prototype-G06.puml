@@ -1,0 +1,44 @@
+@startuml
+'Design pattern Prototype
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: prototype
+				abstract class BotPrototype {
+					clone(): SynthChat_v0.7.java.lang.Object
+					render()
+					#botId: JavaPrimitiveTypes.int
+				}
+				'DP role: concretePrototype
+				class BatchBotPrototype {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> BatchBotPrototype(other : BatchBotPrototype)
+					clone(): SynthChat_v0.7.java.lang.Object
+					render()
+				}
+				'DP role: concretePrototype
+				class AdvancedBotPrototype {
+					-size: JavaPrimitiveTypes.int
+					<<Create>> AdvancedBotPrototype(other : AdvancedBotPrototype)
+					clone(): SynthChat_v0.7.java.lang.Object
+					apply()
+				}
+				'DP role: client
+				class BotSpawner {
+					-prototypes: SynthChat_v0.7.java.util.HashMap
+					register(key : SynthChat_v0.7.java.lang.String, p : BotPrototype)
+					create(key : SynthChat_v0.7.java.lang.String): BotPrototype
+				}
+				SynthChat_v0.7.java.lang.Cloneable <|.. BotPrototype
+				BotPrototype <|-- BatchBotPrototype
+				BotPrototype <|-- AdvancedBotPrototype
+				JavaPrimitiveTypes.int "botId" <-- BotPrototype
+				JavaPrimitiveTypes.int "weight" <-- BatchBotPrototype
+				JavaPrimitiveTypes.int "size" <-- AdvancedBotPrototype
+				SynthChat_v0.7.java.util.HashMap "prototypes" <-- BotSpawner
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+'Design pattern State
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: context
+				class LibraryWorkflow {
+					-current: LibraryMode
+					setMode(s : LibraryMode)
+					start()
+					resume()
+				}
+				'DP role: state
+				interface LibraryMode {
+					start(ctx : LibraryWorkflow)
+					resume(ctx : LibraryWorkflow)
+				}
+				'DP role: concreteState
+				class ActiveMode {
+					start(ctx : LibraryWorkflow)
+					resume(ctx : LibraryWorkflow)
+				}
+				'DP role: concreteState
+				class DraftMode {
+					start(ctx : LibraryWorkflow)
+					resume(ctx : LibraryWorkflow)
+				}
+				'DP role: concreteState
+				class IdleMode {
+					start(ctx : LibraryWorkflow)
+					resume(ctx : LibraryWorkflow)
+				}
+				LibraryMode <|.. ActiveMode
+				LibraryMode <|.. DraftMode
+				LibraryMode <|.. IdleMode
+				LibraryMode "current" <-- LibraryWorkflow
+			}
+		}
+	}
+}
+@enduml

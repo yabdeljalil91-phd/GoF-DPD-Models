@@ -1,0 +1,46 @@
+@startuml
+'Design pattern Observer
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: observer
+				interface SessionObserver {
+					update(source : SynthNet_v1.3.java.lang.Object)
+				}
+				'DP role: subject
+				abstract class SessionSubject {
+					-observers: SynthNet_v1.3.java.util.Vector
+					attach(o : SessionObserver)
+					detach(o : SessionObserver)
+					#notifyObservers()
+				}
+				'DP role: concreteSubject
+				class WeightedSessionSubject {
+					-state: SynthNet_v1.3.java.lang.Object
+					setSession(v : SynthNet_v1.3.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class SessionLog {
+					update(source : SynthNet_v1.3.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class SessionMailer {
+					update(source : SynthNet_v1.3.java.lang.Object)
+					isEnabled(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: concreteObserver
+				class SessionDashboard {
+					update(source : SynthNet_v1.3.java.lang.Object)
+				}
+				SessionSubject <|-- WeightedSessionSubject
+				SessionObserver <|.. SessionLog
+				SessionObserver <|.. SessionMailer
+				SessionObserver <|.. SessionDashboard
+				SynthNet_v1.3.java.util.Vector "observers" <-- SessionSubject
+				SynthNet_v1.3.java.lang.Object "state" <-- WeightedSessionSubject
+			}
+		}
+	}
+}
+@enduml

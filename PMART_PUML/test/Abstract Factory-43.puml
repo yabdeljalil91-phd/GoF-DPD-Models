@@ -4,6 +4,11 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 		package netbeans {
 			package editor {
 				package ext {
+					'/** 
+					' * Base formatter providing basic support for finding indentation and creating writers
+					' * @author Miloslav Metelka
+					' * @version 1.00
+					' */
 					class BaseFormatter {
 						{const} DEBUG_FIND_INDENT: JavaPrimitiveTypes.int = 1
 						{const} DEBUG_FORMAT: JavaPrimitiveTypes.int = 2
@@ -15,19 +20,39 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 						-addHotChar(ch : JavaPrimitiveTypes.char, hots : JavaPrimitiveTypes.char): JavaPrimitiveTypes.char
 						addResolver(r : Resolver)
 						addResolver(ind : JavaPrimitiveTypes.int, r : Resolver)
+						'/** 
+						' * Create format writer. This is the primary method to be overriden in children to get the appropriate format writer created.
+						' */
 						#createFormatWriter(doc : Netbeans_v1.0.x.javax.swing.text.Document, syntax : Netbeans_v1.0.x.org.netbeans.editor.Syntax, underWriter : Netbeans_v1.0.x.java.io.Writer, startIndent : JavaPrimitiveTypes.int, atLineStart : JavaPrimitiveTypes.boolean): Netbeans_v1.0.x.java.io.Writer
 						createWriter(doc : Netbeans_v1.0.x.javax.swing.text.Document, offset : JavaPrimitiveTypes.int, writer : Netbeans_v1.0.x.java.io.Writer): Netbeans_v1.0.x.java.io.Writer
 						#dbgF(): JavaPrimitiveTypes.boolean
 						#dbgFI(): JavaPrimitiveTypes.boolean
 						debugResolvers(): Netbeans_v1.0.x.java.lang.String
+						'/** 
+						' * First call findIndent() method and if it doesn't return indent, then try to get indent by the previous line indent. If this fails, return -1.
+						' */
 						#findAnyIndent(doc : Netbeans_v1.0.x.org.netbeans.editor.BaseDocument, pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+						'/** 
+						' * Find the indentation for the line given by pos.
+						' * @param doc document 
+						' * @param pos position on the line
+						' * @return indentation of the given line or -1 if indentation not resolved
+						' */
 						#findIndent(doc : Netbeans_v1.0.x.org.netbeans.editor.BaseDocument, pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 						removeResolver(ind : JavaPrimitiveTypes.int)
+						'/** 
+						' * Round the computed indentation to the multiply of the shiftwidth.
+						' */
 						#roundIndent(indent : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 						#settingsChange(evt : Netbeans_v1.0.x.org.netbeans.editor.SettingsChangeEvent, kitClass : Netbeans_v1.0.x.java.lang.Class)
 						-updateHotChars()
 						-updateResList(ind : JavaPrimitiveTypes.int, r : Resolver, add : JavaPrimitiveTypes.boolean)
 					}
+					'/** 
+					' * Support methods for syntax analyzes
+					' * @author Miloslav Metelka
+					' * @version 1.00
+					' */
 					class JavaSyntaxSupport {
 						{const} AFTER_COMMA: JavaPrimitiveTypes.int = 3
 						{const} AFTER_DOT: JavaPrimitiveTypes.int = 4
@@ -47,7 +72,15 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 						#createVariableMapTokenProcessor(startPos : JavaPrimitiveTypes.int, endPos : JavaPrimitiveTypes.int): VariableMapTokenProcessor
 						#documentModified(evt : Netbeans_v1.0.x.javax.swing.event.DocumentEvent)
 						getBracketSkipTokens(): JavaPrimitiveTypes.int
+						'/** 
+						' * Get the class that belongs to the given position 
+						' */
 						getClass(pos : JavaPrimitiveTypes.int): JCClass
+						'/** 
+						' * Get the class from name. The import sections are consulted to find the proper package for the name. If the search in import sections fails the method can ask the finder to search just by the given name.
+						' * @param className name to resolve. It can be either the full nameor just the name without the package.
+						' * @param searchByName if true and the resolving through the import sections failsthe finder is asked to find the class just by the given name
+						' */
 						getClassFromName(className : Netbeans_v1.0.x.java.lang.String, searchByName : JavaPrimitiveTypes.boolean): JCClass
 						getCommentTokens(): JavaPrimitiveTypes.int
 						getLastCommandSeparator(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
@@ -222,6 +255,11 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					Netbeans_v1.0.x.java.util.HashMap "varMap" <-- JavaDeclarationTokenProcessor
 					Netbeans_v1.0.x.java.lang.String "varName" <-- JavaDeclarationTokenProcessor
 				}
+				'/** 
+				' * Document operations. This class enhances basic marks operations by interaction with the data of the document. All mark operations should go through this class. This class implements <tt>AbstractDocument.Content</tt> interface. BOL means Begin of Line position. EOL means End of Line position.
+				' * @author Miloslav Metelka
+				' * @version 1.00
+				' */
 				class DocOp {
 					-{const} CACHE_LEN: JavaPrimitiveTypes.int = 5
 					-{const} DOC_LEN: Netbeans_v1.0.x.java.lang.String = . Document length is 
@@ -249,63 +287,175 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					-suRenderer: SyntaxUpdateRenderer
 					-tmpLine: JavaPrimitiveTypes.int [*]
 					-visColPosFwdFinder: VisColPosFwdFinder
+					'/** 
+					' * Construct new document marks operations. Since this class uses both cache and marks both these classes must be already created in document.
+					' */
 					<<Create>> DocOp()
+					'/** 
+					' * If this position is at BOL leave it as it is if returnIfBOL is set. Otherwise get BOL of the next line or end of document.
+					' * @param returnIfBOL return immediately if the position is already on BOL
+					' */
 					-adjustNextBOL(pos : JavaPrimitiveTypes.int, returnIfBOL : JavaPrimitiveTypes.boolean): JavaPrimitiveTypes.int
+					'/** 
+					' * Load the line info into lineCache[0]. The line offset must be >= 0.
+					' * @return BOL of loaded line or -1 if line offset is too high
+					' */
 					-cacheLoadLine(line : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					-cacheLoadLineByPos(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Move the entry with some index to be the first in the array 
+					' */
 					-cacheMoveFirst(ind : JavaPrimitiveTypes.int)
+					'/** 
+					' * Dump the line cache 
+					' */
 					cacheToString(): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Update cache after document change. 
+					' */
 					-cacheUpdate(remove : JavaPrimitiveTypes.boolean, undoEdit : ModifyUndoEdit)
+					'/** 
+					' * Check if the EOL syntax mark is at the right place. If not, move it to the end of current line and update it with the right syntax information. It uses instance of syntax used in document.
+					' */
 					checkEOLMark(pos : JavaPrimitiveTypes.int)
 					createPosition(offset : JavaPrimitiveTypes.int): Netbeans_v1.0.x.javax.swing.text.Position
 					createPosition(offset : JavaPrimitiveTypes.int, bias : Netbeans_v1.0.x.javax.swing.text.Position.Bias): Netbeans_v1.0.x.javax.swing.text.Position
+					'/** 
+					' * Write directly to the cache-support. This method is used solely by <tt>Analyzer</tt> when document is read.
+					' */
 					directCacheWrite(pos : JavaPrimitiveTypes.int, cache : JavaPrimitiveTypes.char, offset : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int)
 					find(finder : Finder, startPos : JavaPrimitiveTypes.int, limitPos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get begin of line from position on that line
+					' * @param position where the search begins
+					' * @return position of begin of the same line
+					' */
 					getBOL(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the begining position of specified line
+					' * @param line line offset for which the BOL should be determined
+					' * @return position of the begining of line or -1 if line is invalid
+					' */
 					getBOLFromLine(line : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					-getBOLFromLineImpl(line : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					-getBOLImpl(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Advance given position n-lines forward/backward and return BOL. 
+					' */
 					getBOLRelLine(pos : JavaPrimitiveTypes.int, relLine : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					getChars(where : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int, txt : Netbeans_v1.0.x.javax.swing.text.Segment)
+					'/** 
+					' * Retrieve the characters from the document cache. 
+					' */
 					getChars(pos : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int): JavaPrimitiveTypes.char
+					'/** 
+					' * Get the characters into the given buffer. The buffer must contain enough space for the requested data.
+					' */
 					getChars(pos : JavaPrimitiveTypes.int, ret : JavaPrimitiveTypes.char, offset : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int)
+					'/** 
+					' * Get end of line position from position on that line. 
+					' */
 					getEOL(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get end of line position from specified line 
+					' */
 					getEOLFromLine(line : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					-getEOLImpl(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get end of line after the new-line position from position on that line. This is in fact the begining of the next line except the last line.
+					' */
 					getEOLNL(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Advance given position n-lines forward/backward and return BOL. 
+					' */
 					getEOLRelLine(pos : JavaPrimitiveTypes.int, relLine : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the first syntax mark that is in the left direction from the desired position.
+					' */
 					getLeftSyntaxMark(pos : JavaPrimitiveTypes.int): SyntaxMark
+					'/** 
+					' * Get line from position. This is used for example when removal from document is made to find right line number for marks update.
+					' */
 					getLine(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					getLineCount(): JavaPrimitiveTypes.int
 					-getLineImpl(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get position on line from visual column. This method can be used only for superfixed font i.e. all characters of all font styles have the same width.
+					' * @param visCol visual column
+					' * @param startLinePos position of line start
+					' * @return position on line for particular x-coord
+					' */
 					getOffsetFromVisCol(visCol : JavaPrimitiveTypes.int, startLinePos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					getOffsetMark(pos : JavaPrimitiveTypes.int, markClass : Netbeans_v1.0.x.java.lang.Class): Mark
 					getString(where : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Get visual column from position. This method can be used only for superfixed font i.e. all characters of all font styles have the same width.
+					' * @param pos position for which the visual column should be returnedthe function itself computes the begining of the line first
+					' */
 					getVisColFromPos(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					infoToString(): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Initialize the default fragment of the cache by the given data. This method is used solely by <tt>Analyzer</tt> when document is read.
+					' */
 					initCacheContent(initCache : JavaPrimitiveTypes.char, offset : JavaPrimitiveTypes.int, cacheLen : JavaPrimitiveTypes.int)
 					initialReadUpdate()
 					insert(offset : JavaPrimitiveTypes.int, chars : JavaPrimitiveTypes.char): Netbeans_v1.0.x.javax.swing.undo.UndoableEdit
 					insertEdit(undoEdit : ModifyUndoEdit)
+					'/** 
+					' * Insert new mark at specified position. This function finds the appropriate line number.
+					' */
 					insertMark(mark : Mark, pos : JavaPrimitiveTypes.int)
+					'/** 
+					' * Insert mark when knowing even the line offset. This method is used solely by <tt>Analyzer</tt> when document is read.
+					' */
 					insertMark(mark : Mark, pos : JavaPrimitiveTypes.int, line : JavaPrimitiveTypes.int)
+					'/** 
+					' * Insert new mark at specified position. The function finds appropriate line number.
+					' */
 					insertMark(pos : JavaPrimitiveTypes.int, insertAfter : JavaPrimitiveTypes.boolean): Mark
 					insertString(offset : JavaPrimitiveTypes.int, text : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.javax.swing.undo.UndoableEdit
+					'/** 
+					' * This function is called after document insertion to update marks. Event parameter contains inserted chars and also how many lines was inserted.
+					' */
 					insertUpdate(undoEdit : ModifyUndoEdit)
 					-invalidateCache()
+					'/** 
+					' * Is the position at the begining of the line? 
+					' */
 					isBOL(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.boolean
+					'/** 
+					' * Is the position at the end of the line? 
+					' */
 					isEOL(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.boolean
 					length(): JavaPrimitiveTypes.int
 					markPlanesToString(markClasses : Netbeans_v1.0.x.java.lang.Class, markChars : JavaPrimitiveTypes.char): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Moves the mark to different position 
+					' */
 					moveMark(mark : Mark, newPos : JavaPrimitiveTypes.int)
+					'/** 
+					' * Prepare syntax scanner so that it's ready to scan from requested position.
+					' * @param slot syntax segment slot to be used
+					' * @param syntax syntax scanner to be used
+					' * @param leftSyntaxMark first syntax mark in the left directionfrom the reqPos, can be obtained by getLeftSyntaxMark()
+					' * @param reqPos position to which the syntax should be prepared
+					' * @param reqLen length that will be scanned by the caller after the syntax is prepared. The prepareSyntax() automatically preloads this area into the syntax segment slot.
+					' * @return how many characters are in the preScan of the syntax beforethe reqPos
+					' */
 					prepareSyntax(slot : Slot, syntax : Syntax, leftSyntaxMark : SyntaxMark, reqPos : JavaPrimitiveTypes.int, reqLen : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					remove(offset : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int): Netbeans_v1.0.x.javax.swing.undo.UndoableEdit
 					removeEdit(undoEdit : ModifyUndoEdit)
+					'/** 
+					' * This function is called after document removal to update marks. Event parameter contains removed chars and also how many lines was removed.
+					' */
 					removeUpdate(undoEdit : ModifyUndoEdit)
 					renderMarks(r : Renderer)
 					setDocument(doc : BaseDocument)
 					toString(): Netbeans_v1.0.x.java.lang.String
 					-update(remove : JavaPrimitiveTypes.boolean, undoEdit : ModifyUndoEdit)
+					'/** 
+					' * Update marks after insert/removal so that they are well evenly distributed. The method is not synchronized on mark renderer as all changes must be made under document being write-locked.
+					' */
 					-updateEvenly()
 				}
 				class FinderFactory {
@@ -408,6 +558,11 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					toggleBookmark(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.boolean
 					write(writer : Netbeans_v1.0.x.java.io.Writer, pos : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int)
 				}
+				'/** 
+				' * Various useful editor functions. Some of the methods have the same names and signatures like in javax.swing.Utilities but there is also many other useful methods. All the methods are static so there's no reason to instantiate Utilities. All the methods working with the document rely on that it is locked against modification so they don't acquire document read/write lock by themselves to guarantee the full thread safety of the execution. It's the user's task to lock the document appropriately before using methods described here. Most of the methods require org.netbeans.editor.BaseDocument instance not just the javax.swing.text.Document. The reason for that is to mark that the methods work on BaseDocument instances only, not on generic documents. To convert the Document to BaseDocument the simple conversion (BaseDocument)target.getDocument() can be done or the method getDocument(target) can be called. There are also other conversion methods like getExtUI(), getKit() or getKitClass().
+				' * @author Miloslav Metelka
+				' * @version 0.10
+				' */
 				class Utilities {
 					{const} CASE_LOWER: JavaPrimitiveTypes.int = 1
 					{const} CASE_SWITCH: JavaPrimitiveTypes.int = 2
@@ -415,62 +570,281 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					-{const} WRONG_POSITION_DEFAULT: Netbeans_v1.0.x.java.lang.String = Wrong position
 					-{const} WRONG_POSITION_LOCALE: Netbeans_v1.0.x.java.lang.String = wrong_position
 					-<<Create>> Utilities()
+					'/** 
+					' * Change the case for specified part of document
+					' * @param doc document to operate on
+					' * @param offset position in document determines the changed area begining
+					' * @param len number of chars to change
+					' * @param type either CASE_CAPITAL, CASE_SMALL or CASE_SWITCH
+					' */
 					{static} changeCase(doc : BaseDocument, offset : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int, type : JavaPrimitiveTypes.int): JavaPrimitiveTypes.boolean
 					{static} clearStatusText(c : Netbeans_v1.0.x.javax.swing.text.JTextComponent)
 					{static} debugPosition(doc : BaseDocument, offset : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Helper method to obtain instance of BaseDocument from JTextComponent. If the document of the component is not an instance of the <tt>org.netbeans.editor.BaseDocument</tt> the method returns null. The method doesn't require any document locking.
+					' * @param target JTextComponent for which the document should be obtained
+					' * @return BaseDocument instance or null
+					' */
 					{static} getDocument(target : Netbeans_v1.0.x.javax.swing.text.JTextComponent): BaseDocument
+					'/** 
+					' * Helper method to obtain instance of ExtUI (extended UI) from the existing JTextComponent. It doesn't require any document locking.
+					' * @param target JTextComponent for which the extended UI should be obtained
+					' * @return extended ui instance
+					' */
 					{static} getExtUI(target : Netbeans_v1.0.x.javax.swing.text.JTextComponent): ExtUI
 					{static} getFirstNonEmptyRow(doc : BaseDocument, offset : JavaPrimitiveTypes.int, downDir : JavaPrimitiveTypes.boolean): JavaPrimitiveTypes.int
+					'/** 
+					' * Get first non-white character in document in backward direction. The character right before the character at position offset will be searched as first.
+					' * @param doc document to operate on
+					' * @param offset position in document where to start searching
+					' * @return position of the first non-white character or -1
+					' */
 					{static} getFirstNonWhiteBwd(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get first non-white character in document in backward direction. The character right before the character at position offset will be searched as first.
+					' * @param doc document to operate on
+					' * @param offset position in document where to start searching
+					' * @param limitPos position in document (lower or equal than offset) wherethe search will stop reporting unsuccessful search by returning -1
+					' * @return position of the first non-white character or -1
+					' */
 					{static} getFirstNonWhiteBwd(doc : BaseDocument, offset : JavaPrimitiveTypes.int, limitPos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get first non-white character in document in forward direction
+					' * @param doc document to operate on
+					' * @param offset position in document where to start searching
+					' * @return position of the first non-white character or -1
+					' */
 					{static} getFirstNonWhiteFwd(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get first non-white character in document in forward direction
+					' * @param doc document to operate on
+					' * @param offset position in document where to start searching
+					' * @param limitPos position in document (greater or equal than offset) wherethe search will stop reporting unsuccessful search by returning -1
+					' * @return position of the first non-white character or -1
+					' */
 					{static} getFirstNonWhiteFwd(doc : BaseDocument, offset : JavaPrimitiveTypes.int, limitPos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					{static} getFirstNonWhiteRow(doc : BaseDocument, offset : JavaPrimitiveTypes.int, downDir : JavaPrimitiveTypes.boolean): JavaPrimitiveTypes.int
+					'/** 
+					' * Get first white character in document in backward direction. The character right before the character at position offset will be searched as first.
+					' * @param doc document to operate on
+					' * @param offset position in document where to start searching
+					' * @return position of the first white character or -1
+					' */
 					{static} getFirstWhiteBwd(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get first white character in document in backward direction. The character right before the character at position offset will be searched as first.
+					' * @param doc document to operate on
+					' * @param offset position in document where to start searching
+					' * @param limitPos position in document (lower or equal than offset) wherethe search will stop reporting unsuccessful search by returning -1
+					' * @return position of the first white character or -1
+					' */
 					{static} getFirstWhiteBwd(doc : BaseDocument, offset : JavaPrimitiveTypes.int, limitPos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get first white character in document in forward direction
+					' * @param doc document to operate on
+					' * @param offset position in document where to start searching
+					' * @return position of the first white character or -1
+					' */
 					{static} getFirstWhiteFwd(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get first white character in document in forward direction
+					' * @param doc document to operate on
+					' * @param offset position in document where to start searching
+					' * @param limitPos position in document (greater or equal than offset) wherethe search will stop reporting unsuccessful search by returning -1
+					' * @return position of the first non-white character or -1
+					' */
 					{static} getFirstWhiteFwd(doc : BaseDocument, offset : JavaPrimitiveTypes.int, limitPos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get indentation on the line that conatins given position.
+					' * @param doc document to operate on
+					' * @param offset position in documenta while
+					' * @return indentation on the current line or -1 if there's no texton the line and the stopOnEOL is false
+					' */
 					{static} getFormatter(doc : BaseDocument): Formatter
+					'/** 
+					' * Get the identifier around the given position or null if there's no identifier
+					' * @see getIdentifierBlock()
+					' */
 					{static} getIdentifier(doc : BaseDocument, offset : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Get the identifier before the given position (ending at given offset) or null if there's no identifier
+					' */
 					{static} getIdentifierBefore(doc : BaseDocument, offset : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Get the identifier around the given position or null if there's no identifier around the given position. The identifier must be accepted by SyntaxSupport.isIdnetifier() otherwise null is returned.
+					' * @param doc document to work on
+					' * @param offset position in document - usually the caret.getDot()
+					' * @return the block (starting and ending position) enclosing the identifieror null if no identifier was found
+					' */
 					{static} getIdentifierBlock(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Helper method to obtain instance of editor kit from existing JTextComponent. If the kit of the component is not an instance of the <tt>org.netbeans.editor.BaseKit</tt> the method returns null. The method doesn't require any document locking.
+					' * @param target JTextComponent for which the editor kit should be obtained
+					' * @return BaseKit instance or null
+					' */
 					{static} getKit(target : Netbeans_v1.0.x.javax.swing.text.JTextComponent): BaseKit
+					'/** 
+					' * Helper method to obtain editor kit class from existing JTextComponent. This method is useful for example when dealing with Settings. The method doesn't require any document locking.
+					' * @param target JTextComponent for which the editor kit should be obtained
+					' * @return editor kit class
+					' */
 					{static} getKitClass(target : Netbeans_v1.0.x.javax.swing.text.JTextComponent): Netbeans_v1.0.x.java.lang.Class
 					{static} getLastActiveComponent(): Netbeans_v1.0.x.javax.swing.text.JTextComponent
+					'/** 
+					' * Get the total count of lines in the document 
+					' */
 					{static} getLineCount(doc : BaseDocument): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the height of the editor line 
+					' */
 					{static} getLineHeight(target : Netbeans_v1.0.x.javax.swing.text.JTextComponent): JavaPrimitiveTypes.int
+					'/** 
+					' * Return line offset (line number - 1) for some position in the document
+					' * @param doc document to operate on
+					' * @param offset position in document where to start searching
+					' */
 					{static} getLineOffset(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					{static} getNextTabColumn(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					{static} getNextWord(c : Netbeans_v1.0.x.javax.swing.text.JTextComponent, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					{static} getNextWord(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the position that is one line above and visually at some x-coordinate value.
+					' * @param doc document to operate on
+					' * @param offset position in document from which the current line is determined
+					' * @param x float x-coordinate value
+					' * @return position of the character that is at the one line above atthe required x-coordinate value
+					' */
 					{static} getPositionAbove(c : Netbeans_v1.0.x.javax.swing.text.JTextComponent, offset : JavaPrimitiveTypes.int, x : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the position that is one line above and visually at some x-coordinate value.
+					' * @param c text component to operate on
+					' * @param offset position in document from which the current line is determined
+					' * @param x float x-coordinate value
+					' * @return position of the character that is at the one line above atthe required x-coordinate value
+					' */
 					{static} getPositionBelow(c : Netbeans_v1.0.x.javax.swing.text.JTextComponent, offset : JavaPrimitiveTypes.int, x : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					{static} getPreviousWord(c : Netbeans_v1.0.x.javax.swing.text.JTextComponent, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					{static} getPreviousWord(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Count of rows between these two positions 
+					' */
 					{static} getRowCount(doc : BaseDocument, startPos : JavaPrimitiveTypes.int, endPos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the end position of the row right before the new-line character.
+					' * @param c text component to operate on
+					' * @param offset position in document where to start searching
+					' * @param relLine shift offset forward/back by some amount of lines
+					' * @return position of the end of the row or -1 for invalid position
+					' */
 					{static} getRowEnd(c : Netbeans_v1.0.x.javax.swing.text.JTextComponent, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					{static} getRowEnd(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the first non-white character on the line. The document.isWhitespace() is used to test whether the particular character is white space or not.
+					' * @param doc document to operate on
+					' * @param offset position in document anywhere on the line
+					' * @return position of the first non-white char on the line or -1if there's no non-white character on that line.
+					' */
 					{static} getRowFirstNonWhite(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get indentation on the current line. If this line is white then return -1.
+					' * @param doc document to operate on
+					' * @param offset position in document anywhere on the line
+					' * @return indentation or -1 if the line is white
+					' */
 					{static} getRowIndent(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get indentation on the current line. If this line is white then go either up or down an return indentation of the first non-white row. The <tt>getRowFirstNonWhite()</tt> is used to find the indentation on particular line.
+					' * @param doc document to operate on
+					' * @param offset position in document anywhere on the line
+					' * @param downDir if this flag is set to true then if the row is whitethen the indentation of the next first non-white row is returned. If it's false then the indentation of the previous first non-white row is returned.
+					' * @return indentation or -1 if there's no non-white line in the specified direction
+					' */
 					{static} getRowIndent(doc : BaseDocument, offset : JavaPrimitiveTypes.int, downDir : JavaPrimitiveTypes.boolean): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the last non-white character on the line. The document.isWhitespace() is used to test whether the particular character is white space or not.
+					' * @param doc document to operate on
+					' * @param offset position in document anywhere on the line
+					' * @return position of the last non-white char on the line or -1if there's no non-white character on that line.
+					' */
 					{static} getRowLastNonWhite(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the starting position of the row.
+					' * @param c text component to operate on
+					' * @param offset position in document where to start searching
+					' * @return position of the start of the row or -1 for invalid position
+					' */
 					{static} getRowStart(c : Netbeans_v1.0.x.javax.swing.text.JTextComponent, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the starting position of the row.
+					' * @param doc document to operate on
+					' * @param offset position in document where to start searching
+					' * @return position of the start of the row or -1 for invalid position
+					' */
 					{static} getRowStart(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the starting position of the row while providing relative count of row how the given position should be shifted. This is the most efficient way how to move by lines in the document based on some position. There is no similair getRowEnd() method that would have shifting parameter.
+					' * @param doc document to operate on
+					' * @param offset position in document where to start searching
+					' * @param relLine shift offset forward/back relatively by some amount of lines
+					' * @return position of the start of the row or -1 for invalid position
+					' */
 					{static} getRowStart(doc : BaseDocument, offset : JavaPrimitiveTypes.int, relLine : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Return start offset of the line
+					' * @param lineOffset line offset starting from 0
+					' * @return start position of the line or -1 if lineOffset was invalid
+					' */
 					{static} getRowStartFromLineOffset(doc : BaseDocument, lineOffset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the selection if there's any or get the identifier around the position if there's no selection.
+					' */
 					{static} getSelectionOrIdentifier(c : Netbeans_v1.0.x.javax.swing.text.JTextComponent, offset : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Get the selection or identifier at the current caret position 
+					' */
 					{static} getSelectionOrIdentifier(c : Netbeans_v1.0.x.javax.swing.text.JTextComponent): Netbeans_v1.0.x.java.lang.String
 					{static} getStatusText(c : Netbeans_v1.0.x.javax.swing.text.JTextComponent): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Get the syntax-support class that belongs to the document of the given component. Besides using directly this method, the <tt>SyntaxSupport</tt> can be obtained by calling <tt>doc.getSyntaxSupport()</tt>. The method can return null in case the document is not an instance of the BaseDocument. The method doesn't require any document locking.
+					' * @param target JTextComponent for which the syntax-support should be obtained
+					' * @return SyntaxSupport instance or null
+					' */
 					{static} getSyntaxSupport(target : Netbeans_v1.0.x.javax.swing.text.JTextComponent): SyntaxSupport
 					{static} getTabInsertString(doc : BaseDocument, offset : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Return visual column (with expanded tabs) on the line.
+					' * @param doc document to operate on
+					' * @param offset position in document for which the visual column should be found
+					' * @return visual column on the line determined by position
+					' */
 					{static} getVisualColumn(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the word at given position.
+					' */
 					{static} getWord(doc : BaseDocument, offset : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.lang.String
 					{static} getWordEnd(c : Netbeans_v1.0.x.javax.swing.text.JTextComponent, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					{static} getWordEnd(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get start of the current word. If there are no more words till the begining of the document, this method returns -1.
+					' * @param c text component to operate on
+					' * @param offset position in document from which the current line is determined
+					' */
 					{static} getWordStart(c : Netbeans_v1.0.x.javax.swing.text.JTextComponent, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					{static} getWordStart(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					{static} insertMark(doc : BaseDocument, mark : Mark, offset : JavaPrimitiveTypes.int)
+					'/** 
+					' * Tests whether the line contains no characters except the ending new-line.
+					' * @param doc document to operate on
+					' * @param offset position anywhere on the tested line
+					' * @return whether the line is empty or not
+					' */
 					{static} isRowEmpty(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.boolean
+					'/** 
+					' * Tests whether the line contains only whitespace characters.
+					' * @param doc document to operate on
+					' * @param offset position anywhere on the tested line
+					' * @return whether the line is empty or not
+					' */
 					{static} isRowWhite(doc : BaseDocument, offset : JavaPrimitiveTypes.int): JavaPrimitiveTypes.boolean
 					{static} moveMark(doc : BaseDocument, mark : Mark, newOffset : JavaPrimitiveTypes.int)
 					{static} performAction(a : Netbeans_v1.0.x.javax.swing.Action, evt : Netbeans_v1.0.x.java.awt.event.ActionEvent, target : Netbeans_v1.0.x.javax.swing.text.JTextComponent)

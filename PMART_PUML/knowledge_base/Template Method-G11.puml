@@ -1,0 +1,41 @@
+@startuml
+'Design pattern Template Method
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: abstractClass
+				abstract class BaseSessionImporter {
+					<<Create>> BaseSessionImporter()
+					execute(input : SynthNet_v1.3.java.lang.Object): JavaPrimitiveTypes.boolean
+					#format(input : SynthNet_v1.3.java.lang.Object)
+					#validate(input : SynthNet_v1.3.java.lang.Object)
+					#transform(input : SynthNet_v1.3.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class LocalSessionImporter {
+					#transform(input : SynthNet_v1.3.java.lang.Object)
+					#validate(input : SynthNet_v1.3.java.lang.Object)
+					#format(input : SynthNet_v1.3.java.lang.Object)
+					getId(): JavaPrimitiveTypes.long
+				}
+				'DP role: concreteClass
+				class SecureSessionImporter {
+					#validate(input : SynthNet_v1.3.java.lang.Object)
+					#transform(input : SynthNet_v1.3.java.lang.Object)
+					#format(input : SynthNet_v1.3.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class NativeSessionImporter {
+					#validate(input : SynthNet_v1.3.java.lang.Object)
+					#transform(input : SynthNet_v1.3.java.lang.Object)
+					getId(): JavaPrimitiveTypes.long
+				}
+				BaseSessionImporter <|-- LocalSessionImporter
+				BaseSessionImporter <|-- SecureSessionImporter
+				BaseSessionImporter <|-- NativeSessionImporter
+			}
+		}
+	}
+}
+@enduml

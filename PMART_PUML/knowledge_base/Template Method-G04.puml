@@ -1,0 +1,32 @@
+@startuml
+'Design pattern Template Method
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: abstractClass
+				abstract class AttachmentJob {
+					<<Create>> AttachmentJob()
+					generate(input : SynthChat_v0.7.java.lang.Object): JavaPrimitiveTypes.boolean
+					#format(input : SynthChat_v0.7.java.lang.Object)
+					#prepare(input : SynthChat_v0.7.java.lang.Object)
+					#validate(input : SynthChat_v0.7.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class CachedAttachmentJob {
+					#validate(input : SynthChat_v0.7.java.lang.Object)
+					#prepare(input : SynthChat_v0.7.java.lang.Object)
+					getMentionCount(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteClass
+				class ManualAttachmentJob {
+					#format(input : SynthChat_v0.7.java.lang.Object)
+					#prepare(input : SynthChat_v0.7.java.lang.Object)
+				}
+				AttachmentJob <|-- CachedAttachmentJob
+				AttachmentJob <|-- ManualAttachmentJob
+			}
+		}
+	}
+}
+@enduml

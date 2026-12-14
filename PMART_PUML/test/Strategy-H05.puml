@@ -1,0 +1,34 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				class BufferRanker {
+					-strategy: BufferStrategy
+					<<Create>> BufferRanker(s : BufferStrategy)
+					setStrategy(s : BufferStrategy)
+					renderBuffer(input : SynthIDE_v1.1.java.lang.Object): JavaPrimitiveTypes.double
+					isEnabled(): JavaPrimitiveTypes.boolean
+				}
+				interface BufferStrategy {
+					score(input : SynthIDE_v1.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class BatchBufferStrategy {
+					score(input : SynthIDE_v1.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class LegacyBufferStrategy {
+					score(input : SynthIDE_v1.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class DailyBufferStrategy {
+					score(input : SynthIDE_v1.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				BufferStrategy <|.. BatchBufferStrategy
+				BufferStrategy <|.. LegacyBufferStrategy
+				BufferStrategy <|.. DailyBufferStrategy
+				BufferStrategy "strategy" <-- BufferRanker
+				RefactoringEvent <|-- AdvancedRefactoringEvent
+			}
+		}
+	}
+}
+@enduml

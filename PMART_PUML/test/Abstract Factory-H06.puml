@@ -1,0 +1,67 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				interface VaccineToolkit {
+					createPrescription(): PrescriptionView
+					createBed(): BedView
+				}
+				interface PrescriptionView {
+					archive()
+					getPrescription(): SynthHealth_v2.2.java.lang.Object
+				}
+				interface BedView {
+					submit()
+					getBed(): SynthHealth_v2.2.java.lang.Object
+				}
+				class PortableVaccineToolkit {
+					<<Create>> PortableVaccineToolkit()
+					createPrescription(): PrescriptionView
+					createBed(): BedView
+				}
+				class PortablePrescriptionView {
+					<<Create>> PortablePrescriptionView()
+					export()
+					getPrescription(): SynthHealth_v2.2.java.lang.Object
+				}
+				class PortableBedView {
+					<<Create>> PortableBedView()
+					schedule()
+					getBed(): SynthHealth_v2.2.java.lang.Object
+					isReady(): JavaPrimitiveTypes.boolean
+				}
+				class NativeVaccineToolkit {
+					<<Create>> NativeVaccineToolkit()
+					createPrescription(): PrescriptionView
+					createBed(): BedView
+				}
+				class NativePrescriptionView {
+					<<Create>> NativePrescriptionView()
+					import()
+					getPrescription(): SynthHealth_v2.2.java.lang.Object
+				}
+				class NativeBedView {
+					<<Create>> NativeBedView()
+					sync()
+					getBed(): SynthHealth_v2.2.java.lang.Object
+				}
+				class AppointmentScreen {
+					-factory: VaccineToolkit
+					<<Create>> AppointmentScreen(factory : VaccineToolkit)
+					build(): PrescriptionView
+				}
+				VaccineToolkit <|.. PortableVaccineToolkit
+				PrescriptionView <|.. PortablePrescriptionView
+				BedView <|.. PortableBedView
+				VaccineToolkit <|.. NativeVaccineToolkit
+				PrescriptionView <|.. NativePrescriptionView
+				BedView <|.. NativeBedView
+				VaccineToolkit "factory" <-- AppointmentScreen
+				PrescriptionView "prescriptionView" <-- VaccinePanel
+				PortableVaccineToolkit "portableVaccineToolkit" <-- AppointmentUtil
+			}
+		}
+	}
+}
+@enduml

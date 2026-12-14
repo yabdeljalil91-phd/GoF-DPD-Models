@@ -1,0 +1,42 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				interface TripSubscriber {
+					onChange(source : SynthFleet_v5.0.java.lang.Object)
+				}
+				abstract class TripPublisher {
+					-observers: SynthFleet_v5.0.java.util.Vector
+					attach(o : TripSubscriber)
+					detach(o : TripSubscriber)
+					#notifyObservers()
+				}
+				class DailyTripPublisher {
+					-state: SynthFleet_v5.0.java.lang.Object
+					setTrip(v : SynthFleet_v5.0.java.lang.Object)
+				}
+				class TripChart {
+					onChange(source : SynthFleet_v5.0.java.lang.Object)
+				}
+				class TripCounter {
+					onChange(source : SynthFleet_v5.0.java.lang.Object)
+					getPermitCount(): JavaPrimitiveTypes.int
+				}
+				class TripDashboard {
+					onChange(source : SynthFleet_v5.0.java.lang.Object)
+					toString(): SynthFleet_v5.0.java.lang.String
+				}
+				TripPublisher <|-- DailyTripPublisher
+				TripSubscriber <|.. TripChart
+				TripSubscriber <|.. TripCounter
+				TripSubscriber <|.. TripDashboard
+				SynthFleet_v5.0.java.util.Vector "observers" <-- TripPublisher
+				SynthFleet_v5.0.java.lang.Object "state" <-- DailyTripPublisher
+				VehicleLogger "vehicleLogger" <-- TripCounter
+				DriverRegistry "INSTANCE" <-- DriverRegistry
+			}
+		}
+	}
+}
+@enduml

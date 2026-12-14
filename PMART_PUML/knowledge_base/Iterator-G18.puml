@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Iterator
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: iterator
+				interface ShelfCursor {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Shelf
+					reset()
+				}
+				'DP role: aggregate
+				interface ShelfCollection {
+					createCursor(): ShelfCursor
+					size(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteAggregate
+				class SmartShelfCollection {
+					-items: Shelf [*]
+					-count: JavaPrimitiveTypes.int
+					createCursor(): ShelfCursor
+					size(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteIterator
+				class SmartShelfCollectionCursor {
+					-source: SmartShelfCollection
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Shelf
+					reset()
+				}
+				ShelfCursor <|.. SmartShelfCollectionCursor
+				ShelfCollection <|.. SmartShelfCollection
+				Shelf "items 0..*" <-- SmartShelfCollection
+				JavaPrimitiveTypes.int "count" <-- SmartShelfCollection
+				SmartShelfCollection "source" <-- SmartShelfCollectionCursor
+				JavaPrimitiveTypes.int "position" <-- SmartShelfCollectionCursor
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				interface InstrumentLoader {
+					getInstrument(id : SynthStudio_v1.0.java.lang.String): SynthStudio_v1.0.java.lang.Object
+					save()
+				}
+				class RealInstrumentLoader {
+					<<Create>> RealInstrumentLoader()
+					getInstrument(id : SynthStudio_v1.0.java.lang.String): SynthStudio_v1.0.java.lang.Object
+					save()
+					getId(): JavaPrimitiveTypes.long
+				}
+				class LoggingInstrumentLoaderProxy {
+					-real: RealInstrumentLoader
+					-log: SynthStudio_v1.0.java.util.ArrayList
+					getInstrument(id : SynthStudio_v1.0.java.lang.String): SynthStudio_v1.0.java.lang.Object
+					save()
+				}
+				class InstrumentController {
+					-service: InstrumentLoader
+					show()
+				}
+				InstrumentLoader <|.. RealInstrumentLoader
+				InstrumentLoader <|.. LoggingInstrumentLoaderProxy
+				RealInstrumentLoader "real" <-- LoggingInstrumentLoaderProxy
+				SynthStudio_v1.0.java.util.ArrayList "log" <-- LoggingInstrumentLoaderProxy
+				InstrumentLoader "service" <-- InstrumentController
+				LoopConfig <|-- PortableLoopConfig
+				SamplerConfig <|-- SimpleSamplerConfig
+			}
+		}
+	}
+}
+@enduml

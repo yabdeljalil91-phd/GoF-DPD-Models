@@ -1,0 +1,73 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				interface QuestFactory {
+					createScore(): ScoreView
+					createInventory(): InventoryView
+				}
+				interface ScoreView {
+					load()
+					getScore(): SynthGame_v0.5.java.lang.Object
+				}
+				interface InventoryView {
+					update()
+					getInventory(): SynthGame_v0.5.java.lang.Object
+				}
+				class DefaultQuestFactory {
+					<<Create>> DefaultQuestFactory()
+					createScore(): ScoreView
+					createInventory(): InventoryView
+				}
+				class DefaultScoreView {
+					<<Create>> DefaultScoreView()
+					update()
+					getScore(): SynthGame_v0.5.java.lang.Object
+					setName(name : SynthGame_v0.5.java.lang.String)
+				}
+				class DefaultInventoryView {
+					<<Create>> DefaultInventoryView()
+					process()
+					getInventory(): SynthGame_v0.5.java.lang.Object
+					setName(name : SynthGame_v0.5.java.lang.String)
+				}
+				class PremiumQuestFactory {
+					<<Create>> PremiumQuestFactory()
+					createScore(): ScoreView
+					createInventory(): InventoryView
+				}
+				class PremiumScoreView {
+					<<Create>> PremiumScoreView()
+					import()
+					getScore(): SynthGame_v0.5.java.lang.Object
+					isDirty(): JavaPrimitiveTypes.boolean
+				}
+				class PremiumInventoryView {
+					<<Create>> PremiumInventoryView()
+					schedule()
+					getInventory(): SynthGame_v0.5.java.lang.Object
+					isDirty(): JavaPrimitiveTypes.boolean
+				}
+				class EnemyScreen {
+					-factory: QuestFactory
+					<<Create>> EnemyScreen(factory : QuestFactory)
+					build(): ScoreView
+				}
+				QuestFactory <|.. DefaultQuestFactory
+				ScoreView <|.. DefaultScoreView
+				InventoryView <|.. DefaultInventoryView
+				QuestFactory <|.. PremiumQuestFactory
+				ScoreView <|.. PremiumScoreView
+				InventoryView <|.. PremiumInventoryView
+				QuestFactory "factory" <-- EnemyScreen
+				DefaultInventoryView "defaultInventoryView" <-- ArenaHelper
+				EnemyConfig "enemyConfig" <-- DefaultScoreView
+				DefaultQuestFactory "defaultQuestFactory" <-- PlayerLogger
+				ScorePanel <|-- BasicScorePanel
+				LevelManager "INSTANCE" <-- LevelManager
+			}
+		}
+	}
+}
+@enduml

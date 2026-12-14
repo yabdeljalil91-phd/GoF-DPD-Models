@@ -1,0 +1,44 @@
+@startuml
+'Design pattern Prototype
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: prototype
+				abstract class MessageShape {
+					clone(): SynthNet_v1.3.java.lang.Object
+					validate()
+					#messageId: JavaPrimitiveTypes.int
+				}
+				'DP role: concretePrototype
+				class BasicMessageShape {
+					-size: JavaPrimitiveTypes.int
+					<<Create>> BasicMessageShape(other : BasicMessageShape)
+					clone(): SynthNet_v1.3.java.lang.Object
+					process()
+				}
+				'DP role: concretePrototype
+				class FastMessageShape {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> FastMessageShape(other : FastMessageShape)
+					clone(): SynthNet_v1.3.java.lang.Object
+					validate()
+				}
+				'DP role: client
+				class MessageRegistry {
+					-prototypes: SynthNet_v1.3.java.util.HashMap
+					register(key : SynthNet_v1.3.java.lang.String, p : MessageShape)
+					create(key : SynthNet_v1.3.java.lang.String): MessageShape
+				}
+				SynthNet_v1.3.java.lang.Cloneable <|.. MessageShape
+				MessageShape <|-- BasicMessageShape
+				MessageShape <|-- FastMessageShape
+				JavaPrimitiveTypes.int "messageId" <-- MessageShape
+				JavaPrimitiveTypes.int "size" <-- BasicMessageShape
+				JavaPrimitiveTypes.int "weight" <-- FastMessageShape
+				SynthNet_v1.3.java.util.HashMap "prototypes" <-- MessageRegistry
+			}
+		}
+	}
+}
+@enduml

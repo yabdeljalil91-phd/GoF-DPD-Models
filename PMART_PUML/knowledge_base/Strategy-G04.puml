@@ -1,0 +1,44 @@
+@startuml
+'Design pattern Strategy
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: context
+				class HeaderService {
+					-strategy: HeaderStrategy
+					<<Create>> HeaderService(s : HeaderStrategy)
+					setStrategy(s : HeaderStrategy)
+					refreshHeader(input : SynthNet_v1.3.java.lang.Object): JavaPrimitiveTypes.double
+					isReady(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: strategy
+				abstract class HeaderStrategy {
+					calculate(input : SynthNet_v1.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class CompactHeaderStrategy {
+					calculate(input : SynthNet_v1.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class AdvancedHeaderStrategy {
+					calculate(input : SynthNet_v1.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class PremiumHeaderStrategy {
+					calculate(input : SynthNet_v1.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class DailyHeaderStrategy {
+					calculate(input : SynthNet_v1.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				HeaderStrategy <|-- CompactHeaderStrategy
+				HeaderStrategy <|-- AdvancedHeaderStrategy
+				HeaderStrategy <|-- PremiumHeaderStrategy
+				HeaderStrategy <|-- DailyHeaderStrategy
+				HeaderStrategy "strategy" <-- HeaderService
+			}
+		}
+	}
+}
+@enduml

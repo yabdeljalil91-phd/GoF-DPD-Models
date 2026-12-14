@@ -1,0 +1,57 @@
+@startuml
+'Design pattern Visitor
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: visitor
+				interface PeerVisitor {
+					visitPacketItem(e : PacketItem)
+					visitRouteItem(e : RouteItem)
+					visitSocketItem(e : SocketItem)
+				}
+				'DP role: element
+				interface PeerItem {
+					accept(v : PeerVisitor)
+				}
+				'DP role: concreteVisitor
+				class PrintPeerVisitor {
+					-result: SynthNet_v1.3.java.lang.String
+					visitPacketItem(e : PacketItem)
+					visitRouteItem(e : RouteItem)
+					visitSocketItem(e : SocketItem)
+				}
+				'DP role: concreteVisitor
+				class IndexPeerVisitor {
+					-result: SynthNet_v1.3.java.lang.String
+					visitPacketItem(e : PacketItem)
+					visitRouteItem(e : RouteItem)
+					visitSocketItem(e : SocketItem)
+				}
+				'DP role: concreteElement
+				class PacketItem {
+					accept(v : PeerVisitor)
+					getPeer(): SynthNet_v1.3.java.lang.Object
+				}
+				'DP role: concreteElement
+				class RouteItem {
+					accept(v : PeerVisitor)
+					getEndpoint(): SynthNet_v1.3.java.lang.Object
+				}
+				'DP role: concreteElement
+				class SocketItem {
+					accept(v : PeerVisitor)
+					getDatagram(): SynthNet_v1.3.java.lang.Object
+				}
+				PeerVisitor <|.. PrintPeerVisitor
+				PeerVisitor <|.. IndexPeerVisitor
+				PeerItem <|.. PacketItem
+				PeerItem <|.. RouteItem
+				PeerItem <|.. SocketItem
+				SynthNet_v1.3.java.lang.String "result" <-- PrintPeerVisitor
+				SynthNet_v1.3.java.lang.String "result" <-- IndexPeerVisitor
+			}
+		}
+	}
+}
+@enduml

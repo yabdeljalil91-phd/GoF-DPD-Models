@@ -1,0 +1,46 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				class LoopConnection {
+					-current: LoopPhase
+					setPhase(s : LoopPhase)
+					pause()
+					submit()
+				}
+				interface LoopPhase {
+					pause(ctx : LoopConnection)
+					submit(ctx : LoopConnection)
+				}
+				class ClosedPhase {
+					pause(ctx : LoopConnection)
+					submit(ctx : LoopConnection)
+				}
+				class DraftPhase {
+					pause(ctx : LoopConnection)
+					submit(ctx : LoopConnection)
+				}
+				class ActivePhase {
+					pause(ctx : LoopConnection)
+					submit(ctx : LoopConnection)
+				}
+				class IdlePhase {
+					pause(ctx : LoopConnection)
+					submit(ctx : LoopConnection)
+				}
+				LoopPhase <|.. ClosedPhase
+				LoopPhase <|.. DraftPhase
+				LoopPhase <|.. ActivePhase
+				LoopPhase <|.. IdlePhase
+				LoopPhase "current" <-- LoopConnection
+				LoopPhase "loopPhase" <-- EffectConfig
+				LoopUtil "loopUtil" <-- ActivePhase
+				ActivePhase "activePhase" <-- TempoPanel
+				TempoUtil "tempoUtil" <-- LoopConnection
+				MixManager "INSTANCE" <-- MixManager
+			}
+		}
+	}
+}
+@enduml

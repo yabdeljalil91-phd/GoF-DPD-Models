@@ -1,0 +1,31 @@
+@startuml
+'Design pattern Iterator
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: concreteAggregate
+				class TrackRegistry {
+					-entries: SynthMedia_v2.1.java.lang.Object [*]
+					-size: JavaPrimitiveTypes.int
+					add(e : Track)
+					cursor(): SynthMedia_v2.1.java.util.Iterator
+				}
+				'DP role: concreteIterator
+				class TrackRegistryCursor {
+					-owner: TrackRegistry
+					-index: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): SynthMedia_v2.1.java.lang.Object
+					remove()
+				}
+				SynthMedia_v2.1.java.util.Iterator <|.. TrackRegistryCursor
+				SynthMedia_v2.1.java.lang.Object "entries 0..*" <-- TrackRegistry
+				JavaPrimitiveTypes.int "size" <-- TrackRegistry
+				TrackRegistry "owner" <-- TrackRegistryCursor
+				JavaPrimitiveTypes.int "index" <-- TrackRegistryCursor
+			}
+		}
+	}
+}
+@enduml

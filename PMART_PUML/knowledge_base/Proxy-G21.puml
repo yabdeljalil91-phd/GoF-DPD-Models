@@ -1,0 +1,39 @@
+@startuml
+'Design pattern Proxy
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: subject
+				interface PlaylistRepository {
+					getPlaylist(id : SynthMedia_v2.1.java.lang.String): SynthMedia_v2.1.java.lang.Object
+					resolve()
+				}
+				'DP role: realSubject
+				class DefaultPlaylistRepository {
+					<<Create>> DefaultPlaylistRepository()
+					getPlaylist(id : SynthMedia_v2.1.java.lang.String): SynthMedia_v2.1.java.lang.Object
+					resolve()
+				}
+				'DP role: proxy
+				class LoggingPlaylistRepository {
+					-real: DefaultPlaylistRepository
+					-log: SynthMedia_v2.1.java.util.ArrayList
+					getPlaylist(id : SynthMedia_v2.1.java.lang.String): SynthMedia_v2.1.java.lang.Object
+					resolve()
+				}
+				'DP role: client
+				class PlaylistController {
+					-service: PlaylistRepository
+					show()
+				}
+				PlaylistRepository <|.. DefaultPlaylistRepository
+				PlaylistRepository <|.. LoggingPlaylistRepository
+				DefaultPlaylistRepository "real" <-- LoggingPlaylistRepository
+				SynthMedia_v2.1.java.util.ArrayList "log" <-- LoggingPlaylistRepository
+				PlaylistRepository "service" <-- PlaylistController
+			}
+		}
+	}
+}
+@enduml

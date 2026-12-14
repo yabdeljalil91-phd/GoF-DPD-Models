@@ -1,0 +1,34 @@
+@startuml
+'Design pattern Strategy
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: context
+				class CodecEngine {
+					-strategy: CodecStrategy
+					<<Create>> CodecEngine(s : CodecStrategy)
+					setStrategy(s : CodecStrategy)
+					publishCodec(input : SynthMedia_v2.1.java.lang.Object): JavaPrimitiveTypes.double
+					getId(): JavaPrimitiveTypes.long
+				}
+				'DP role: strategy
+				abstract class CodecStrategy {
+					route(input : SynthMedia_v2.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class SecureCodecStrategy {
+					route(input : SynthMedia_v2.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class FastCodecStrategy {
+					route(input : SynthMedia_v2.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				CodecStrategy <|-- SecureCodecStrategy
+				CodecStrategy <|-- FastCodecStrategy
+				CodecStrategy "strategy" <-- CodecEngine
+			}
+		}
+	}
+}
+@enduml

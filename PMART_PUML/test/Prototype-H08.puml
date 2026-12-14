@@ -1,0 +1,49 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				interface RatePrototype {
+					clone(): SynthBank_v3.0.java.lang.Object
+					validate()
+				}
+				class PremiumRatePrototype {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> PremiumRatePrototype(other : PremiumRatePrototype)
+					clone(): SynthBank_v3.0.java.lang.Object
+					sync()
+				}
+				class WeightedRatePrototype {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> WeightedRatePrototype(other : WeightedRatePrototype)
+					clone(): SynthBank_v3.0.java.lang.Object
+					import()
+				}
+				class RemoteRatePrototype {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> RemoteRatePrototype(other : RemoteRatePrototype)
+					clone(): SynthBank_v3.0.java.lang.Object
+					archive()
+				}
+				class RateSpawner {
+					-prototypes: SynthBank_v3.0.java.util.HashMap
+					register(key : SynthBank_v3.0.java.lang.String, p : RatePrototype)
+					create(key : SynthBank_v3.0.java.lang.String): RatePrototype
+				}
+				SynthBank_v3.0.java.lang.Cloneable <|-- RatePrototype
+				RatePrototype <|.. PremiumRatePrototype
+				RatePrototype <|.. WeightedRatePrototype
+				RatePrototype <|.. RemoteRatePrototype
+				JavaPrimitiveTypes.int "weight" <-- PremiumRatePrototype
+				JavaPrimitiveTypes.int "level" <-- WeightedRatePrototype
+				JavaPrimitiveTypes.int "weight" <-- RemoteRatePrototype
+				SynthBank_v3.0.java.util.HashMap "prototypes" <-- RateSpawner
+				RatePrototype "defaultPrototype" <-- RateSpawner
+				StatementUtil <|-- SecureStatementUtil
+				RateSpawner "rateSpawner" <-- TellerUtil
+				MortgageRegistry "INSTANCE" <-- MortgageRegistry
+			}
+		}
+	}
+}
+@enduml

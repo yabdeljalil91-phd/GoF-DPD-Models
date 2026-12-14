@@ -1,0 +1,54 @@
+@startuml
+'Design pattern Builder
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: builder
+				interface FareSummaryWriter {
+					buildAttachments()
+					buildBody()
+					buildIndex()
+					getResult(): FareSummary
+				}
+				'DP role: concreteBuilder
+				class BasicFareSummaryWriter {
+					-buffer: SynthTravel_v2.4.java.lang.String
+					<<Create>> BasicFareSummaryWriter()
+					buildAttachments()
+					buildBody()
+					buildIndex()
+					getResult(): FareSummary
+				}
+				'DP role: concreteBuilder
+				class LinearFareSummaryWriter {
+					-buffer: SynthTravel_v2.4.java.lang.String
+					<<Create>> LinearFareSummaryWriter()
+					buildAttachments()
+					buildBody()
+					buildIndex()
+					getResult(): FareSummary
+				}
+				'DP role: product
+				class FareSummary {
+					-content: SynthTravel_v2.4.java.lang.String
+					<<Create>> FareSummary(content : SynthTravel_v2.4.java.lang.String)
+					getContent(): SynthTravel_v2.4.java.lang.String
+				}
+				'DP role: director
+				class FareSummaryDirector {
+					-builder: FareSummaryWriter
+					<<Create>> FareSummaryDirector(builder : FareSummaryWriter)
+					construct(): FareSummary
+				}
+				FareSummaryWriter <|.. BasicFareSummaryWriter
+				FareSummaryWriter <|.. LinearFareSummaryWriter
+				SynthTravel_v2.4.java.lang.String "buffer" <-- BasicFareSummaryWriter
+				SynthTravel_v2.4.java.lang.String "buffer" <-- LinearFareSummaryWriter
+				SynthTravel_v2.4.java.lang.String "content" <-- FareSummary
+				FareSummaryWriter "builder" <-- FareSummaryDirector
+			}
+		}
+	}
+}
+@enduml

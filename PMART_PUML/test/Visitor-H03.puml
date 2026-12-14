@@ -1,0 +1,50 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				interface DepositVisitor {
+					visitTransferElement(e : TransferElement)
+					visitAgencyElement(e : AgencyElement)
+					visitRateElement(e : RateElement)
+				}
+				abstract class DepositElement {
+					accept(v : DepositVisitor)
+				}
+				class PriceDepositVisitor {
+					-result: SynthBank_v3.0.java.lang.String
+					visitTransferElement(e : TransferElement)
+					visitAgencyElement(e : AgencyElement)
+					visitRateElement(e : RateElement)
+				}
+				class ValidateDepositVisitor {
+					-result: SynthBank_v3.0.java.lang.String
+					visitTransferElement(e : TransferElement)
+					visitAgencyElement(e : AgencyElement)
+					visitRateElement(e : RateElement)
+				}
+				class TransferElement {
+					accept(v : DepositVisitor)
+					getTeller(): SynthBank_v3.0.java.lang.Object
+				}
+				class AgencyElement {
+					accept(v : DepositVisitor)
+					getDeposit(): SynthBank_v3.0.java.lang.Object
+				}
+				class RateElement {
+					accept(v : DepositVisitor)
+					getStatement(): SynthBank_v3.0.java.lang.Object
+				}
+				DepositVisitor <|.. PriceDepositVisitor
+				DepositVisitor <|.. ValidateDepositVisitor
+				DepositElement <|-- TransferElement
+				DepositElement <|-- AgencyElement
+				DepositElement <|-- RateElement
+				SynthBank_v3.0.java.lang.String "result" <-- PriceDepositVisitor
+				SynthBank_v3.0.java.lang.String "result" <-- ValidateDepositVisitor
+				RateElement "rateElement" <-- TellerDao
+			}
+		}
+	}
+}
+@enduml

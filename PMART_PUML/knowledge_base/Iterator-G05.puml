@@ -1,0 +1,35 @@
+@startuml
+'Design pattern Iterator
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: concreteAggregate
+				class PalletRegistry {
+					-entries: SynthLogistics_v2.0.java.lang.Object [*]
+					-size: JavaPrimitiveTypes.int
+					add(e : Pallet)
+					elements(): SynthLogistics_v2.0.java.util.Iterator
+				}
+				'DP role: concreteIterator
+				class PalletRegistryIterator {
+					-owner: PalletRegistry
+					-index: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): SynthLogistics_v2.0.java.lang.Object
+					remove()
+				}
+				'DP role: client
+				class PalletPrinter {
+					print(a : PalletRegistry)
+				}
+				SynthLogistics_v2.0.java.util.Iterator <|.. PalletRegistryIterator
+				SynthLogistics_v2.0.java.lang.Object "entries 0..*" <-- PalletRegistry
+				JavaPrimitiveTypes.int "size" <-- PalletRegistry
+				PalletRegistry "owner" <-- PalletRegistryIterator
+				JavaPrimitiveTypes.int "index" <-- PalletRegistryIterator
+			}
+		}
+	}
+}
+@enduml

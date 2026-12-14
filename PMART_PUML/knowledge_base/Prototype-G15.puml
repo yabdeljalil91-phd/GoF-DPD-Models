@@ -1,0 +1,52 @@
+@startuml
+'Design pattern Prototype
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: prototype
+				interface ManifestItem {
+					clone(): SynthLogistics_v2.0.java.lang.Object
+					save()
+				}
+				'DP role: concretePrototype
+				class CompactManifestItem {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> CompactManifestItem(other : CompactManifestItem)
+					clone(): SynthLogistics_v2.0.java.lang.Object
+					process()
+				}
+				'DP role: concretePrototype
+				class FastManifestItem {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> FastManifestItem(other : FastManifestItem)
+					clone(): SynthLogistics_v2.0.java.lang.Object
+					prepare()
+				}
+				'DP role: concretePrototype
+				class PortableManifestItem {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> PortableManifestItem(other : PortableManifestItem)
+					clone(): SynthLogistics_v2.0.java.lang.Object
+					schedule()
+				}
+				'DP role: client
+				class ManifestPalette {
+					-prototypes: SynthLogistics_v2.0.java.util.HashMap
+					register(key : SynthLogistics_v2.0.java.lang.String, p : ManifestItem)
+					create(key : SynthLogistics_v2.0.java.lang.String): ManifestItem
+				}
+				SynthLogistics_v2.0.java.lang.Cloneable <|-- ManifestItem
+				ManifestItem <|.. CompactManifestItem
+				ManifestItem <|.. FastManifestItem
+				ManifestItem <|.. PortableManifestItem
+				JavaPrimitiveTypes.int "color" <-- CompactManifestItem
+				JavaPrimitiveTypes.int "level" <-- FastManifestItem
+				JavaPrimitiveTypes.int "color" <-- PortableManifestItem
+				SynthLogistics_v2.0.java.util.HashMap "prototypes" <-- ManifestPalette
+				ManifestItem "defaultPrototype" <-- ManifestPalette
+			}
+		}
+	}
+}
+@enduml

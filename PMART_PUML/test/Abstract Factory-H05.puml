@@ -1,0 +1,116 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				interface SymbolFactory {
+					createBuild(): BuildView
+					createBreakpoint(): BreakpointView
+					createRefactoring(): RefactoringView
+				}
+				interface BuildView {
+					merge()
+					getBuild(): SynthIDE_v1.1.java.lang.Object
+				}
+				interface BreakpointView {
+					apply()
+					getBreakpoint(): SynthIDE_v1.1.java.lang.Object
+				}
+				interface RefactoringView {
+					resolve()
+					getRefactoring(): SynthIDE_v1.1.java.lang.Object
+				}
+				class LinearSymbolFactory {
+					<<Create>> LinearSymbolFactory()
+					createBuild(): BuildView
+					createBreakpoint(): BreakpointView
+					createRefactoring(): RefactoringView
+				}
+				class LinearBuildView {
+					<<Create>> LinearBuildView()
+					import()
+					getBuild(): SynthIDE_v1.1.java.lang.Object
+					setName(name : SynthIDE_v1.1.java.lang.String)
+				}
+				class LinearBreakpointView {
+					<<Create>> LinearBreakpointView()
+					render()
+					getBreakpoint(): SynthIDE_v1.1.java.lang.Object
+					-logTrace(msg : SynthIDE_v1.1.java.lang.String)
+				}
+				class LinearRefactoringView {
+					<<Create>> LinearRefactoringView()
+					apply()
+					getRefactoring(): SynthIDE_v1.1.java.lang.Object
+				}
+				class SmartSymbolFactory {
+					<<Create>> SmartSymbolFactory()
+					createBuild(): BuildView
+					createBreakpoint(): BreakpointView
+					createRefactoring(): RefactoringView
+				}
+				class SmartBuildView {
+					<<Create>> SmartBuildView()
+					process()
+					getBuild(): SynthIDE_v1.1.java.lang.Object
+					getId(): JavaPrimitiveTypes.long
+				}
+				class SmartBreakpointView {
+					<<Create>> SmartBreakpointView()
+					archive()
+					getBreakpoint(): SynthIDE_v1.1.java.lang.Object
+				}
+				class SmartRefactoringView {
+					<<Create>> SmartRefactoringView()
+					load()
+					getRefactoring(): SynthIDE_v1.1.java.lang.Object
+					isDirty(): JavaPrimitiveTypes.boolean
+				}
+				class CompactSymbolFactory {
+					<<Create>> CompactSymbolFactory()
+					createBuild(): BuildView
+					createBreakpoint(): BreakpointView
+					createRefactoring(): RefactoringView
+				}
+				class CompactBuildView {
+					<<Create>> CompactBuildView()
+					merge()
+					getBuild(): SynthIDE_v1.1.java.lang.Object
+					setName(name : SynthIDE_v1.1.java.lang.String)
+				}
+				class CompactBreakpointView {
+					<<Create>> CompactBreakpointView()
+					import()
+					getBreakpoint(): SynthIDE_v1.1.java.lang.Object
+					getRefactoringCount(): JavaPrimitiveTypes.int
+				}
+				class CompactRefactoringView {
+					<<Create>> CompactRefactoringView()
+					resolve()
+					getRefactoring(): SynthIDE_v1.1.java.lang.Object
+				}
+				class SymbolController {
+					-factory: SymbolFactory
+					<<Create>> SymbolController(factory : SymbolFactory)
+					build(): BuildView
+				}
+				SymbolFactory <|.. LinearSymbolFactory
+				BuildView <|.. LinearBuildView
+				BreakpointView <|.. LinearBreakpointView
+				RefactoringView <|.. LinearRefactoringView
+				SymbolFactory <|.. SmartSymbolFactory
+				BuildView <|.. SmartBuildView
+				BreakpointView <|.. SmartBreakpointView
+				RefactoringView <|.. SmartRefactoringView
+				SymbolFactory <|.. CompactSymbolFactory
+				BuildView <|.. CompactBuildView
+				BreakpointView <|.. CompactBreakpointView
+				RefactoringView <|.. CompactRefactoringView
+				SymbolFactory "factory" <-- SymbolController
+				SmartSymbolFactory "smartSymbolFactory" <-- SymbolEvent
+				BufferUtil "bufferUtil" <-- BuildView
+			}
+		}
+	}
+}
+@enduml

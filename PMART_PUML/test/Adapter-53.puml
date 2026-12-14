@@ -3,6 +3,10 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 	package org {
 		package openide {
 			package filesystems {
+				'/** 
+				' * This singleton object contains all  {@link FileSystem}s in the IDE. <P> At any given time, no two file systems in the pool may share the same  {@link FileSystem#getSystemName name}(unless all but one are  {@link FileSystem#isValid invalid}). <p>Use  {@link TopManager#getRepository} to retrieve the singleton.
+				' * @author Jaroslav Tulach, Petr Hamernik
+				' */
 				class Repository {
 					-{static} defaultPool: Repository
 					-fileSystems: Netbeans_v1.0.x.java.util.ArrayList
@@ -12,27 +16,127 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					{const} serialVersionUID: JavaPrimitiveTypes.long = -6344768369160069704
 					-system: FileSystem
 					-vetoListener: Netbeans_v1.0.x.java.beans.VetoableChangeListener
+					'/** 
+					' * Creates new instance of file system pool and registers it as the default one. Also registers the default file system.
+					' * @param def the default filesystem
+					' */
 					<<Create>> Repository(def : FileSystem)
+					'/** 
+					' * Adds new file system to the pool. <em>Note</em> that a file system cannot be assigned to more than one file system pool at one time (though currently there is only one pool anyway).
+					' * @param fs file system to add
+					' */
 					addFileSystem(fs : FileSystem)
+					'/** 
+					' * Adds new listener.
+					' * @param list the listener
+					' */
 					addRepositoryListener(list : RepositoryListener)
+					'/** 
+					' * Returns enumeration of all file systems.
+					' * @return enumeration of type {@link FileSystem}
+					' */
 					fileSystems(): Netbeans_v1.0.x.java.util.Enumeration
+					'/** 
+					' * Finds file when its name is provided. It scans in the list of file systems and asks them for the specified file by a call to {@link FileSystem#find find}. The first object that is found is returned or <CODE>null</CODE> if none of the file systems contain such a file.
+					' * @param aPackage package name where each package is separated by a dot
+					' * @param name name of the file (without dots) or <CODE>null</CODE> ifone wants to obtain the name of a package and not a file in it
+					' * @param ext extension of the file or <CODE>null</CODE> if one needsa package and not a file name
+					' * @return {@link FileObject} that represents file with given name or<CODE>null</CODE> if the file does not exist
+					' */
 					find(aPackage : Netbeans_v1.0.x.java.lang.String, name : Netbeans_v1.0.x.java.lang.String, ext : Netbeans_v1.0.x.java.lang.String): FileObject
+					'/** 
+					' * Finds all files among all file systems matching a given name, returning all matches. All file systems are queried with  {@link FileSystem#find}.
+					' * @param aPackage package name where each package is separated by a dot
+					' * @param name name of the file (without dots) or <CODE>null</CODE> ifone wants to obtain the name of a package and not a file in it
+					' * @param ext extension of the file or <CODE>null</CODE> if one needsa package and not a file name
+					' * @return enumeration of {@link FileObject}s
+					' */
 					findAll(aPackage : Netbeans_v1.0.x.java.lang.String, name : Netbeans_v1.0.x.java.lang.String, ext : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.util.Enumeration
+					'/** 
+					' * Searches for the given resource among all file systems, returning all matches.
+					' * @param name name of the resource
+					' * @return enumeration of {@link FileObject}s
+					' */
 					findAllResources(name : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.util.Enumeration
+					'/** 
+					' * Finds file system when only its system name is known.
+					' * @param systemName {@link FileSystem#getSystemName name} of the file system
+					' * @return the file system or <CODE>null</CODE> if there is no suchfile system
+					' */
 					findFileSystem(systemName : Netbeans_v1.0.x.java.lang.String): FileSystem
+					'/** 
+					' * Searches for the given resource among all file systems.
+					' * @see FileSystem#findResource
+					' * @param name a name of the resource
+					' * @return file object or <code>null</code> if the resource can not be found
+					' */
 					findResource(name : Netbeans_v1.0.x.java.lang.String): FileObject
+					'/** 
+					' * Fire info about changes in the file system pool.
+					' * @param fs file system
+					' * @param add <CODE>true</CODE> if the file system is added,<CODE>false</CODE> if it is removed
+					' */
 					-fireFileSystem(fs : FileSystem, add : JavaPrimitiveTypes.boolean)
+					'/** 
+					' * Fires info about reodering
+					' * @param perm
+					' */
 					-fireFileSystemReordered(perm : JavaPrimitiveTypes.int)
+					'/** 
+					' * Gets the default filesystem of the IDE.
+					' * @return the default filesystem
+					' */
 					getDefaultFileSystem(): FileSystem
+					'/** 
+					' * Returns enumeration of all file systems.
+					' * @return enumeration of type {@link FileSystem}
+					' */
 					getFileSystems(): Netbeans_v1.0.x.java.util.Enumeration
+					'/** 
+					' * Initialazes the pool.
+					' * @exception SecurityException if CoronaStreamHandlerFactory is already registered.
+					' */
 					-init()
+					'/** 
+					' * @return true if the parameter describes a permutation 
+					' */
 					-{static} isPermutation(perm : JavaPrimitiveTypes.int): JavaPrimitiveTypes.boolean
+					'/** 
+					' * Reads object from stream. Reads all filesystems. Persistent and system file systems are untouched; all others are removed and possibly reread.
+					' * @param oos object output stream
+					' * @exception IOException if an error occures
+					' * @exception ClassNotFoundException if read class is not found
+					' */
 					readExternal(ois : Netbeans_v1.0.x.java.io.ObjectInput)
+					'/** 
+					' * Removes a file system from the pool.
+					' * @param fs file system to remove
+					' */
 					removeFileSystem(fs : FileSystem)
+					'/** 
+					' * Removes listener.
+					' * @param list the listener
+					' */
 					removeRepositoryListener(list : RepositoryListener)
+					'/** 
+					' * Reorders  {@link FileSystem}s by given permutation. For example, if there are three file systems, <code>new int[] {2, 0, 1}</code> cycles the file systems forwards.
+					' * @param perm an array of integers
+					' * @throws IllegalArgumentException if the array is not a permutation, or is not the same length as the current number of file systems in the pool
+					' */
 					reorder(perm : JavaPrimitiveTypes.int)
+					'/** 
+					' * Returns a sorted array of file systems. 
+					' */
 					toArray(): FileSystem
+					'/** 
+					' * Saves pool to stream by saving all file systems. The default (system) file system, or any non-persistent file systems, are skipped.
+					' * @param oos object output stream
+					' * @exception IOException if an error occures
+					' */
 					writeExternal(oos : Netbeans_v1.0.x.java.io.ObjectOutput)
+					'/** 
+					' * Writes the object to the stream.
+					' */
 					-writeReplace(): Netbeans_v1.0.x.java.lang.Object
 				}
 				abstract class FileSystem {
@@ -258,6 +362,10 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 				Transfer "transfer" <-- AbstractFileSystem
 			}
 			package util {
+				'/** 
+				' * Property change listener that delegates to another one change listener but hold only weak reference to that listener, so it does not prevent it to be finalized.
+				' * @author Jaroslav Tulach
+				' */
 				abstract class WeakListener {
 					-{static} CLEANER_TASK: Task
 					-{static} CLEANER_TIME: JavaPrimitiveTypes.int
@@ -266,24 +374,59 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					listenerClass: Netbeans_v1.0.x.java.lang.Class
 					-ref: Netbeans_v1.0.x.java.lang.ref.Reference
 					-source: Netbeans_v1.0.x.java.lang.ref.Reference
+					'/** 
+					' * @param listenerClass class of the listener
+					' * @param l listener to delegate to
+					' */
 					#<<Create>> WeakListener(listenerClass : Netbeans_v1.0.x.java.lang.Class, l : Netbeans_v1.0.x.java.util.EventListener)
 					{static} change(l : Netbeans_v1.0.x.javax.swing.event.ChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.javax.swing.event.ChangeListener
 					{static} document(l : Netbeans_v1.0.x.javax.swing.event.DocumentListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.javax.swing.event.DocumentListener
 					{static} fileChange(l : Netbeans_v1.0.x.org.openide.filesystems.FileChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.filesystems.FileChangeListener
 					{static} fileStatus(l : Netbeans_v1.0.x.org.openide.filesystems.FileStatusListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.filesystems.FileStatusListener
 					{static} focus(l : Netbeans_v1.0.x.java.awt.event.FocusListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.java.awt.event.FocusListener
+					'/** 
+					' * Getter for the target listener.
+					' * @param event the event the we want to distribute
+					' * @return null if there is no listener because it has been finalized
+					' */
 					#get(ev : Netbeans_v1.0.x.java.util.EventObject): Netbeans_v1.0.x.java.util.EventListener
+					'/** 
+					' * Creates a weak listener. The sample usage code is <PRE> AnySource source; AnyListener listener; AnyListener weak = WeakListener.any (listener, source); source.addAnyListener (weak); </PRE>
+					' * @param l the listener to delegate to
+					' * @param source the source that the listener should detach from when listener <CODE>l</CODE>is no longer used, can be <CODE>null</CODE>
+					' */
 					{static} node(l : Netbeans_v1.0.x.org.openide.nodes.NodeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.nodes.NodeListener
 					{static} operation(l : Netbeans_v1.0.x.org.openide.loaders.OperationListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.loaders.OperationListener
 					{static} propertyChange(l : Netbeans_v1.0.x.java.beans.PropertyChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.java.beans.PropertyChangeListener
+					'/** 
+					' * Removes a listener if the source field is filled.
+					' */
 					-removeListener()
+					'/** 
+					' * Tries to find a removePropertyChangeListener method and invoke it
+					' * @param source the source object
+					' */
 					-removeListener(source : Netbeans_v1.0.x.java.lang.Object)
+					'/** 
+					' * Method name to use for removing the listener.
+					' * @return name of method of the source object that should be usedto remove the listener from listening on source of events
+					' */
 					#removeMethodName(): Netbeans_v1.0.x.java.lang.String
 					{static} repository(l : Netbeans_v1.0.x.org.openide.filesystems.RepositoryListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.filesystems.RepositoryListener
+					'/** 
+					' * Setter for source
+					' */
 					setSource(source : Netbeans_v1.0.x.java.lang.Object)
+					'/** 
+					' * To string.
+					' */
 					toString(): Netbeans_v1.0.x.java.lang.String
 					{static} vetoableChange(l : Netbeans_v1.0.x.java.beans.VetoableChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.java.beans.VetoableChangeListener
 				}
+				'/** 
+				' * Factory for JDK 1.2.
+				' * @author Jaroslav Tulach
+				' */
 				class WeakListener12 {
 					<<Create>> WeakListener12()
 					change(l : Netbeans_v1.0.x.javax.swing.event.ChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.javax.swing.event.ChangeListener
@@ -297,9 +440,16 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					repository(l : Netbeans_v1.0.x.org.openide.filesystems.RepositoryListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.filesystems.RepositoryListener
 					vetoableChange(l : Netbeans_v1.0.x.java.beans.VetoableChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.java.beans.VetoableChangeListener
 				}
+				'/** 
+				' * Factory for JDK 1.3. Uses java.lang.reflect.Proxy
+				' * @author Jaroslav Tulach
+				' */
 				class WeakListener13 {
 					<<Create>> WeakListener13()
 					change(l : Netbeans_v1.0.x.javax.swing.event.ChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.javax.swing.event.ChangeListener
+					'/** 
+					' * Creates a proxy for given class
+					' */
 					-{static} create(clazz : Netbeans_v1.0.x.java.lang.Class, listener : Netbeans_v1.0.x.java.util.EventListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.java.lang.Object
 					document(l : Netbeans_v1.0.x.javax.swing.event.DocumentListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.javax.swing.event.DocumentListener
 					fileChange(l : Netbeans_v1.0.x.org.openide.filesystems.FileChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.filesystems.FileChangeListener
@@ -378,6 +528,10 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 		package netbeans {
 			package modules {
 				package form {
+					'/** 
+					' * Module installation class for Form Editor
+					' * @author Ian Formanek
+					' */
 					class FormEditorModule {
 						-{const} defaultAWTComponents: Netbeans_v1.0.x.java.lang.String [*]
 						-{const} defaultBeansComponents: Netbeans_v1.0.x.java.lang.String [*]
@@ -394,11 +548,20 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 						-createInstances(folder : Netbeans_v1.0.x.org.openide.filesystems.FileObject, classNames : Netbeans_v1.0.x.java.lang.String, iconNames : Netbeans_v1.0.x.java.lang.String, componentErrors : Netbeans_v1.0.x.java.util.Collection)
 						-formatName(className : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.String
 						-installActions()
+						'/** 
+						' * Module installed for the first time. 
+						' */
 						installed()
 						-{static} localizeFile(file : Netbeans_v1.0.x.org.openide.filesystems.FileObject)
+						'/** 
+						' * Module installed again. 
+						' */
 						restored()
 						-{static} timerBeanHack()
 						-uninstallActions()
+						'/** 
+						' * Module was uninstalled. 
+						' */
 						uninstalled()
 					}
 					Netbeans_v1.0.x.org.openide.modules.ModuleInstall <|-- FormEditorModule
@@ -414,13 +577,27 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 				}
 				package javadoc {
 					package search {
+						'/** 
+						' * Implements children for basic source code patterns
+						' * @author Petr Hrebejk
+						' */
 						class JavaDocChildren {
 							-capabilityPCL: Netbeans_v1.0.x.java.beans.PropertyChangeListener
 							-fsPCL: Netbeans_v1.0.x.java.beans.PropertyChangeListener
 							-wCapabilityPCL: Netbeans_v1.0.x.java.beans.PropertyChangeListener
 							-wFsPCL: Netbeans_v1.0.x.java.beans.PropertyChangeListener
+							'/** 
+							' * Create pattern children. The children are initilay unfiltered.
+							' * @param elemrent the atteached class. For this class we recognize the patterns 
+							' */
 							<<Create>> JavaDocChildren()
+							'/** 
+							' * Called when the preparetion of nodes is needed
+							' */
 							#addNotify()
+							'/** 
+							' * Creates nodes for given key.
+							' */
 							#createNodes(key : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.nodes.Node
 							fileSystemAdded(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
 							fileSystemPoolReordered(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryReorderedEvent)
@@ -429,6 +606,9 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 							-getFSChildren(fs : Netbeans_v1.0.x.org.openide.filesystems.FileSystem): Netbeans_v1.0.x.org.openide.nodes.Children
 							refreshAll()
 							refreshFs(fs : Netbeans_v1.0.x.java.lang.Object)
+							'/** 
+							' * Called when all children are garbage collected 
+							' */
 							#removeNotify()
 						}
 						Netbeans_v1.0.x.org.openide.nodes.Children.Keys <|-- JavaDocChildren
@@ -440,6 +620,10 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					}
 				}
 				package vcs {
+					'/** 
+					' * This class is used by CommandLineVcsFileSystem to access files and directories in both VCS and local disk. It holds tree of directories that were loaded from VCS with list of their files and subdirectories in a memory cache. <br> Memory cache is also saved to disk cache (in NetBeansHome/system/vcs/cache directory). This enables fast access to structure of directories after restart of IDE. <br> VCS directories are first searched for in memory cache than in disk cache. If they are not found in disk cache they are automatically readed from VCS. Local directories are not chached and are readed again every time the directory is refreshed. Local directories can be refreshed automatically by setting refresh time greater than 0. VCS directories are never refreshed automatically. To refresh VCS directories from VCS user has to call <B>Version Control|Refresh</B> action on the directory.
+					' * @author Michal Fadljevic, Pavel Buzek
+					' */
 					class VcsCache {
 						-D: Netbeans_v1.0.x.org.netbeans.modules.vcs.util.Debug
 						-E: Netbeans_v1.0.x.org.netbeans.modules.vcs.util.Debug
@@ -453,13 +637,26 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 						-pathsQueue: Netbeans_v1.0.x.java.util.Vector
 						<<Create>> VcsCache(fileSystem : VcsFileSystem, cacheDir : Netbeans_v1.0.x.java.lang.String)
 						addFile(path : Netbeans_v1.0.x.java.lang.String)
+						'/** 
+						' * Add the folder in memory cache and put it in the list of parent`s subdirectories.
+						' * @param path path to folder from root of VCS
+						' */
 						addFolder(path : Netbeans_v1.0.x.java.lang.String)
 						-arrayToLine(sa : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.String
 						-deleteDir(dir : Netbeans_v1.0.x.java.io.File): JavaPrimitiveTypes.boolean
 						-deleteDirFromDiskCache(path : Netbeans_v1.0.x.java.lang.String)
+						'/** 
+						' * Sorts directories and files so that dirs are first.
+						' * @param path path of directoru\ty
+						' * @param files original list of files and subdirs
+						' * @return sorted list
+						' */
 						dirsFirst(path : Netbeans_v1.0.x.java.lang.String, files : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.String
 						fileSystemAdded(p1 : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
 						fileSystemPoolReordered(p1 : Netbeans_v1.0.x.org.openide.filesystems.RepositoryReorderedEvent)
+						'/** 
+						' * Remove cache directory when filesystem is removed.
+						' */
 						fileSystemRemoved(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
 						g(s : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.String
 						g(s : Netbeans_v1.0.x.java.lang.String, obj : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.java.lang.String
@@ -469,22 +666,63 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 						getFile(path : Netbeans_v1.0.x.java.lang.String): VcsFile
 						getFileLocker(path : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.String
 						getFileStatus(path : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.String
+						'/** 
+						' * This method should be called by file system to obtain complete list of files and subdirectories of a directory. List of local files and dirs is refreshed.
+						' * @param path path of directory
+						' * @return merged list of VCS and local files
+						' */
 						getFilesAndSubdirs(path : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.String
+						'/** 
+						' * This method should be called by file system to obtain complete list of files and subdirectories of a directory. List only local files and dirs. No Version Control command is run.
+						' * @param path path of directory
+						' * @return merged list of VCS and local files
+						' */
 						getLocalFilesAndSubdirs(path : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.String
 						getLocker(importantFiles : Netbeans_v1.0.x.java.util.Vector): Netbeans_v1.0.x.java.lang.String
 						getStatus(importantFiles : Netbeans_v1.0.x.java.util.Vector): Netbeans_v1.0.x.java.lang.String
+						'/** 
+						' * To be called when any change on directory occures that results in diferent appearence.
+						' */
 						-heyDoRefreshDir(path : Netbeans_v1.0.x.java.lang.String)
+						'/** 
+						' * To be called when any change on directory occures that results in diferent appearence.
+						' */
 						-heyDoRefreshDirRecursive(dir : VcsDir)
 						isDir(path : Netbeans_v1.0.x.java.lang.String): JavaPrimitiveTypes.boolean
 						isFile(path : Netbeans_v1.0.x.java.lang.String): JavaPrimitiveTypes.boolean
 						isLocalFilesAdd(): JavaPrimitiveTypes.boolean
 						-lineToStringArray(line : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.String
 						-readDir(path : Netbeans_v1.0.x.java.lang.String, recursive : JavaPrimitiveTypes.boolean)
+						'/** 
+						' * Called by VcsDirReader when asynchronous reading of directory is completed.
+						' * @param dir directory that was read by VcsDirReader
+						' * @param rawData vector of <CODE>String[]</CODE> that describes files and subdirectories,it is stored in disk cache
+						' */
 						readDirFinished(dir : VcsDir, rawData : Netbeans_v1.0.x.java.util.Vector, success : JavaPrimitiveTypes.boolean)
+						'/** 
+						' * Called by VcsDirReader when asynchronous recursive reading of directory is completed.
+						' * @param dir directory that was read by VcsDirReader
+						' * @param rawData vector of <CODE>String[]</CODE> that describes files and subdirectories,it is stored in disk cache
+						' */
 						readDirFinishedRecursive(dir : VcsDir, rawData : VcsDirContainer, success : JavaPrimitiveTypes.boolean)
+						'/** 
+						' * Read contents of directory from disk cache and register directory into memory cache.
+						' * @return VcsDir object or null when the directory is not in cache
+						' */
 						-readDirFromDiskCache(path : Netbeans_v1.0.x.java.lang.String): VcsDir
+						'/** 
+						' * Force refresh of directory. Delete the directory from cache and read it.
+						' * @param path complete name of directory to refresh
+						' */
 						refreshDir(path : Netbeans_v1.0.x.java.lang.String)
+						'/** 
+						' * Force recursive refresh of directory. Delete the directory from cache and read it.
+						' * @param path complete name of directory to refresh
+						' */
 						refreshDirRecursive(path : Netbeans_v1.0.x.java.lang.String)
+						'/** 
+						' * Read list of files/directories in the specified directory on local disk and add it to existing contents of the directory. Only files that were not read from VCS are added. Registry each directory added into memory cache.
+						' */
 						-refreshLocalFiles(dir : VcsDir, path : Netbeans_v1.0.x.java.lang.String)
 						-refreshLocalFilesRecursively(dir : VcsDir, path : Netbeans_v1.0.x.java.lang.String)
 						-registerInMemoryCache(path : Netbeans_v1.0.x.java.lang.String, dir : VcsDir)
@@ -729,66 +967,234 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 				}
 			}
 			package core {
+				'/** 
+				' * Classloader for the filesystem pool. Attaches itself as a listener to each file a class has been loaded from. If such a file is deleted, modified or renamed clears the global variable that holds "current" classloader, so on next request for current one new is created.
+				' * @author Jaroslav Tulach
+				' */
 				class ClassLoaderSupport {
 					-{static} current: ClassLoaderSupport
 					-listener: Netbeans_v1.0.x.org.openide.filesystems.FileChangeListener
 					-{static} pool: Netbeans_v1.0.x.org.openide.filesystems.Repository
+					'/** 
+					' * Constructor that attaches itself to the filesystem pool.
+					' */
 					<<Create>> ClassLoaderSupport()
+					'/** 
+					' * Creates new classloader. Synchronized to allow only one access the current at time.
+					' */
 					{static} createClassLoader(): Netbeans_v1.0.x.java.lang.ClassLoader
+					'/** 
+					' * @return the current classloader for the system 
+					' */
 					{static} currentClassLoader(): Netbeans_v1.0.x.java.lang.ClassLoader
+					'/** 
+					' * Fired when a file attribute has been changed.
+					' * @param fe the event describing context where action has taken place,the name of attribute and old and new value.
+					' */
 					fileAttributeChanged(fe : Netbeans_v1.0.x.org.openide.filesystems.FileAttributeEvent)
+					'/** 
+					' * Fired when a file has been changed.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileChanged(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a new file has been created. This action can only be listened in folders containing the created file up to the root of file system.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileDataCreated(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a file has been deleted.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileDeleted(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a new folder has been created. This action can only be listened in folders containing the created file up to the root of file system.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileFolderCreated(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a file has been renamed.
+					' * @param fe the event describing context where action has taken placeand the original name and extension.
+					' */
 					fileRenamed(fe : Netbeans_v1.0.x.org.openide.filesystems.FileRenameEvent)
+					'/** 
+					' * Called when new file system is added to the pool.
+					' * @param ev event describing the action
+					' */
 					fileSystemAdded(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
+					'/** 
+					' * Resets the loader.
+					' */
 					fileSystemPoolReordered(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryReorderedEvent)
+					'/** 
+					' * Called when a file system is deleted from the pool.
+					' * @param ev event describing the action
+					' */
 					fileSystemRemoved(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
+					'/** 
+					' * When looking for a file, register listener on its changes.
+					' * @param name of the class
+					' * @return the Class or null
+					' */
 					#findClass(name : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.Class
+					'/** 
+					' * Resets the loader, removes it from listneing on all known objects.
+					' */
 					-reset()
+					'/** 
+					' * Resets the loader.
+					' */
 					{static} resetLoader()
+					'/** 
+					' * Tests whether this object is current loader and if so, clears the loader.
+					' * @param fo file object that initiated the action
+					' */
 					-test(fo : Netbeans_v1.0.x.org.openide.filesystems.FileObject)
+					'/** 
+					' * If this object is not current classloader, removes it from listening on given file object.
+					' */
 					-testRemove(fo : Netbeans_v1.0.x.org.openide.filesystems.FileObject)
 				}
+				'/** 
+				' * Data system encapsulates logical structure of more file systems. It also allows filtering of content of DataFolders
+				' * @author Jaroslav Tulach, Petr Hamernik
+				' */
 				class DataSystem {
 					-{static} def: DataSystem
 					-fileSystemPool: Netbeans_v1.0.x.org.openide.filesystems.Repository
 					filter: Netbeans_v1.0.x.org.openide.loaders.DataFilter
+					'/** 
+					' * Constructor.
+					' * @param fsp file system pool
+					' * @param filter the filter for filtering files
+					' */
 					-<<Create>> DataSystem(ch : Netbeans_v1.0.x.org.openide.nodes.Children, fsp : Netbeans_v1.0.x.org.openide.filesystems.Repository, filter : Netbeans_v1.0.x.org.openide.loaders.DataFilter)
+					'/** 
+					' * Constructor. Uses default file system pool.
+					' * @param filter the filter to use
+					' */
 					-<<Create>> DataSystem(ch : Netbeans_v1.0.x.org.openide.nodes.Children, filter : Netbeans_v1.0.x.org.openide.loaders.DataFilter)
+					'/** 
+					' * Getter for set of actions that should be present in the popup menu of this node. This set is used in construction of menu returned from getContextMenu and specially when a menu for more nodes is constructed.
+					' * @return array of system actions that should be in popup menu
+					' */
 					createActions(): Netbeans_v1.0.x.org.openide.util.actions.SystemAction
+					'/** 
+					' * Creates data folder that will represent the file system.
+					' * @param fs the file system
+					' * @return the DataFolder that will represent it
+					' */
 					{static} createRoot(fs : Netbeans_v1.0.x.org.openide.filesystems.FileSystem): Netbeans_v1.0.x.org.openide.loaders.DataFolder
+					'/** 
+					' * Called when new file system is added to the pool.
+					' * @param ev event describing the action
+					' */
 					fileSystemAdded(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
+					'/** 
+					' * Called when the fsp is reordered 
+					' */
 					fileSystemPoolReordered(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryReorderedEvent)
+					'/** 
+					' * Called when a file system is deleted from the pool.
+					' * @param ev event describing the action
+					' */
 					fileSystemRemoved(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
+					'/** 
+					' * Factory for DataSystem instances 
+					' */
 					{static} getDataSystem(filter : Netbeans_v1.0.x.org.openide.loaders.DataFilter): DataSystem
+					'/** 
+					' * Gets a DataSystem 
+					' */
 					{static} getDataSystem(): DataSystem
+					'/** 
+					' * writes this node to ObjectOutputStream and its display name
+					' */
 					getHandle(): Netbeans_v1.0.x.org.openide.nodes.Node.Handle
 					getHelpCtx(): Netbeans_v1.0.x.org.openide.util.HelpCtx
+					'/** 
+					' * @return available new types 
+					' */
 					getNewTypes(): Netbeans_v1.0.x.org.openide.util.datatransfer.NewType
 					initialize()
+					'/** 
+					' * Refreshes the pool.
+					' */
 					refresh()
+					'/** 
+					' * Refreshes the pool.
+					' * @param fs file system to remove
+					' */
 					refresh(fs : Netbeans_v1.0.x.org.openide.filesystems.FileSystem)
 				}
+				'/** 
+				' * This object represents all filesystems in the filesystem pool, allow access to their contents.
+				' * @author Jaroslav Tulach, Ian Formanek, Petr Hamernik, Ales Novak
+				' */
 				class FSPoolNode {
 					-{static} fsPoolNode: FSPoolNode
 					{const} serialVersionUID: JavaPrimitiveTypes.long = -4473075136923511393
+					'/** 
+					' * used in constructor and readObject 
+					' */
 					-<<Create>> FSPoolNode(children : DSMap)
+					'/** 
+					' * @return possible actions on FSPool 
+					' */
 					createActions(): Netbeans_v1.0.x.org.openide.util.actions.SystemAction
+					'/** 
+					' * Creates new FSPoolNode 
+					' */
 					-{static} createFSPoolNode(): FSPoolNode
+					'/** 
+					' * Allows paste of file systems.
+					' */
 					#createPasteTypes(t : Netbeans_v1.0.x.java.awt.datatransfer.Transferable, l : Netbeans_v1.0.x.java.util.List)
+					'/** 
+					' * Called when new file system is added to the pool.
+					' * @param ev event describing the action
+					' */
 					fileSystemAdded(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
+					'/** 
+					' * Called when the fsp is reordered 
+					' */
 					fileSystemPoolReordered(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryReorderedEvent)
+					'/** 
+					' * Called when a file system is deleted from the pool.
+					' * @param ev event describing the action
+					' */
 					fileSystemRemoved(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
+					'/** 
+					' * @return an instance of FSPoolNode 
+					' */
 					{static} getFSPoolNode(): FSPoolNode
+					'/** 
+					' * Gets a handle object for serialization. 
+					' */
 					getHandle(): Netbeans_v1.0.x.org.openide.nodes.Node.Handle
 					getHelpCtx(): Netbeans_v1.0.x.org.openide.util.HelpCtx
+					'/** 
+					' * @return available new types 
+					' */
 					getNewTypes(): Netbeans_v1.0.x.org.openide.util.datatransfer.NewType
+					'/** 
+					' * Initialize 
+					' */
 					-init()
+					'/** 
+					' * Refreshes the pool.
+					' */
 					refresh()
+					'/** 
+					' * Refreshes the pool.
+					' * @param fs file system to remove
+					' */
 					refresh(fs : Netbeans_v1.0.x.org.openide.filesystems.FileSystem)
 				}
+				'/** 
+				' * Produces list of packages.
+				' * @author   Jan Jancura, Jaroslav Tulach
+				' */
 				class Packages {
 					-{const} MIN_LIMIT: JavaPrimitiveTypes.int = 8
 					-{const} MUL_LIMIT: JavaPrimitiveTypes.int = 2
@@ -805,28 +1211,102 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					-weakPCL: Netbeans_v1.0.x.java.beans.PropertyChangeListener
 					-<<Create>> Packages()
 					addPropertyChangeListener(pcl : Netbeans_v1.0.x.java.beans.PropertyChangeListener)
+					'/** 
+					' * Comparator for two FileObjects representing folders.
+					' */
 					compare(o1 : Netbeans_v1.0.x.java.lang.Object, o2 : Netbeans_v1.0.x.java.lang.Object): JavaPrimitiveTypes.int
+					'/** 
+					' * Create enumeration of all folders on all file systems.
+					' * @return enum of FileObjects
+					' */
 					-{static} createFolders(): Netbeans_v1.0.x.java.util.Enumeration
+					'/** 
+					' * Create enumeration of all subfiles under given file.
+					' * @param fo file object
+					' * @return enum of FileObjects
+					' */
 					-{static} createSubFolders(fo : Netbeans_v1.0.x.org.openide.filesystems.FileObject): Netbeans_v1.0.x.java.util.Enumeration
+					'/** 
+					' * Fired when a file attribute is changed.
+					' * @param fe the event describing context where action has taken place,the name of attribute and the old and new values.
+					' */
 					fileAttributeChanged(fe : Netbeans_v1.0.x.org.openide.filesystems.FileAttributeEvent)
+					'/** 
+					' * Fired when a file is changed.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileChanged(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a new file is created. This action can only be listened in folders containing the created file up to the root of file system.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileDataCreated(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a file is deleted.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileDeleted(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a new folder is created. This action can only be listened to in folders containing the created folder up to the root of file system.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileFolderCreated(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a file is renamed.
+					' * @param fe the event describing context where action has taken placeand the original name and extension.
+					' */
 					fileRenamed(fe : Netbeans_v1.0.x.org.openide.filesystems.FileRenameEvent)
+					'/** 
+					' * Adds packages for given FS.
+					' */
 					fileSystemAdded(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
+					'/** 
+					' * Does nothing.
+					' */
 					fileSystemPoolReordered(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryReorderedEvent)
+					'/** 
+					' * Removes packages of given FS.
+					' */
 					fileSystemRemoved(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
+					'/** 
+					' * When finalized, stop the request processor
+					' */
 					#finalize()
+					'/** 
+					' * Getter for default instance.
+					' */
 					{static} getDefault(): Packages
+					'/** 
+					' * Getter for index of file system.
+					' */
 					-indexOf(fs : Netbeans_v1.0.x.org.openide.filesystems.FileSystem): JavaPrimitiveTypes.int
+					'/** 
+					' * Starts the initialization.
+					' */
 					-initialize()
+					'/** 
+					' * Method for sending working tasks into the queue.
+					' */
 					-postTask(r : Netbeans_v1.0.x.java.lang.Runnable)
+					'/** 
+					' * Processes packages in the enumeration.
+					' * @param en the enumeration of files to process
+					' * @param cnt max count of packages to process in this task
+					' */
 					-processPackages(en : Netbeans_v1.0.x.java.util.Enumeration, cnt : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.lang.Runnable
 					propertyChange(p1 : Netbeans_v1.0.x.java.beans.PropertyChangeEvent)
+					'/** 
+					' * Returns TreeMap of file => nodes contained in given FileObject. For null returns map of all files.
+					' */
 					-putPackages(source : Netbeans_v1.0.x.org.openide.filesystems.FileObject)
+					'/** 
+					' * Removes all packages from given file system.
+					' */
 					-removeFileSystemPackages(fs : Netbeans_v1.0.x.org.openide.filesystems.FileSystem)
 					removePropertyChangeListener(pcl : Netbeans_v1.0.x.java.beans.PropertyChangeListener)
+					'/** 
+					' * Called when a PackageChildren object wants to update its state
+					' */
 					update(ch : PackageChildren)
 				}
 				Netbeans_v1.0.x.org.openide.execution.NbClassLoader <|-- ClassLoaderSupport

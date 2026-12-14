@@ -1,0 +1,32 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				class QuestConnection {
+					-current: QuestStatus
+					setStatus(s : QuestStatus)
+					submit()
+					approve()
+				}
+				interface QuestStatus {
+					submit(ctx : QuestConnection)
+					approve(ctx : QuestConnection)
+				}
+				class IdleStatus {
+					submit(ctx : QuestConnection)
+					approve(ctx : QuestConnection)
+				}
+				class PausedStatus {
+					submit(ctx : QuestConnection)
+					approve(ctx : QuestConnection)
+				}
+				QuestStatus <|.. IdleStatus
+				QuestStatus <|.. PausedStatus
+				QuestStatus "current" <-- QuestConnection
+				PausedStatus "pausedStatus" <-- ArenaPanel
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,76 @@
+@startuml
+'Design pattern Visitor
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: visitor
+				interface LabelVisitor {
+					visitLanePart(e : LanePart)
+					visitDockPart(e : DockPart)
+					visitPalletPart(e : PalletPart)
+					visitDeliveryPart(e : DeliveryPart)
+				}
+				'DP role: element
+				interface LabelPart {
+					accept(v : LabelVisitor)
+				}
+				'DP role: concreteVisitor
+				class ExportLabelVisitor {
+					-result: SynthLogistics_v2.0.java.lang.String
+					visitLanePart(e : LanePart)
+					visitDockPart(e : DockPart)
+					visitPalletPart(e : PalletPart)
+					visitDeliveryPart(e : DeliveryPart)
+				}
+				'DP role: concreteVisitor
+				class PrintLabelVisitor {
+					-result: SynthLogistics_v2.0.java.lang.String
+					visitLanePart(e : LanePart)
+					visitDockPart(e : DockPart)
+					visitPalletPart(e : PalletPart)
+					visitDeliveryPart(e : DeliveryPart)
+				}
+				'DP role: concreteVisitor
+				class CountLabelVisitor {
+					-result: SynthLogistics_v2.0.java.lang.String
+					visitLanePart(e : LanePart)
+					visitDockPart(e : DockPart)
+					visitPalletPart(e : PalletPart)
+					visitDeliveryPart(e : DeliveryPart)
+				}
+				'DP role: concreteElement
+				class LanePart {
+					accept(v : LabelVisitor)
+					getLane(): SynthLogistics_v2.0.java.lang.Object
+				}
+				'DP role: concreteElement
+				class DockPart {
+					accept(v : LabelVisitor)
+					getLabel(): SynthLogistics_v2.0.java.lang.Object
+				}
+				'DP role: concreteElement
+				class PalletPart {
+					accept(v : LabelVisitor)
+					getWarehouse(): SynthLogistics_v2.0.java.lang.Object
+				}
+				'DP role: concreteElement
+				class DeliveryPart {
+					accept(v : LabelVisitor)
+					getManifest(): SynthLogistics_v2.0.java.lang.Object
+				}
+				LabelVisitor <|.. ExportLabelVisitor
+				LabelVisitor <|.. PrintLabelVisitor
+				LabelVisitor <|.. CountLabelVisitor
+				LabelPart <|.. LanePart
+				LabelPart <|.. DockPart
+				LabelPart <|.. PalletPart
+				LabelPart <|.. DeliveryPart
+				SynthLogistics_v2.0.java.lang.String "result" <-- ExportLabelVisitor
+				SynthLogistics_v2.0.java.lang.String "result" <-- PrintLabelVisitor
+				SynthLogistics_v2.0.java.lang.String "result" <-- CountLabelVisitor
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+'Design pattern Strategy
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: context
+				class PageEngine {
+					-strategy: PageStrategy
+					<<Create>> PageEngine(s : PageStrategy)
+					setStrategy(s : PageStrategy)
+					archivePage(input : SynthDocs_v0.9.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: strategy
+				interface PageStrategy {
+					sort(input : SynthDocs_v0.9.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class NativePageStrategy {
+					sort(input : SynthDocs_v0.9.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class PremiumPageStrategy {
+					sort(input : SynthDocs_v0.9.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				PageStrategy <|.. NativePageStrategy
+				PageStrategy <|.. PremiumPageStrategy
+				PageStrategy "strategy" <-- PageEngine
+			}
+		}
+	}
+}
+@enduml

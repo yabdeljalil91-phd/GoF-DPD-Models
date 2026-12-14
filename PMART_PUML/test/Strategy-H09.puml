@@ -1,0 +1,37 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				class OdometerRanker {
+					-strategy: OdometerStrategy
+					<<Create>> OdometerRanker(s : OdometerStrategy)
+					setStrategy(s : OdometerStrategy)
+					scheduleOdometer(input : SynthFleet_v5.0.java.lang.Object): JavaPrimitiveTypes.double
+					getPermitCount(): JavaPrimitiveTypes.int
+				}
+				abstract class OdometerStrategy {
+					compute(input : SynthFleet_v5.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class CompactOdometerStrategy {
+					compute(input : SynthFleet_v5.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class RemoteOdometerStrategy {
+					compute(input : SynthFleet_v5.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class DailyOdometerStrategy {
+					compute(input : SynthFleet_v5.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				OdometerStrategy <|-- CompactOdometerStrategy
+				OdometerStrategy <|-- RemoteOdometerStrategy
+				OdometerStrategy <|-- DailyOdometerStrategy
+				OdometerStrategy "strategy" <-- OdometerRanker
+				DailyOdometerStrategy "dailyOdometerStrategy" <-- FuelCardEvent
+				DispatchListener "dispatchListener" <-- OdometerStrategy
+				RemoteOdometerStrategy "remoteOdometerStrategy" <-- TollEvent
+				OdometerManager "INSTANCE" <-- OdometerManager
+			}
+		}
+	}
+}
+@enduml

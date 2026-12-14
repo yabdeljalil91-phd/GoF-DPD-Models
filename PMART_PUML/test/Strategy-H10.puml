@@ -1,0 +1,38 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				class MixCalculator {
+					-strategy: MixStrategy
+					<<Create>> MixCalculator(s : MixStrategy)
+					setStrategy(s : MixStrategy)
+					processMix(input : SynthStudio_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+					toString(): SynthStudio_v1.0.java.lang.String
+				}
+				interface MixStrategy {
+					route(input : SynthStudio_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class NativeMixStrategy {
+					route(input : SynthStudio_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class CachedMixStrategy {
+					route(input : SynthStudio_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class LocalMixStrategy {
+					route(input : SynthStudio_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class CompactMixStrategy {
+					route(input : SynthStudio_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				MixStrategy <|.. NativeMixStrategy
+				MixStrategy <|.. CachedMixStrategy
+				MixStrategy <|.. LocalMixStrategy
+				MixStrategy <|.. CompactMixStrategy
+				MixStrategy "strategy" <-- MixCalculator
+				TempoLogger "tempoLogger" <-- CompactMixStrategy
+			}
+		}
+	}
+}
+@enduml

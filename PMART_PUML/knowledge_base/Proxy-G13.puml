@@ -1,0 +1,33 @@
+@startuml
+'Design pattern Proxy
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: subject
+				interface ChannelService {
+					getChannel(id : SynthNet_v1.3.java.lang.String): SynthNet_v1.3.java.lang.Object
+					import()
+				}
+				'DP role: realSubject
+				class DatabaseChannelService {
+					<<Create>> DatabaseChannelService()
+					getChannel(id : SynthNet_v1.3.java.lang.String): SynthNet_v1.3.java.lang.Object
+					import()
+				}
+				'DP role: proxy
+				class LazyChannelServiceHandle {
+					-real: ChannelService
+					-loaded: JavaPrimitiveTypes.boolean
+					getChannel(id : SynthNet_v1.3.java.lang.String): SynthNet_v1.3.java.lang.Object
+					import()
+				}
+				ChannelService <|.. DatabaseChannelService
+				ChannelService <|.. LazyChannelServiceHandle
+				ChannelService "real" <-- LazyChannelServiceHandle
+				JavaPrimitiveTypes.boolean "loaded" <-- LazyChannelServiceHandle
+			}
+		}
+	}
+}
+@enduml

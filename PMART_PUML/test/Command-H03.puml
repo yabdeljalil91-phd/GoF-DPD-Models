@@ -1,0 +1,54 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				abstract class DiagnosisCommand {
+					execute()
+				}
+				class RenameDiagnosisCommand {
+					-receiver: DiagnosisStore
+					<<Create>> RenameDiagnosisCommand(r : DiagnosisStore)
+					execute()
+				}
+				class RemoveDiagnosisCommand {
+					-receiver: DiagnosisStore
+					<<Create>> RemoveDiagnosisCommand(r : DiagnosisStore)
+					execute()
+				}
+				class MoveDiagnosisCommand {
+					-receiver: DiagnosisStore
+					<<Create>> MoveDiagnosisCommand(r : DiagnosisStore)
+					execute()
+				}
+				class MergeDiagnosisCommand {
+					-receiver: DiagnosisStore
+					<<Create>> MergeDiagnosisCommand(r : DiagnosisStore)
+					execute()
+				}
+				class DiagnosisStore {
+					importDiagnosis(id : SynthHealth_v2.2.java.lang.String)
+					update()
+				}
+				class DiagnosisMenu {
+					-pending: SynthHealth_v2.2.java.util.ArrayList
+					run(c : DiagnosisCommand)
+				}
+				DiagnosisCommand <|-- RenameDiagnosisCommand
+				DiagnosisCommand <|-- RemoveDiagnosisCommand
+				DiagnosisCommand <|-- MoveDiagnosisCommand
+				DiagnosisCommand <|-- MergeDiagnosisCommand
+				DiagnosisStore "receiver" <-- RenameDiagnosisCommand
+				DiagnosisStore "receiver" <-- RemoveDiagnosisCommand
+				DiagnosisStore "receiver" <-- MoveDiagnosisCommand
+				DiagnosisStore "receiver" <-- MergeDiagnosisCommand
+				SynthHealth_v2.2.java.util.ArrayList "pending" <-- DiagnosisMenu
+				PatientConfig "patientConfig" <-- DiagnosisCommand
+				AppointmentConfig "appointmentConfig" <-- RemoveDiagnosisCommand
+				DiagnosisMenu "diagnosisMenu" <-- ReferralListener
+				DoctorManager "INSTANCE" <-- DoctorManager
+			}
+		}
+	}
+}
+@enduml

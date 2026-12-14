@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Iterator
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: iterator
+				interface AppraisalIterator {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Appraisal
+					reset()
+				}
+				'DP role: aggregate
+				interface AppraisalArchive {
+					createIterator(): AppraisalIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteAggregate
+				class NativeAppraisalArchive {
+					-items: Appraisal [*]
+					-count: JavaPrimitiveTypes.int
+					createIterator(): AppraisalIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteIterator
+				class NativeAppraisalArchiveIterator {
+					-source: NativeAppraisalArchive
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Appraisal
+					reset()
+				}
+				AppraisalIterator <|.. NativeAppraisalArchiveIterator
+				AppraisalArchive <|.. NativeAppraisalArchive
+				Appraisal "items 0..*" <-- NativeAppraisalArchive
+				JavaPrimitiveTypes.int "count" <-- NativeAppraisalArchive
+				NativeAppraisalArchive "source" <-- NativeAppraisalArchiveIterator
+				JavaPrimitiveTypes.int "position" <-- NativeAppraisalArchiveIterator
+			}
+		}
+	}
+}
+@enduml

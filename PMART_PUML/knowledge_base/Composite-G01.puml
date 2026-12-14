@@ -1,0 +1,51 @@
+@startuml
+'Design pattern Composite
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: component
+				abstract class SessionItem {
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthNet_v1.3.java.lang.String
+				}
+				'DP role: leaf
+				class Peer {
+					-value: JavaPrimitiveTypes.int
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthNet_v1.3.java.lang.String
+				}
+				'DP role: leaf
+				class RouteEntry {
+					-value: JavaPrimitiveTypes.int
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthNet_v1.3.java.lang.String
+				}
+				'DP role: leaf
+				class ChannelEntry {
+					-value: JavaPrimitiveTypes.int
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthNet_v1.3.java.lang.String
+				}
+				'DP role: composite
+				class SessionFolder {
+					-children: SynthNet_v1.3.java.util.ArrayList
+					add(c : SessionItem)
+					remove(c : SessionItem)
+					getChild(i : JavaPrimitiveTypes.int): SessionItem
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthNet_v1.3.java.lang.String
+				}
+				SessionItem <|-- Peer
+				SessionItem <|-- RouteEntry
+				SessionItem <|-- ChannelEntry
+				SessionItem <|-- SessionFolder
+				JavaPrimitiveTypes.int "value" <-- Peer
+				JavaPrimitiveTypes.int "value" <-- RouteEntry
+				JavaPrimitiveTypes.int "value" <-- ChannelEntry
+				SynthNet_v1.3.java.util.ArrayList "children" <-- SessionFolder
+			}
+		}
+	}
+}
+@enduml

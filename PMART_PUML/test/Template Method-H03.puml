@@ -1,0 +1,29 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				abstract class AbstractArenaExporter {
+					<<Create>> AbstractArenaExporter()
+					process(input : SynthGame_v0.5.java.lang.Object): JavaPrimitiveTypes.boolean
+					#read(input : SynthGame_v0.5.java.lang.Object)
+					#transform(input : SynthGame_v0.5.java.lang.Object)
+					#cleanup(input : SynthGame_v0.5.java.lang.Object)
+				}
+				class NativeArenaExporter {
+					#transform(input : SynthGame_v0.5.java.lang.Object)
+					#read(input : SynthGame_v0.5.java.lang.Object)
+					#cleanup(input : SynthGame_v0.5.java.lang.Object)
+				}
+				class LinearArenaExporter {
+					#transform(input : SynthGame_v0.5.java.lang.Object)
+				}
+				AbstractArenaExporter <|-- NativeArenaExporter
+				AbstractArenaExporter <|-- LinearArenaExporter
+				LevelDao <|-- SmartLevelDao
+				SpriteConfig "spriteConfig" <-- NativeArenaExporter
+			}
+		}
+	}
+}
+@enduml

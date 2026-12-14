@@ -1,0 +1,44 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				abstract class ScorePrototype {
+					clone(): SynthGame_v0.5.java.lang.Object
+					submit()
+					#scoreId: JavaPrimitiveTypes.int
+				}
+				class FastScorePrototype {
+					-size: JavaPrimitiveTypes.int
+					<<Create>> FastScorePrototype(other : FastScorePrototype)
+					clone(): SynthGame_v0.5.java.lang.Object
+					save()
+				}
+				class LinearScorePrototype {
+					-size: JavaPrimitiveTypes.int
+					<<Create>> LinearScorePrototype(other : LinearScorePrototype)
+					clone(): SynthGame_v0.5.java.lang.Object
+					publish()
+				}
+				class ScoreRegistry {
+					-prototypes: SynthGame_v0.5.java.util.HashMap
+					register(key : SynthGame_v0.5.java.lang.String, p : ScorePrototype)
+					create(key : SynthGame_v0.5.java.lang.String): ScorePrototype
+				}
+				SynthGame_v0.5.java.lang.Cloneable <|.. ScorePrototype
+				ScorePrototype <|-- FastScorePrototype
+				ScorePrototype <|-- LinearScorePrototype
+				JavaPrimitiveTypes.int "scoreId" <-- ScorePrototype
+				JavaPrimitiveTypes.int "size" <-- FastScorePrototype
+				JavaPrimitiveTypes.int "size" <-- LinearScorePrototype
+				SynthGame_v0.5.java.util.HashMap "prototypes" <-- ScoreRegistry
+				ScorePrototype "defaultPrototype" <-- ScoreRegistry
+				EnemyListener <|-- SmartEnemyListener
+				InventoryHelper "inventoryHelper" <-- LinearScorePrototype
+				SpriteEvent <|-- ManualSpriteEvent
+				ArenaPanel "arenaPanel" <-- ScoreRegistry
+			}
+		}
+	}
+}
+@enduml

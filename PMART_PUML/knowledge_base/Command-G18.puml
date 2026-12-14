@@ -1,0 +1,64 @@
+@startuml
+'Design pattern Command
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: command
+				abstract class SalaryTask {
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class SplitSalaryTask {
+					-receiver: SalaryStore
+					<<Create>> SplitSalaryTask(r : SalaryStore)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class MoveSalaryTask {
+					-receiver: SalaryStore
+					<<Create>> MoveSalaryTask(r : SalaryStore)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class MergeSalaryTask {
+					-receiver: SalaryStore
+					<<Create>> MergeSalaryTask(r : SalaryStore)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class CopySalaryTask {
+					-receiver: SalaryStore
+					<<Create>> CopySalaryTask(r : SalaryStore)
+					execute()
+					undo()
+				}
+				'DP role: receiver
+				class SalaryStore {
+					loadSalary(id : SynthHR_v4.2.java.lang.String)
+					submit()
+				}
+				'DP role: invoker
+				class SalaryScheduler {
+					-history: SynthHR_v4.2.java.util.Stack
+					run(c : SalaryTask)
+					undoLast()
+				}
+				SalaryTask <|-- SplitSalaryTask
+				SalaryTask <|-- MoveSalaryTask
+				SalaryTask <|-- MergeSalaryTask
+				SalaryTask <|-- CopySalaryTask
+				SalaryStore "receiver" <-- SplitSalaryTask
+				SalaryStore "receiver" <-- MoveSalaryTask
+				SalaryStore "receiver" <-- MergeSalaryTask
+				SalaryStore "receiver" <-- CopySalaryTask
+				SynthHR_v4.2.java.util.Stack "history" <-- SalaryScheduler
+			}
+		}
+	}
+}
+@enduml

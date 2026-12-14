@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Prototype
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: prototype
+				interface VisaItem {
+					clone(): SynthTravel_v2.4.java.lang.Object
+					render()
+				}
+				'DP role: concretePrototype
+				class LegacyVisaItem {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> LegacyVisaItem(other : LegacyVisaItem)
+					clone(): SynthTravel_v2.4.java.lang.Object
+					compute()
+				}
+				'DP role: concretePrototype
+				class SimpleVisaItem {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> SimpleVisaItem(other : SimpleVisaItem)
+					clone(): SynthTravel_v2.4.java.lang.Object
+					compute()
+				}
+				'DP role: client
+				class VisaPalette {
+					-prototypes: SynthTravel_v2.4.java.util.HashMap
+					register(key : SynthTravel_v2.4.java.lang.String, p : VisaItem)
+					create(key : SynthTravel_v2.4.java.lang.String): VisaItem
+				}
+				SynthTravel_v2.4.java.lang.Cloneable <|-- VisaItem
+				VisaItem <|.. LegacyVisaItem
+				VisaItem <|.. SimpleVisaItem
+				JavaPrimitiveTypes.int "weight" <-- LegacyVisaItem
+				JavaPrimitiveTypes.int "weight" <-- SimpleVisaItem
+				SynthTravel_v2.4.java.util.HashMap "prototypes" <-- VisaPalette
+				VisaItem "defaultPrototype" <-- VisaPalette
+			}
+		}
+	}
+}
+@enduml

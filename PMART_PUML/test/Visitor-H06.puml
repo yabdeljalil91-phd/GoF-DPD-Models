@@ -1,0 +1,58 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				abstract class ReferralVisitor {
+					visitAppointmentPart(e : AppointmentPart)
+					visitChartPart(e : ChartPart)
+					visitPrescriptionPart(e : PrescriptionPart)
+				}
+				interface ReferralPart {
+					accept(v : ReferralVisitor)
+				}
+				class ExportReferralVisitor {
+					-result: SynthHealth_v2.2.java.lang.String
+					visitAppointmentPart(e : AppointmentPart)
+					visitChartPart(e : ChartPart)
+					visitPrescriptionPart(e : PrescriptionPart)
+				}
+				class PrintReferralVisitor {
+					-result: SynthHealth_v2.2.java.lang.String
+					visitAppointmentPart(e : AppointmentPart)
+					visitChartPart(e : ChartPart)
+					visitPrescriptionPart(e : PrescriptionPart)
+				}
+				class CountReferralVisitor {
+					-result: SynthHealth_v2.2.java.lang.String
+					visitAppointmentPart(e : AppointmentPart)
+					visitChartPart(e : ChartPart)
+					visitPrescriptionPart(e : PrescriptionPart)
+				}
+				class AppointmentPart {
+					accept(v : ReferralVisitor)
+					getReferral(): SynthHealth_v2.2.java.lang.Object
+				}
+				class ChartPart {
+					accept(v : ReferralVisitor)
+					getChart(): SynthHealth_v2.2.java.lang.Object
+				}
+				class PrescriptionPart {
+					accept(v : ReferralVisitor)
+					getDoctor(): SynthHealth_v2.2.java.lang.Object
+				}
+				ReferralVisitor <|-- ExportReferralVisitor
+				ReferralVisitor <|-- PrintReferralVisitor
+				ReferralVisitor <|-- CountReferralVisitor
+				ReferralPart <|.. AppointmentPart
+				ReferralPart <|.. ChartPart
+				ReferralPart <|.. PrescriptionPart
+				SynthHealth_v2.2.java.lang.String "result" <-- ExportReferralVisitor
+				SynthHealth_v2.2.java.lang.String "result" <-- PrintReferralVisitor
+				SynthHealth_v2.2.java.lang.String "result" <-- CountReferralVisitor
+				VaccineConfig <|-- CompactVaccineConfig
+			}
+		}
+	}
+}
+@enduml

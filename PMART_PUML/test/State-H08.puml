@@ -1,0 +1,43 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				class SemesterWorkflow {
+					-current: SemesterState
+					setState(s : SemesterState)
+					approve()
+					resume()
+				}
+				interface SemesterState {
+					approve(ctx : SemesterWorkflow)
+					resume(ctx : SemesterWorkflow)
+				}
+				class RunningState {
+					approve(ctx : SemesterWorkflow)
+					resume(ctx : SemesterWorkflow)
+				}
+				class DraftState {
+					approve(ctx : SemesterWorkflow)
+					resume(ctx : SemesterWorkflow)
+				}
+				class PendingState {
+					approve(ctx : SemesterWorkflow)
+					resume(ctx : SemesterWorkflow)
+				}
+				class RejectedState {
+					approve(ctx : SemesterWorkflow)
+					resume(ctx : SemesterWorkflow)
+				}
+				SemesterState <|.. RunningState
+				SemesterState <|.. DraftState
+				SemesterState <|.. PendingState
+				SemesterState <|.. RejectedState
+				SemesterState "current" <-- SemesterWorkflow
+				SemesterWorkflow "semesterWorkflow" <-- ClassroomPanel
+				SemesterWorkflow "semesterWorkflow" <-- TeacherLogger
+			}
+		}
+	}
+}
+@enduml

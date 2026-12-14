@@ -1,0 +1,44 @@
+@startuml
+'Design pattern Template Method
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: abstractClass
+				abstract class BasePeerGenerator {
+					<<Create>> BasePeerGenerator()
+					generate(input : SynthNet_v1.3.java.lang.Object): JavaPrimitiveTypes.boolean
+					#cleanup(input : SynthNet_v1.3.java.lang.Object)
+					#read(input : SynthNet_v1.3.java.lang.Object)
+					#write(input : SynthNet_v1.3.java.lang.Object)
+					#prepare(input : SynthNet_v1.3.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class BatchPeerGenerator {
+					#read(input : SynthNet_v1.3.java.lang.Object)
+					#write(input : SynthNet_v1.3.java.lang.Object)
+					isReady(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: concreteClass
+				class WeightedPeerGenerator {
+					#write(input : SynthNet_v1.3.java.lang.Object)
+					#prepare(input : SynthNet_v1.3.java.lang.Object)
+					#read(input : SynthNet_v1.3.java.lang.Object)
+					-logEvent(msg : SynthNet_v1.3.java.lang.String)
+				}
+				'DP role: concreteClass
+				class DefaultPeerGenerator {
+					#prepare(input : SynthNet_v1.3.java.lang.Object)
+					#read(input : SynthNet_v1.3.java.lang.Object)
+					#write(input : SynthNet_v1.3.java.lang.Object)
+					#cleanup(input : SynthNet_v1.3.java.lang.Object)
+					getId(): JavaPrimitiveTypes.long
+				}
+				BasePeerGenerator <|-- BatchPeerGenerator
+				BasePeerGenerator <|-- WeightedPeerGenerator
+				BasePeerGenerator <|-- DefaultPeerGenerator
+			}
+		}
+	}
+}
+@enduml

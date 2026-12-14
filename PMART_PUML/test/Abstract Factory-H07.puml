@@ -1,0 +1,68 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				interface TeacherProvider {
+					createExam(): ExamView
+					createGrade(): GradeView
+				}
+				interface ExamView {
+					compute()
+					getExam(): SynthSchool_v1.8.java.lang.Object
+				}
+				interface GradeView {
+					render()
+					getGrade(): SynthSchool_v1.8.java.lang.Object
+				}
+				class SecureTeacherProvider {
+					<<Create>> SecureTeacherProvider()
+					createExam(): ExamView
+					createGrade(): GradeView
+				}
+				class SecureExamView {
+					<<Create>> SecureExamView()
+					process()
+					getExam(): SynthSchool_v1.8.java.lang.Object
+				}
+				class SecureGradeView {
+					<<Create>> SecureGradeView()
+					validate()
+					getGrade(): SynthSchool_v1.8.java.lang.Object
+				}
+				class ScheduledTeacherProvider {
+					<<Create>> ScheduledTeacherProvider()
+					createExam(): ExamView
+					createGrade(): GradeView
+				}
+				class ScheduledExamView {
+					<<Create>> ScheduledExamView()
+					load()
+					getExam(): SynthSchool_v1.8.java.lang.Object
+					getCourseCount(): JavaPrimitiveTypes.int
+				}
+				class ScheduledGradeView {
+					<<Create>> ScheduledGradeView()
+					apply()
+					getGrade(): SynthSchool_v1.8.java.lang.Object
+					-logTrace(msg : SynthSchool_v1.8.java.lang.String)
+				}
+				class TeacherPanel {
+					-factory: TeacherProvider
+					<<Create>> TeacherPanel(factory : TeacherProvider)
+					build(): ExamView
+				}
+				TeacherProvider <|.. SecureTeacherProvider
+				ExamView <|.. SecureExamView
+				GradeView <|.. SecureGradeView
+				TeacherProvider <|.. ScheduledTeacherProvider
+				ExamView <|.. ScheduledExamView
+				GradeView <|.. ScheduledGradeView
+				TeacherProvider "factory" <-- TeacherPanel
+				ScheduledTeacherProvider "scheduledTeacherProvider" <-- StudentListener
+				ScheduledExamView "scheduledExamView" <-- ExamConfig
+			}
+		}
+	}
+}
+@enduml

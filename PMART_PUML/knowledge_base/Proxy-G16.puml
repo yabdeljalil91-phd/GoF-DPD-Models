@@ -1,0 +1,42 @@
+@startuml
+'Design pattern Proxy
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: subject
+				interface ReactionLoader {
+					getReaction(id : SynthChat_v0.7.java.lang.String): SynthChat_v0.7.java.lang.Object
+					check()
+				}
+				'DP role: realSubject
+				class DefaultReactionLoader {
+					<<Create>> DefaultReactionLoader()
+					getReaction(id : SynthChat_v0.7.java.lang.String): SynthChat_v0.7.java.lang.Object
+					check()
+					isEnabled(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: proxy
+				class RemoteReactionLoaderProxy {
+					-real: DefaultReactionLoader
+					-host: SynthChat_v0.7.java.lang.String
+					-port: JavaPrimitiveTypes.int
+					getReaction(id : SynthChat_v0.7.java.lang.String): SynthChat_v0.7.java.lang.Object
+					check()
+				}
+				'DP role: client
+				class ReactionController {
+					-service: ReactionLoader
+					show()
+				}
+				ReactionLoader <|.. DefaultReactionLoader
+				ReactionLoader <|.. RemoteReactionLoaderProxy
+				DefaultReactionLoader "real" <-- RemoteReactionLoaderProxy
+				SynthChat_v0.7.java.lang.String "host" <-- RemoteReactionLoaderProxy
+				JavaPrimitiveTypes.int "port" <-- RemoteReactionLoaderProxy
+				ReactionLoader "service" <-- ReactionController
+			}
+		}
+	}
+}
+@enduml

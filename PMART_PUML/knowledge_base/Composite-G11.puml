@@ -1,0 +1,51 @@
+@startuml
+'Design pattern Composite
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: component
+				abstract class PacketPart {
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthNet_v1.3.java.lang.String
+				}
+				'DP role: leaf
+				class SocketItem {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthNet_v1.3.java.lang.String
+				}
+				'DP role: leaf
+				class HeaderLeaf {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthNet_v1.3.java.lang.String
+				}
+				'DP role: leaf
+				class RouteLeaf {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthNet_v1.3.java.lang.String
+				}
+				'DP role: composite
+				class PacketComposite {
+					-children: SynthNet_v1.3.java.util.ArrayList
+					add(c : PacketPart)
+					remove(c : PacketPart)
+					getChild(i : JavaPrimitiveTypes.int): PacketPart
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthNet_v1.3.java.lang.String
+				}
+				PacketPart <|-- SocketItem
+				PacketPart <|-- HeaderLeaf
+				PacketPart <|-- RouteLeaf
+				PacketPart <|-- PacketComposite
+				JavaPrimitiveTypes.int "value" <-- SocketItem
+				JavaPrimitiveTypes.int "value" <-- HeaderLeaf
+				JavaPrimitiveTypes.int "value" <-- RouteLeaf
+				SynthNet_v1.3.java.util.ArrayList "children" <-- PacketComposite
+			}
+		}
+	}
+}
+@enduml

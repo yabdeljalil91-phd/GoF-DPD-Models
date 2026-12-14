@@ -1,0 +1,40 @@
+@startuml
+'Design pattern Proxy
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: subject
+				interface MentionService {
+					getMention(id : SynthChat_v0.7.java.lang.String): SynthChat_v0.7.java.lang.Object
+					compute()
+				}
+				'DP role: realSubject
+				class DatabaseMentionService {
+					<<Create>> DatabaseMentionService()
+					getMention(id : SynthChat_v0.7.java.lang.String): SynthChat_v0.7.java.lang.Object
+					compute()
+				}
+				'DP role: proxy
+				class ProtectedMentionServiceHandle {
+					-real: DatabaseMentionService
+					-user: SynthChat_v0.7.java.lang.String
+					-checkAccess(): JavaPrimitiveTypes.boolean
+					getMention(id : SynthChat_v0.7.java.lang.String): SynthChat_v0.7.java.lang.Object
+					compute()
+				}
+				'DP role: client
+				class MentionClient {
+					-service: MentionService
+					show()
+				}
+				MentionService <|.. DatabaseMentionService
+				MentionService <|.. ProtectedMentionServiceHandle
+				DatabaseMentionService "real" <-- ProtectedMentionServiceHandle
+				SynthChat_v0.7.java.lang.String "user" <-- ProtectedMentionServiceHandle
+				MentionService "service" <-- MentionClient
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				interface VaccineIterator {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Vaccine
+				}
+				interface VaccineCollection {
+					createIterator(): VaccineIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				class BasicVaccineCollection {
+					-items: Vaccine [*]
+					-count: JavaPrimitiveTypes.int
+					createIterator(): VaccineIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				class BasicVaccineCollectionIterator {
+					-source: BasicVaccineCollection
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Vaccine
+					reset()
+				}
+				VaccineIterator <|.. BasicVaccineCollectionIterator
+				VaccineCollection <|.. BasicVaccineCollection
+				Vaccine "items 0..*" <-- BasicVaccineCollection
+				JavaPrimitiveTypes.int "count" <-- BasicVaccineCollection
+				BasicVaccineCollection "source" <-- BasicVaccineCollectionIterator
+				JavaPrimitiveTypes.int "position" <-- BasicVaccineCollectionIterator
+				VaccineIterator "vaccineIterator" <-- AppointmentUtil
+				BasicVaccineCollectionIterator "basicVaccineCollectionIterator" <-- PrescriptionHelper
+				BedPanel <|-- BatchBedPanel
+				DoctorPanel <|-- AdvancedDoctorPanel
+				PatientManager "INSTANCE" <-- PatientManager
+			}
+		}
+	}
+}
+@enduml

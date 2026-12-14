@@ -1,0 +1,45 @@
+@startuml
+'Design pattern Prototype
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: prototype
+				abstract class TrackPrototype {
+					clone(): SynthMedia_v2.1.java.lang.Object
+					save()
+					#trackId: JavaPrimitiveTypes.int
+				}
+				'DP role: concretePrototype
+				class NativeTrackPrototype {
+					-size: JavaPrimitiveTypes.int
+					<<Create>> NativeTrackPrototype(other : NativeTrackPrototype)
+					clone(): SynthMedia_v2.1.java.lang.Object
+					save()
+				}
+				'DP role: concretePrototype
+				class LegacyTrackPrototype {
+					-size: JavaPrimitiveTypes.int
+					<<Create>> LegacyTrackPrototype(other : LegacyTrackPrototype)
+					clone(): SynthMedia_v2.1.java.lang.Object
+					export()
+				}
+				'DP role: client
+				class TrackSpawner {
+					-prototypes: SynthMedia_v2.1.java.util.HashMap
+					register(key : SynthMedia_v2.1.java.lang.String, p : TrackPrototype)
+					create(key : SynthMedia_v2.1.java.lang.String): TrackPrototype
+				}
+				SynthMedia_v2.1.java.lang.Cloneable <|.. TrackPrototype
+				TrackPrototype <|-- NativeTrackPrototype
+				TrackPrototype <|-- LegacyTrackPrototype
+				JavaPrimitiveTypes.int "trackId" <-- TrackPrototype
+				JavaPrimitiveTypes.int "size" <-- NativeTrackPrototype
+				JavaPrimitiveTypes.int "size" <-- LegacyTrackPrototype
+				SynthMedia_v2.1.java.util.HashMap "prototypes" <-- TrackSpawner
+				TrackPrototype "defaultPrototype" <-- TrackSpawner
+			}
+		}
+	}
+}
+@enduml

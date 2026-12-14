@@ -1,0 +1,40 @@
+@startuml
+'Design pattern Proxy
+package "SynthShop v1.0" as SynthShop_v1.0 {
+	package com {
+		package synthshop {
+			package store {
+				'DP role: subject
+				interface CouponRepository {
+					getCoupon(id : SynthShop_v1.0.java.lang.String): SynthShop_v1.0.java.lang.Object
+					update()
+				}
+				'DP role: realSubject
+				class RemoteCouponRepository {
+					<<Create>> RemoteCouponRepository()
+					getCoupon(id : SynthShop_v1.0.java.lang.String): SynthShop_v1.0.java.lang.Object
+					update()
+					getCartCount(): JavaPrimitiveTypes.int
+				}
+				'DP role: proxy
+				class LazyCouponRepositoryHandle {
+					-real: RemoteCouponRepository
+					-loaded: JavaPrimitiveTypes.boolean
+					getCoupon(id : SynthShop_v1.0.java.lang.String): SynthShop_v1.0.java.lang.Object
+					update()
+				}
+				'DP role: client
+				class CouponViewer {
+					-service: CouponRepository
+					show()
+				}
+				CouponRepository <|.. RemoteCouponRepository
+				CouponRepository <|.. LazyCouponRepositoryHandle
+				RemoteCouponRepository "real" <-- LazyCouponRepositoryHandle
+				JavaPrimitiveTypes.boolean "loaded" <-- LazyCouponRepositoryHandle
+				CouponRepository "service" <-- CouponViewer
+			}
+		}
+	}
+}
+@enduml

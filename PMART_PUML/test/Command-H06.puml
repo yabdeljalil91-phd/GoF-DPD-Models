@@ -1,0 +1,43 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				interface PermitCommand {
+					execute()
+					undo()
+				}
+				class MovePermitCommand {
+					-receiver: PermitEngine
+					<<Create>> MovePermitCommand(r : PermitEngine)
+					execute()
+					undo()
+				}
+				class MergePermitCommand {
+					-receiver: PermitEngine
+					<<Create>> MergePermitCommand(r : PermitEngine)
+					execute()
+					undo()
+				}
+				class PermitEngine {
+					refreshPermit(id : SynthFleet_v5.0.java.lang.String)
+					check()
+					-logError(msg : SynthFleet_v5.0.java.lang.String)
+				}
+				class PermitHistory {
+					-history: SynthFleet_v5.0.java.util.Stack
+					run(c : PermitCommand)
+					undoLast()
+				}
+				PermitCommand <|.. MovePermitCommand
+				PermitCommand <|.. MergePermitCommand
+				PermitEngine "receiver" <-- MovePermitCommand
+				PermitEngine "receiver" <-- MergePermitCommand
+				SynthFleet_v5.0.java.util.Stack "history" <-- PermitHistory
+				TireHelper "tireHelper" <-- MergePermitCommand
+				PermitHistory "permitHistory" <-- VehicleConfig
+			}
+		}
+	}
+}
+@enduml

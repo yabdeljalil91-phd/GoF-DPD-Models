@@ -3,6 +3,10 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 	package org {
 		package openide {
 			package loaders {
+				'/** 
+				' * Pool of data loaders. Provides access to set of registered {@link DataLoader loaders} in the system. They are used to find valid data objectsfor given files. <P> The default instance can be retrieved with {@link org.openide.TopManager#getLoaderPool}.
+				' * @author Jaroslav Tulach, Petr Hamernik, Dafe Simonek
+				' */
 				abstract class DataLoaderPool {
 					-{static} defaultLoaders: DataLoader [*]
 					-{const} emptyDataLoaderRecognized: RecognizedFiles
@@ -13,27 +17,125 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					-preferredLoader: DataLoader
 					{const} serialVersionUID: JavaPrimitiveTypes.long = -360141823874889956
 					-{static} systemLoaders: DataLoader [*]
+					'/** 
+					' * Create new loader pool.
+					' */
 					#<<Create>> DataLoaderPool()
+					'/** 
+					' * Create new loader pool and set preferred loader. The preferred loader will be asked before any other to recognize files (also before the system loader).
+					' * @param loader the preferred loader
+					' */
 					#<<Create>> DataLoaderPool(loader : DataLoader)
+					'/** 
+					' * Add a new listener to the listener list. A listener is notified of any change which was made to the loader pool (add, remove, or reorder).
+					' * @param chl new listener
+					' */
 					addChangeListener(chl : Netbeans_v1.0.x.javax.swing.event.ChangeListener)
+					'/** 
+					' * Add a listener for operations on data objects.
+					' * @param l the listener
+					' */
 					addOperationListener(l : OperationListener)
+					'/** 
+					' * Get an enumeration of all loaders, including the preferred and system loaders. This should be the list of loaders as actually used by the system. Typically it will consist of, in this order: <ol> <li>The preferred loader, if any. <li>The system loaders, such as may be used for folders, shadows, etc. <li>Module-specified loaders. <li>The loader for instance data objects. <li>Default loaders, which may handle files not otherwise recognizable. </ol> Applications should not rely on the exact contents of the pool, rather the fact that this contains all the loaders which are capable of recognizing files in the order in which they are called.
+					' * @return enumeration of {@link DataLoader}s 
+					' */
 					allLoaders(): Netbeans_v1.0.x.java.util.Enumeration
+					'/** 
+					' * Find a data object for this file object. All loaders are asked to recognize it according to their priority. <p><em>Note:</em> normally you are looking for the data object, whether one had been created already or not; so do not use this, rather use  {@link DataObject#find}!
+					' * @param fo file object to recognize
+					' * @return the data object for this object or <CODE>null</CODE> ifno loader recognizes this file
+					' * @exception DataObjectExistsException if the object for this primary filealready exists
+					' * @exception IOException if the data object is recognized butan error occurs during instantiation
+					' * @see #findDataObject(FileObject,DataLoader.RecognizedFiles)
+					' */
 					findDataObject(fo : Netbeans_v1.0.x.org.openide.filesystems.FileObject): DataObject
+					'/** 
+					' * Find a data object for this file object, considering already-recognized files. First of all looks at the file extended attribute <code>NetBeansDataLoader</code>; if it is set and it contains the class name of a valid  {@link DataLoader}, that loader is given preference. For all loaders used, the first to return non-<code>null</code> from  {@link DataLoader#findDataObject}is used. <p><em>Note:</em> normally you are looking for the data object, whether one had been created already or not; so do not use this, rather use  {@link DataObject#find}!
+					' * @param fo file object to recognize
+					' * @param r recognized files buffer
+					' * @return the data object for this object
+					' * @exception DataObjectExistsException if the object for this primary filealready exists
+					' * @exception IOException if the data object is recognized butan error occurs during instantiation
+					' */
 					findDataObject(fo : Netbeans_v1.0.x.org.openide.filesystems.FileObject, r : RecognizedFiles): DataObject
+					'/** 
+					' * Fire change event to all listeners. Asynchronously.
+					' * @param che change event
+					' */
 					#fireChangeEvent(che : Netbeans_v1.0.x.javax.swing.event.ChangeEvent)
+					'/** 
+					' * Fires operation event to all listeners. Clears loaderArray before firing a change.
+					' * @param ev event to fire
+					' * @param type the type of the event
+					' */
 					fireOperationEvent(ev : OperationEvent, type : JavaPrimitiveTypes.int)
+					'/** 
+					' * Finds the first producer of a representation class. Scans through the list of all loaders and returns the first one whose representation class is a superclass of <code>clazz</code>.
+					' * @param clazz class to find producer for
+					' * @return data loader or <CODE>null</CODE> if there is no loader thatcan produce the class
+					' */
 					firstProducerOf(clazz : Netbeans_v1.0.x.java.lang.Class): DataLoader
+					'/** 
+					' * Gets assigned loader.
+					' * @param name - name of the loader
+					' * @return data loader
+					' */
 					-getAssignedDataLoader(name : Netbeans_v1.0.x.java.lang.String): DataLoader
+					'/** 
+					' * Getter for default file loader
+					' * @return the default file loader
+					' */
 					{static} getDefaultFileLoader(): DataLoader
+					'/** 
+					' * Lazy getter for default loaders.
+					' */
 					-{static} getDefaultLoaders(): DataLoader
+					'/** 
+					' * Getter for folder loader
+					' * @return the folder loader
+					' */
 					{static} getFolderLoader(): DataLoader
+					'/** 
+					' * Creates map that maps names of loaders to loaders in the pool.
+					' * @return map (String, DataLoader)
+					' */
 					-getMap(): Netbeans_v1.0.x.java.util.HashMap
+					'/** 
+					' * Getter for shadow loader.
+					' */
 					{static} getShadowLoader(): DataLoader
+					'/** 
+					' * Lazy getter for system loaders.
+					' */
 					-{static} getSystemLoaders(): DataLoader
+					'/** 
+					' * Get an enumeration of data loaders. Must be overridden in subclasses to provide a list of additional loaders. The list should <em>not</em> include the preferred loader.
+					' * @return enumeration of {@link DataLoader}s
+					' */
 					#loaders(): Netbeans_v1.0.x.java.util.Enumeration
+					'/** 
+					' * Get an enumeration of all producers of a representation class.
+					' * @see #firstProducerOf
+					' * @param clazz class to find producers for
+					' * @return enumeration of {@link DataLoader}s
+					' */
 					producersOf(clazz : Netbeans_v1.0.x.java.lang.Class): Netbeans_v1.0.x.java.util.Enumeration
+					'/** 
+					' * Remove a listener from the listener list.
+					' * @param chl listener to remove
+					' */
 					removeChangeListener(chl : Netbeans_v1.0.x.javax.swing.event.ChangeListener)
+					'/** 
+					' * Remove a listener for operations on data objects.
+					' * @param l the listener
+					' */
 					removeOperationListener(l : OperationListener)
+					'/** 
+					' * Get an array of loaders that are currently registered. Does not include special system loaders, etc.
+					' * @return array of loaders
+					' * @see #loaders
+					' */
 					toArray(): DataLoader
 				}
 				interface OperationListener {
@@ -45,6 +147,10 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					operationPostCreate(ev : OperationEvent)
 					operationRename(ev : Rename)
 				}
+				'/** 
+				' * Adapter for methods of <code>OperationListener</code>.
+				' * @author Jaroslav Tulach
+				' */
 				class OperationAdapter {
 					<<Create>> OperationAdapter()
 					operationCopy(ev : Copy)
@@ -218,6 +324,10 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					{static} postRequest(run : Netbeans_v1.0.x.java.lang.Runnable, timeToWait : JavaPrimitiveTypes.int, priority : JavaPrimitiveTypes.int): Task
 					stop()
 				}
+				'/** 
+				' * Property change listener that delegates to another one change listener but hold only weak reference to that listener, so it does not prevent it to be finalized.
+				' * @author Jaroslav Tulach
+				' */
 				abstract class WeakListener {
 					-{static} CLEANER_TASK: Task
 					-{static} CLEANER_TIME: JavaPrimitiveTypes.int
@@ -226,24 +336,59 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					listenerClass: Netbeans_v1.0.x.java.lang.Class
 					-ref: Netbeans_v1.0.x.java.lang.ref.Reference
 					-source: Netbeans_v1.0.x.java.lang.ref.Reference
+					'/** 
+					' * @param listenerClass class of the listener
+					' * @param l listener to delegate to
+					' */
 					#<<Create>> WeakListener(listenerClass : Netbeans_v1.0.x.java.lang.Class, l : Netbeans_v1.0.x.java.util.EventListener)
 					{static} change(l : Netbeans_v1.0.x.javax.swing.event.ChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.javax.swing.event.ChangeListener
 					{static} document(l : Netbeans_v1.0.x.javax.swing.event.DocumentListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.javax.swing.event.DocumentListener
 					{static} fileChange(l : Netbeans_v1.0.x.org.openide.filesystems.FileChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.filesystems.FileChangeListener
 					{static} fileStatus(l : Netbeans_v1.0.x.org.openide.filesystems.FileStatusListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.filesystems.FileStatusListener
 					{static} focus(l : Netbeans_v1.0.x.java.awt.event.FocusListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.java.awt.event.FocusListener
+					'/** 
+					' * Getter for the target listener.
+					' * @param event the event the we want to distribute
+					' * @return null if there is no listener because it has been finalized
+					' */
 					#get(ev : Netbeans_v1.0.x.java.util.EventObject): Netbeans_v1.0.x.java.util.EventListener
+					'/** 
+					' * Creates a weak listener. The sample usage code is <PRE> AnySource source; AnyListener listener; AnyListener weak = WeakListener.any (listener, source); source.addAnyListener (weak); </PRE>
+					' * @param l the listener to delegate to
+					' * @param source the source that the listener should detach from when listener <CODE>l</CODE>is no longer used, can be <CODE>null</CODE>
+					' */
 					{static} node(l : Netbeans_v1.0.x.org.openide.nodes.NodeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.nodes.NodeListener
 					{static} operation(l : Netbeans_v1.0.x.org.openide.loaders.OperationListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.loaders.OperationListener
 					{static} propertyChange(l : Netbeans_v1.0.x.java.beans.PropertyChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.java.beans.PropertyChangeListener
+					'/** 
+					' * Removes a listener if the source field is filled.
+					' */
 					-removeListener()
+					'/** 
+					' * Tries to find a removePropertyChangeListener method and invoke it
+					' * @param source the source object
+					' */
 					-removeListener(source : Netbeans_v1.0.x.java.lang.Object)
+					'/** 
+					' * Method name to use for removing the listener.
+					' * @return name of method of the source object that should be usedto remove the listener from listening on source of events
+					' */
 					#removeMethodName(): Netbeans_v1.0.x.java.lang.String
 					{static} repository(l : Netbeans_v1.0.x.org.openide.filesystems.RepositoryListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.filesystems.RepositoryListener
+					'/** 
+					' * Setter for source
+					' */
 					setSource(source : Netbeans_v1.0.x.java.lang.Object)
+					'/** 
+					' * To string.
+					' */
 					toString(): Netbeans_v1.0.x.java.lang.String
 					{static} vetoableChange(l : Netbeans_v1.0.x.java.beans.VetoableChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.java.beans.VetoableChangeListener
 				}
+				'/** 
+				' * Factory for JDK 1.2.
+				' * @author Jaroslav Tulach
+				' */
 				class WeakListener12 {
 					<<Create>> WeakListener12()
 					change(l : Netbeans_v1.0.x.javax.swing.event.ChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.javax.swing.event.ChangeListener
@@ -257,9 +402,16 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					repository(l : Netbeans_v1.0.x.org.openide.filesystems.RepositoryListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.filesystems.RepositoryListener
 					vetoableChange(l : Netbeans_v1.0.x.java.beans.VetoableChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.java.beans.VetoableChangeListener
 				}
+				'/** 
+				' * Factory for JDK 1.3. Uses java.lang.reflect.Proxy
+				' * @author Jaroslav Tulach
+				' */
 				class WeakListener13 {
 					<<Create>> WeakListener13()
 					change(l : Netbeans_v1.0.x.javax.swing.event.ChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.javax.swing.event.ChangeListener
+					'/** 
+					' * Creates a proxy for given class
+					' */
 					-{static} create(clazz : Netbeans_v1.0.x.java.lang.Class, listener : Netbeans_v1.0.x.java.util.EventListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.java.lang.Object
 					document(l : Netbeans_v1.0.x.javax.swing.event.DocumentListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.javax.swing.event.DocumentListener
 					fileChange(l : Netbeans_v1.0.x.org.openide.filesystems.FileChangeListener, source : Netbeans_v1.0.x.java.lang.Object): Netbeans_v1.0.x.org.openide.filesystems.FileChangeListener

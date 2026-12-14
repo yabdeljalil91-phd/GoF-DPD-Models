@@ -1,0 +1,48 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				interface PatientPrototype {
+					clone(): SynthHealth_v2.2.java.lang.Object
+					import()
+				}
+				class AdvancedPatientPrototype {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> AdvancedPatientPrototype(other : AdvancedPatientPrototype)
+					clone(): SynthHealth_v2.2.java.lang.Object
+					update()
+				}
+				class SimplePatientPrototype {
+					-size: JavaPrimitiveTypes.int
+					<<Create>> SimplePatientPrototype(other : SimplePatientPrototype)
+					clone(): SynthHealth_v2.2.java.lang.Object
+					render()
+				}
+				class WeightedPatientPrototype {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> WeightedPatientPrototype(other : WeightedPatientPrototype)
+					clone(): SynthHealth_v2.2.java.lang.Object
+					schedule()
+				}
+				class PatientSpawner {
+					-prototypes: SynthHealth_v2.2.java.util.HashMap
+					register(key : SynthHealth_v2.2.java.lang.String, p : PatientPrototype)
+					create(key : SynthHealth_v2.2.java.lang.String): PatientPrototype
+				}
+				SynthHealth_v2.2.java.lang.Cloneable <|-- PatientPrototype
+				PatientPrototype <|.. AdvancedPatientPrototype
+				PatientPrototype <|.. SimplePatientPrototype
+				PatientPrototype <|.. WeightedPatientPrototype
+				JavaPrimitiveTypes.int "level" <-- AdvancedPatientPrototype
+				JavaPrimitiveTypes.int "size" <-- SimplePatientPrototype
+				JavaPrimitiveTypes.int "level" <-- WeightedPatientPrototype
+				SynthHealth_v2.2.java.util.HashMap "prototypes" <-- PatientSpawner
+				PatientPrototype "defaultPrototype" <-- PatientSpawner
+				ChartHelper <|-- LinearChartHelper
+				VaccineUtil <|-- CompactVaccineUtil
+			}
+		}
+	}
+}
+@enduml

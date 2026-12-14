@@ -1,0 +1,49 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				abstract class PluginElement {
+					clone(): SynthIDE_v1.1.java.lang.Object
+					import()
+					#pluginId: JavaPrimitiveTypes.int
+				}
+				class CachedPluginElement {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> CachedPluginElement(other : CachedPluginElement)
+					clone(): SynthIDE_v1.1.java.lang.Object
+					save()
+				}
+				class BasicPluginElement {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> BasicPluginElement(other : BasicPluginElement)
+					clone(): SynthIDE_v1.1.java.lang.Object
+					compute()
+				}
+				class CompactPluginElement {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> CompactPluginElement(other : CompactPluginElement)
+					clone(): SynthIDE_v1.1.java.lang.Object
+					process()
+				}
+				class PluginRegistry {
+					-prototypes: SynthIDE_v1.1.java.util.HashMap
+					register(key : SynthIDE_v1.1.java.lang.String, p : PluginElement)
+					create(key : SynthIDE_v1.1.java.lang.String): PluginElement
+				}
+				SynthIDE_v1.1.java.lang.Cloneable <|.. PluginElement
+				PluginElement <|-- CachedPluginElement
+				PluginElement <|-- BasicPluginElement
+				PluginElement <|-- CompactPluginElement
+				JavaPrimitiveTypes.int "pluginId" <-- PluginElement
+				JavaPrimitiveTypes.int "weight" <-- CachedPluginElement
+				JavaPrimitiveTypes.int "weight" <-- BasicPluginElement
+				JavaPrimitiveTypes.int "level" <-- CompactPluginElement
+				SynthIDE_v1.1.java.util.HashMap "prototypes" <-- PluginRegistry
+				ProjectLogger "projectLogger" <-- BasicPluginElement
+				CompactPluginElement "compactPluginElement" <-- PluginLogger
+			}
+		}
+	}
+}
+@enduml

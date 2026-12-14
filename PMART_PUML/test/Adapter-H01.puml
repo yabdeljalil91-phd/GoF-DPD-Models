@@ -1,0 +1,38 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				class ScorePanel {
+					-listeners: SynthGame_v0.5.java.util.Vector
+					addScoreListener(l : ScoreListener)
+					removeScoreListener(l : ScoreListener)
+					#fireAdded()
+					setName(name : SynthGame_v0.5.java.lang.String)
+				}
+				interface ScoreListener {
+					scoreAdded(e : ScoreEvent)
+					scoreOpened(e : ScoreEvent)
+					scoreChanged(e : ScoreEvent)
+					scoreRemoved(e : ScoreEvent)
+				}
+				class ScoreAdapter {
+					<<Create>> ScoreAdapter()
+					scoreAdded(e : ScoreEvent)
+					scoreOpened(e : ScoreEvent)
+					scoreChanged(e : ScoreEvent)
+					scoreRemoved(e : ScoreEvent)
+				}
+				SynthGame_v0.5.java.util.EventListener <|-- ScoreListener
+				ScoreListener <|.. ScoreAdapter
+				SynthGame_v0.5.java.util.Vector "listeners" <-- ScorePanel
+				ScorePanel "scorePanel" <-- LevelDao
+				SpriteEvent "spriteEvent" <-- ScoreAdapter
+				QuestEvent "questEvent" <-- ScoreAdapter
+				SpellUtil "spellUtil" <-- ScorePanel
+				PlayerRegistry "INSTANCE" <-- PlayerRegistry
+			}
+		}
+	}
+}
+@enduml

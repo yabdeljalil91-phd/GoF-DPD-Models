@@ -1,0 +1,42 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				abstract class LessonTool {
+					#current: LessonExporter
+					<<Create>> LessonTool()
+					#createLessonExporter(): LessonExporter
+					computeLesson(id : SynthSchool_v1.8.java.lang.String)
+				}
+				interface LessonExporter {
+					process()
+					close()
+				}
+				class ManualLessonTool {
+					<<Create>> ManualLessonTool()
+					#createLessonExporter(): LessonExporter
+				}
+				class ManualLessonExporter {
+					import()
+					close()
+				}
+				class SecureLessonTool {
+					<<Create>> SecureLessonTool()
+					#createLessonExporter(): LessonExporter
+				}
+				class SecureLessonExporter {
+					refresh()
+					close()
+				}
+				LessonTool <|-- ManualLessonTool
+				LessonExporter <|.. ManualLessonExporter
+				LessonTool <|-- SecureLessonTool
+				LessonExporter <|.. SecureLessonExporter
+				LessonExporter "current" <-- LessonTool
+				CourseUtil <|-- SimpleCourseUtil
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,41 @@
+@startuml
+'Design pattern Template Method
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: abstractClass
+				abstract class ParagraphProcessor {
+					<<Create>> ParagraphProcessor()
+					process(input : SynthDocs_v0.9.java.lang.Object): JavaPrimitiveTypes.boolean
+					#read(input : SynthDocs_v0.9.java.lang.Object)
+					#validate(input : SynthDocs_v0.9.java.lang.Object)
+					#notify(input : SynthDocs_v0.9.java.lang.Object)
+					#format(input : SynthDocs_v0.9.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class AdvancedParagraphProcessor {
+					#notify(input : SynthDocs_v0.9.java.lang.Object)
+					#format(input : SynthDocs_v0.9.java.lang.Object)
+					#read(input : SynthDocs_v0.9.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class NativeParagraphProcessor {
+					#format(input : SynthDocs_v0.9.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class CachedParagraphProcessor {
+					#read(input : SynthDocs_v0.9.java.lang.Object)
+					#format(input : SynthDocs_v0.9.java.lang.Object)
+					#notify(input : SynthDocs_v0.9.java.lang.Object)
+					#validate(input : SynthDocs_v0.9.java.lang.Object)
+					getId(): JavaPrimitiveTypes.long
+				}
+				ParagraphProcessor <|-- AdvancedParagraphProcessor
+				ParagraphProcessor <|-- NativeParagraphProcessor
+				ParagraphProcessor <|-- CachedParagraphProcessor
+			}
+		}
+	}
+}
+@enduml

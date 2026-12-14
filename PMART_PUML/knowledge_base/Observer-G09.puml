@@ -1,0 +1,41 @@
+@startuml
+'Design pattern Observer
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: observer
+				interface EmojiListener {
+					notify(source : SynthChat_v0.7.java.lang.Object)
+				}
+				'DP role: subject
+				abstract class EmojiSubject {
+					-observers: SynthChat_v0.7.java.util.Vector
+					attach(o : EmojiListener)
+					detach(o : EmojiListener)
+					#notifyObservers()
+				}
+				'DP role: concreteSubject
+				class CompactEmojiSubject {
+					-state: SynthChat_v0.7.java.lang.Object
+					setEmoji(v : SynthChat_v0.7.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class EmojiExporter {
+					notify(source : SynthChat_v0.7.java.lang.Object)
+					isDirty(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: concreteObserver
+				class EmojiCounter {
+					notify(source : SynthChat_v0.7.java.lang.Object)
+				}
+				EmojiSubject <|-- CompactEmojiSubject
+				EmojiListener <|.. EmojiExporter
+				EmojiListener <|.. EmojiCounter
+				SynthChat_v0.7.java.util.Vector "observers" <-- EmojiSubject
+				SynthChat_v0.7.java.lang.Object "state" <-- CompactEmojiSubject
+			}
+		}
+	}
+}
+@enduml

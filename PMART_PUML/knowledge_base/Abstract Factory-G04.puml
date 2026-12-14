@@ -1,0 +1,76 @@
+@startuml
+'Design pattern Abstract Factory
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: abstractFactory
+				abstract class WarehouseFactory {
+					createParcel(): ParcelView
+					createCarrier(): CarrierView
+				}
+				'DP role: abstractProduct
+				interface ParcelView {
+					schedule()
+					getParcel(): SynthLogistics_v2.0.java.lang.Object
+				}
+				'DP role: abstractProduct
+				interface CarrierView {
+					check()
+					getCarrier(): SynthLogistics_v2.0.java.lang.Object
+				}
+				'DP role: concreteFactory
+				class PremiumWarehouseFactory {
+					<<Create>> PremiumWarehouseFactory()
+					createParcel(): ParcelView
+					createCarrier(): CarrierView
+				}
+				'DP role: product
+				class PremiumParcelView {
+					<<Create>> PremiumParcelView()
+					merge()
+					getParcel(): SynthLogistics_v2.0.java.lang.Object
+					isEnabled(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: product
+				class PremiumCarrierView {
+					<<Create>> PremiumCarrierView()
+					export()
+					getCarrier(): SynthLogistics_v2.0.java.lang.Object
+				}
+				'DP role: concreteFactory
+				class SecureWarehouseFactory {
+					<<Create>> SecureWarehouseFactory()
+					createParcel(): ParcelView
+					createCarrier(): CarrierView
+				}
+				'DP role: product
+				class SecureParcelView {
+					<<Create>> SecureParcelView()
+					load()
+					getParcel(): SynthLogistics_v2.0.java.lang.Object
+				}
+				'DP role: product
+				class SecureCarrierView {
+					<<Create>> SecureCarrierView()
+					render()
+					getCarrier(): SynthLogistics_v2.0.java.lang.Object
+				}
+				'DP role: client
+				class LaneService {
+					-factory: WarehouseFactory
+					<<Create>> LaneService(factory : WarehouseFactory)
+					build(): ParcelView
+				}
+				WarehouseFactory <|-- PremiumWarehouseFactory
+				ParcelView <|.. PremiumParcelView
+				CarrierView <|.. PremiumCarrierView
+				WarehouseFactory <|-- SecureWarehouseFactory
+				ParcelView <|.. SecureParcelView
+				CarrierView <|.. SecureCarrierView
+				WarehouseFactory "factory" <-- LaneService
+			}
+		}
+	}
+}
+@enduml

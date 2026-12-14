@@ -1,0 +1,33 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				class LessonCalculator {
+					-strategy: LessonStrategy
+					<<Create>> LessonCalculator(s : LessonStrategy)
+					setStrategy(s : LessonStrategy)
+					applyLesson(input : SynthSchool_v1.8.java.lang.Object): JavaPrimitiveTypes.double
+					setName(name : SynthSchool_v1.8.java.lang.String)
+				}
+				abstract class LessonStrategy {
+					compute(input : SynthSchool_v1.8.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class ManualLessonStrategy {
+					compute(input : SynthSchool_v1.8.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class NativeLessonStrategy {
+					compute(input : SynthSchool_v1.8.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				LessonStrategy <|-- ManualLessonStrategy
+				LessonStrategy <|-- NativeLessonStrategy
+				LessonStrategy "strategy" <-- LessonCalculator
+				LessonCalculator "lessonCalculator" <-- GradeEvent
+				ExamListener "examListener" <-- NativeLessonStrategy
+				ClassroomUtil <|-- FastClassroomUtil
+				TeacherConfig <|-- LinearTeacherConfig
+			}
+		}
+	}
+}
+@enduml

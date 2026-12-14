@@ -1,0 +1,42 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				interface GarageNode {
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthFleet_v5.0.java.lang.String
+				}
+				class PermitItem {
+					-value: JavaPrimitiveTypes.int
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthFleet_v5.0.java.lang.String
+				}
+				class TollItem {
+					-value: JavaPrimitiveTypes.int
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthFleet_v5.0.java.lang.String
+				}
+				class GarageComposite {
+					-children: SynthFleet_v5.0.java.util.ArrayList
+					add(c : GarageNode)
+					remove(c : GarageNode)
+					getChild(i : JavaPrimitiveTypes.int): GarageNode
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthFleet_v5.0.java.lang.String
+				}
+				GarageNode <|.. PermitItem
+				GarageNode <|.. TollItem
+				GarageNode <|.. GarageComposite
+				JavaPrimitiveTypes.int "value" <-- PermitItem
+				JavaPrimitiveTypes.int "value" <-- TollItem
+				SynthFleet_v5.0.java.util.ArrayList "children" <-- GarageComposite
+				OdometerLogger <|-- BasicOdometerLogger
+				DriverEvent <|-- DefaultDriverEvent
+				TireEvent <|-- CompactTireEvent
+				TollManager "INSTANCE" <-- TollManager
+			}
+		}
+	}
+}
+@enduml

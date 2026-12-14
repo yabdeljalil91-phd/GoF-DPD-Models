@@ -1,0 +1,48 @@
+@startuml
+'Design pattern State
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: context
+				class ChannelMachine {
+					-current: ChannelMode
+					setMode(s : ChannelMode)
+					reject()
+					cancel()
+				}
+				'DP role: state
+				interface ChannelMode {
+					reject(ctx : ChannelMachine)
+					cancel(ctx : ChannelMachine)
+				}
+				'DP role: concreteState
+				class PendingMode {
+					reject(ctx : ChannelMachine)
+					cancel(ctx : ChannelMachine)
+				}
+				'DP role: concreteState
+				class IdleMode {
+					reject(ctx : ChannelMachine)
+					cancel(ctx : ChannelMachine)
+				}
+				'DP role: concreteState
+				class ActiveMode {
+					reject(ctx : ChannelMachine)
+					cancel(ctx : ChannelMachine)
+				}
+				'DP role: concreteState
+				class PausedMode {
+					reject(ctx : ChannelMachine)
+					cancel(ctx : ChannelMachine)
+				}
+				ChannelMode <|.. PendingMode
+				ChannelMode <|.. IdleMode
+				ChannelMode <|.. ActiveMode
+				ChannelMode <|.. PausedMode
+				ChannelMode "current" <-- ChannelMachine
+			}
+		}
+	}
+}
+@enduml

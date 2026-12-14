@@ -1,0 +1,61 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				interface SymbolCommand {
+					execute()
+					undo()
+				}
+				class ClearSymbolCommand {
+					-receiver: SymbolStore
+					<<Create>> ClearSymbolCommand(r : SymbolStore)
+					execute()
+					undo()
+				}
+				class MoveSymbolCommand {
+					-receiver: SymbolStore
+					<<Create>> MoveSymbolCommand(r : SymbolStore)
+					execute()
+					undo()
+				}
+				class RenameSymbolCommand {
+					-receiver: SymbolStore
+					<<Create>> RenameSymbolCommand(r : SymbolStore)
+					execute()
+					undo()
+				}
+				class CopySymbolCommand {
+					-receiver: SymbolStore
+					<<Create>> CopySymbolCommand(r : SymbolStore)
+					execute()
+					undo()
+				}
+				class SymbolStore {
+					checkSymbol(id : SynthIDE_v1.1.java.lang.String)
+					publish()
+					toString(): SynthIDE_v1.1.java.lang.String
+				}
+				class SymbolQueue {
+					-history: SynthIDE_v1.1.java.util.Stack
+					run(c : SymbolCommand)
+					undoLast()
+				}
+				SymbolCommand <|.. ClearSymbolCommand
+				SymbolCommand <|.. MoveSymbolCommand
+				SymbolCommand <|.. RenameSymbolCommand
+				SymbolCommand <|.. CopySymbolCommand
+				SymbolStore "receiver" <-- ClearSymbolCommand
+				SymbolStore "receiver" <-- MoveSymbolCommand
+				SymbolStore "receiver" <-- RenameSymbolCommand
+				SymbolStore "receiver" <-- CopySymbolCommand
+				SynthIDE_v1.1.java.util.Stack "history" <-- SymbolQueue
+				SymbolStore "symbolStore" <-- SymbolEvent
+				SymbolStore "symbolStore" <-- BuildUtil
+				RefactoringListener "refactoringListener" <-- RenameSymbolCommand
+				MoveSymbolCommand "moveSymbolCommand" <-- WorkspaceUtil
+			}
+		}
+	}
+}
+@enduml

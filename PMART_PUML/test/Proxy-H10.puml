@@ -1,0 +1,39 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				interface StatementRepository {
+					getStatement(id : SynthBank_v3.0.java.lang.String): SynthBank_v3.0.java.lang.Object
+					archive()
+				}
+				class RemoteStatementRepository {
+					<<Create>> RemoteStatementRepository()
+					getStatement(id : SynthBank_v3.0.java.lang.String): SynthBank_v3.0.java.lang.Object
+					archive()
+				}
+				class RemoteStatementRepositoryStub {
+					-real: StatementRepository
+					-host: SynthBank_v3.0.java.lang.String
+					-port: JavaPrimitiveTypes.int
+					getStatement(id : SynthBank_v3.0.java.lang.String): SynthBank_v3.0.java.lang.Object
+					archive()
+				}
+				class StatementClient {
+					-service: StatementRepository
+					show()
+				}
+				StatementRepository <|.. RemoteStatementRepository
+				StatementRepository <|.. RemoteStatementRepositoryStub
+				StatementRepository "real" <-- RemoteStatementRepositoryStub
+				SynthBank_v3.0.java.lang.String "host" <-- RemoteStatementRepositoryStub
+				JavaPrimitiveTypes.int "port" <-- RemoteStatementRepositoryStub
+				StatementRepository "service" <-- StatementClient
+				StatementClient "statementClient" <-- CardDao
+				RemoteStatementRepositoryStub "remoteStatementRepositoryStub" <-- MortgageListener
+				DepositPanel "depositPanel" <-- StatementRepository
+			}
+		}
+	}
+}
+@enduml

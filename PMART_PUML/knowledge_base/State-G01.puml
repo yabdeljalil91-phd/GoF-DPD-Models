@@ -1,0 +1,47 @@
+@startuml
+'Design pattern State
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: context
+				class ParcelMachine {
+					-current: ParcelMode
+					setMode(s : ParcelMode)
+					cancel()
+					start()
+					close()
+				}
+				'DP role: state
+				interface ParcelMode {
+					cancel(ctx : ParcelMachine)
+					start(ctx : ParcelMachine)
+					close(ctx : ParcelMachine)
+				}
+				'DP role: concreteState
+				class ApprovedMode {
+					cancel(ctx : ParcelMachine)
+					start(ctx : ParcelMachine)
+					close(ctx : ParcelMachine)
+				}
+				'DP role: concreteState
+				class IdleMode {
+					cancel(ctx : ParcelMachine)
+					start(ctx : ParcelMachine)
+					close(ctx : ParcelMachine)
+				}
+				'DP role: concreteState
+				class PendingMode {
+					cancel(ctx : ParcelMachine)
+					start(ctx : ParcelMachine)
+					close(ctx : ParcelMachine)
+				}
+				ParcelMode <|.. ApprovedMode
+				ParcelMode <|.. IdleMode
+				ParcelMode <|.. PendingMode
+				ParcelMode "current" <-- ParcelMachine
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,78 @@
+@startuml
+'Design pattern Abstract Factory
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: abstractFactory
+				interface LeaveProvider {
+					createSalary(): SalaryView
+					createShift(): ShiftView
+				}
+				'DP role: abstractProduct
+				interface SalaryView {
+					merge()
+					getSalary(): SynthHR_v4.2.java.lang.Object
+				}
+				'DP role: abstractProduct
+				interface ShiftView {
+					apply()
+					getShift(): SynthHR_v4.2.java.lang.Object
+				}
+				'DP role: concreteFactory
+				class CompactLeaveProvider {
+					<<Create>> CompactLeaveProvider()
+					createSalary(): SalaryView
+					createShift(): ShiftView
+				}
+				'DP role: product
+				class CompactSalaryView {
+					<<Create>> CompactSalaryView()
+					archive()
+					getSalary(): SynthHR_v4.2.java.lang.Object
+					setName(name : SynthHR_v4.2.java.lang.String)
+				}
+				'DP role: product
+				class CompactShiftView {
+					<<Create>> CompactShiftView()
+					compute()
+					getShift(): SynthHR_v4.2.java.lang.Object
+				}
+				'DP role: concreteFactory
+				class BasicLeaveProvider {
+					<<Create>> BasicLeaveProvider()
+					createSalary(): SalaryView
+					createShift(): ShiftView
+				}
+				'DP role: product
+				class BasicSalaryView {
+					<<Create>> BasicSalaryView()
+					refresh()
+					getSalary(): SynthHR_v4.2.java.lang.Object
+					setName(name : SynthHR_v4.2.java.lang.String)
+				}
+				'DP role: product
+				class BasicShiftView {
+					<<Create>> BasicShiftView()
+					submit()
+					getShift(): SynthHR_v4.2.java.lang.Object
+					-logError(msg : SynthHR_v4.2.java.lang.String)
+				}
+				'DP role: client
+				class TeamController {
+					-factory: LeaveProvider
+					<<Create>> TeamController(factory : LeaveProvider)
+					build(): SalaryView
+				}
+				LeaveProvider <|.. CompactLeaveProvider
+				SalaryView <|.. CompactSalaryView
+				ShiftView <|.. CompactShiftView
+				LeaveProvider <|.. BasicLeaveProvider
+				SalaryView <|.. BasicSalaryView
+				ShiftView <|.. BasicShiftView
+				LeaveProvider "factory" <-- TeamController
+			}
+		}
+	}
+}
+@enduml

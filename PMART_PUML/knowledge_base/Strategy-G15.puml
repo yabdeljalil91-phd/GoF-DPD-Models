@@ -1,0 +1,38 @@
+@startuml
+'Design pattern Strategy
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: context
+				class TimesheetEngine {
+					-strategy: TimesheetStrategy
+					<<Create>> TimesheetEngine(s : TimesheetStrategy)
+					setStrategy(s : TimesheetStrategy)
+					importTimesheet(input : SynthHR_v4.2.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: strategy
+				abstract class TimesheetStrategy {
+					sort(input : SynthHR_v4.2.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class LocalTimesheetStrategy {
+					sort(input : SynthHR_v4.2.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class WeightedTimesheetStrategy {
+					sort(input : SynthHR_v4.2.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class CompactTimesheetStrategy {
+					sort(input : SynthHR_v4.2.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				TimesheetStrategy <|-- LocalTimesheetStrategy
+				TimesheetStrategy <|-- WeightedTimesheetStrategy
+				TimesheetStrategy <|-- CompactTimesheetStrategy
+				TimesheetStrategy "strategy" <-- TimesheetEngine
+			}
+		}
+	}
+}
+@enduml

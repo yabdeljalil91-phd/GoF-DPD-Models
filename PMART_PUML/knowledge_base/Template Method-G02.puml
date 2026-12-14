@@ -1,0 +1,40 @@
+@startuml
+'Design pattern Template Method
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: abstractClass
+				abstract class BaseTeamImporter {
+					<<Create>> BaseTeamImporter()
+					generate(input : SynthHR_v4.2.java.lang.Object): JavaPrimitiveTypes.boolean
+					#write(input : SynthHR_v4.2.java.lang.Object)
+					#notify(input : SynthHR_v4.2.java.lang.Object)
+					#format(input : SynthHR_v4.2.java.lang.Object)
+					#prepare(input : SynthHR_v4.2.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class RemoteTeamImporter {
+					#notify(input : SynthHR_v4.2.java.lang.Object)
+					#prepare(input : SynthHR_v4.2.java.lang.Object)
+					#format(input : SynthHR_v4.2.java.lang.Object)
+					#write(input : SynthHR_v4.2.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class SimpleTeamImporter {
+					#notify(input : SynthHR_v4.2.java.lang.Object)
+					toString(): SynthHR_v4.2.java.lang.String
+				}
+				'DP role: concreteClass
+				class DefaultTeamImporter {
+					#format(input : SynthHR_v4.2.java.lang.Object)
+					getContractCount(): JavaPrimitiveTypes.int
+				}
+				BaseTeamImporter <|-- RemoteTeamImporter
+				BaseTeamImporter <|-- SimpleTeamImporter
+				BaseTeamImporter <|-- DefaultTeamImporter
+			}
+		}
+	}
+}
+@enduml

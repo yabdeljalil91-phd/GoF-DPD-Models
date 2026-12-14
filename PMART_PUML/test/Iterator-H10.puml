@@ -1,0 +1,31 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				class StudentBook {
+					-entries: SynthSchool_v1.8.java.lang.Object [*]
+					-size: JavaPrimitiveTypes.int
+					add(e : Student)
+					iterator(): SynthSchool_v1.8.java.util.Iterator
+				}
+				class StudentBookIterator {
+					-owner: StudentBook
+					-index: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): SynthSchool_v1.8.java.lang.Object
+					remove()
+				}
+				SynthSchool_v1.8.java.util.Iterator <|.. StudentBookIterator
+				SynthSchool_v1.8.java.lang.Object "entries 0..*" <-- StudentBook
+				JavaPrimitiveTypes.int "size" <-- StudentBook
+				StudentBook "owner" <-- StudentBookIterator
+				JavaPrimitiveTypes.int "index" <-- StudentBookIterator
+				StudentBookIterator "studentBookIterator" <-- EnrollmentHelper
+				CourseHelper "courseHelper" <-- StudentBook
+				LessonDao "lessonDao" <-- StudentBook
+			}
+		}
+	}
+}
+@enduml

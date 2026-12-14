@@ -1,0 +1,31 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				abstract class AbstractStormProcessor {
+					<<Create>> AbstractStormProcessor()
+					generate(input : SynthWeather_v0.3.java.lang.Object): JavaPrimitiveTypes.boolean
+					#write(input : SynthWeather_v0.3.java.lang.Object)
+					#notify(input : SynthWeather_v0.3.java.lang.Object)
+					#read(input : SynthWeather_v0.3.java.lang.Object)
+				}
+				class NativeStormProcessor {
+					#write(input : SynthWeather_v0.3.java.lang.Object)
+					#read(input : SynthWeather_v0.3.java.lang.Object)
+				}
+				class RemoteStormProcessor {
+					#write(input : SynthWeather_v0.3.java.lang.Object)
+					#read(input : SynthWeather_v0.3.java.lang.Object)
+					isDirty(): JavaPrimitiveTypes.boolean
+				}
+				AbstractStormProcessor <|-- NativeStormProcessor
+				AbstractStormProcessor <|-- RemoteStormProcessor
+				StormHelper "stormHelper" <-- RemoteStormProcessor
+				HumidityPanel "humidityPanel" <-- NativeStormProcessor
+				NativeStormProcessor "nativeStormProcessor" <-- WindHelper
+			}
+		}
+	}
+}
+@enduml

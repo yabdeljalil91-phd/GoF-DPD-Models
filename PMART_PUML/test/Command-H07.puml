@@ -1,0 +1,47 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				interface TempoCommand {
+					execute()
+				}
+				class RenameTempoCommand {
+					-receiver: TempoEngine
+					<<Create>> RenameTempoCommand(r : TempoEngine)
+					execute()
+				}
+				class ClearTempoCommand {
+					-receiver: TempoEngine
+					<<Create>> ClearTempoCommand(r : TempoEngine)
+					execute()
+				}
+				class MoveTempoCommand {
+					-receiver: TempoEngine
+					<<Create>> MoveTempoCommand(r : TempoEngine)
+					execute()
+				}
+				class TempoEngine {
+					checkTempo(id : SynthStudio_v1.0.java.lang.String)
+					load()
+					isDirty(): JavaPrimitiveTypes.boolean
+				}
+				class TempoHistory {
+					-pending: SynthStudio_v1.0.java.util.ArrayList
+					run(c : TempoCommand)
+				}
+				TempoCommand <|.. RenameTempoCommand
+				TempoCommand <|.. ClearTempoCommand
+				TempoCommand <|.. MoveTempoCommand
+				TempoEngine "receiver" <-- RenameTempoCommand
+				TempoEngine "receiver" <-- ClearTempoCommand
+				TempoEngine "receiver" <-- MoveTempoCommand
+				SynthStudio_v1.0.java.util.ArrayList "pending" <-- TempoHistory
+				InstrumentUtil <|-- SmartInstrumentUtil
+				MixPanel "mixPanel" <-- TempoCommand
+				LoopManager "INSTANCE" <-- LoopManager
+			}
+		}
+	}
+}
+@enduml

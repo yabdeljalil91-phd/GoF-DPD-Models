@@ -1,0 +1,37 @@
+@startuml
+'Design pattern Adapter
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: target
+				interface PassengerGateway {
+					processPassenger(id : SynthTravel_v2.4.java.lang.String): SynthTravel_v2.4.java.lang.Object
+					apply()
+				}
+				'DP role: adaptee
+				class OldPassengerApi {
+					queryRaw(code : JavaPrimitiveTypes.int): SynthTravel_v2.4.java.lang.String
+					connect(host : SynthTravel_v2.4.java.lang.String)
+					getId(): JavaPrimitiveTypes.long
+				}
+				'DP role: adapter
+				class OldPassengerApiAdapter {
+					-adaptee: OldPassengerApi
+					<<Create>> OldPassengerApiAdapter(a : OldPassengerApi)
+					processPassenger(id : SynthTravel_v2.4.java.lang.String): SynthTravel_v2.4.java.lang.Object
+					apply()
+				}
+				'DP role: client
+				class PassengerClient {
+					-target: PassengerGateway
+					run()
+				}
+				PassengerGateway <|.. OldPassengerApiAdapter
+				OldPassengerApi "adaptee" <-- OldPassengerApiAdapter
+				PassengerGateway "target" <-- PassengerClient
+			}
+		}
+	}
+}
+@enduml

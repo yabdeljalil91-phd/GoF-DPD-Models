@@ -1,0 +1,39 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				class VaccineService {
+					-strategy: VaccineRule
+					<<Create>> VaccineService(s : VaccineRule)
+					setRule(s : VaccineRule)
+					mergeVaccine(input : SynthHealth_v2.2.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				interface VaccineRule {
+					route(input : SynthHealth_v2.2.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class SmartVaccineRule {
+					route(input : SynthHealth_v2.2.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class RemoteVaccineRule {
+					route(input : SynthHealth_v2.2.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class AsyncVaccineRule {
+					route(input : SynthHealth_v2.2.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class LocalVaccineRule {
+					route(input : SynthHealth_v2.2.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				VaccineRule <|.. SmartVaccineRule
+				VaccineRule <|.. RemoteVaccineRule
+				VaccineRule <|.. AsyncVaccineRule
+				VaccineRule <|.. LocalVaccineRule
+				VaccineRule "strategy" <-- VaccineService
+				BedLogger "bedLogger" <-- RemoteVaccineRule
+				WardLogger "wardLogger" <-- AsyncVaccineRule
+				LocalVaccineRule "localVaccineRule" <-- AppointmentHelper
+			}
+		}
+	}
+}
+@enduml

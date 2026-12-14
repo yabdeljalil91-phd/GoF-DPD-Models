@@ -1,0 +1,56 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				abstract class FuelCardBundleBuilder {
+					buildFooter()
+					buildHeader()
+					getFuelCardBundle(): FuelCardBundle
+				}
+				class WeightedFuelCardBundleBuilder {
+					-buffer: SynthFleet_v5.0.java.lang.String
+					<<Create>> WeightedFuelCardBundleBuilder()
+					buildFooter()
+					buildHeader()
+					getFuelCardBundle(): FuelCardBundle
+				}
+				class LegacyFuelCardBundleBuilder {
+					-buffer: SynthFleet_v5.0.java.lang.String
+					<<Create>> LegacyFuelCardBundleBuilder()
+					buildFooter()
+					buildHeader()
+					getFuelCardBundle(): FuelCardBundle
+				}
+				class PremiumFuelCardBundleBuilder {
+					-buffer: SynthFleet_v5.0.java.lang.String
+					<<Create>> PremiumFuelCardBundleBuilder()
+					buildFooter()
+					buildHeader()
+					getFuelCardBundle(): FuelCardBundle
+				}
+				class FuelCardBundle {
+					-content: SynthFleet_v5.0.java.lang.String
+					<<Create>> FuelCardBundle(content : SynthFleet_v5.0.java.lang.String)
+					getContent(): SynthFleet_v5.0.java.lang.String
+				}
+				class FuelCardBundleManager {
+					-builder: FuelCardBundleBuilder
+					<<Create>> FuelCardBundleManager(builder : FuelCardBundleBuilder)
+					construct(): FuelCardBundle
+				}
+				FuelCardBundleBuilder <|-- WeightedFuelCardBundleBuilder
+				FuelCardBundleBuilder <|-- LegacyFuelCardBundleBuilder
+				FuelCardBundleBuilder <|-- PremiumFuelCardBundleBuilder
+				SynthFleet_v5.0.java.lang.String "buffer" <-- WeightedFuelCardBundleBuilder
+				SynthFleet_v5.0.java.lang.String "buffer" <-- LegacyFuelCardBundleBuilder
+				SynthFleet_v5.0.java.lang.String "buffer" <-- PremiumFuelCardBundleBuilder
+				SynthFleet_v5.0.java.lang.String "content" <-- FuelCardBundle
+				FuelCardBundleBuilder "builder" <-- FuelCardBundleManager
+				FuelCardBundle "fuelCardBundle" <-- TirePanel
+				OdometerDao <|-- BatchOdometerDao
+			}
+		}
+	}
+}
+@enduml

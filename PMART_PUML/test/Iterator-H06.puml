@@ -1,0 +1,39 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				interface DepositCursor {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Deposit
+				}
+				interface DepositList {
+					createCursor(): DepositCursor
+					size(): JavaPrimitiveTypes.int
+				}
+				class CachedDepositList {
+					-items: Deposit [*]
+					-count: JavaPrimitiveTypes.int
+					createCursor(): DepositCursor
+					size(): JavaPrimitiveTypes.int
+				}
+				class CachedDepositListCursor {
+					-source: CachedDepositList
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Deposit
+					reset()
+				}
+				DepositCursor <|.. CachedDepositListCursor
+				DepositList <|.. CachedDepositList
+				Deposit "items 0..*" <-- CachedDepositList
+				JavaPrimitiveTypes.int "count" <-- CachedDepositList
+				CachedDepositList "source" <-- CachedDepositListCursor
+				JavaPrimitiveTypes.int "position" <-- CachedDepositListCursor
+				DepositList "depositList" <-- LedgerEvent
+				DepositEvent <|-- BasicDepositEvent
+			}
+		}
+	}
+}
+@enduml

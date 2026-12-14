@@ -1,0 +1,31 @@
+@startuml
+'Design pattern Iterator
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: concreteAggregate
+				class EmojiHistory {
+					-entries: SynthChat_v0.7.java.lang.Object [*]
+					-size: JavaPrimitiveTypes.int
+					add(e : Emoji)
+					elements(): SynthChat_v0.7.java.util.Iterator
+				}
+				'DP role: concreteIterator
+				class EmojiHistoryIterator {
+					-owner: EmojiHistory
+					-index: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): SynthChat_v0.7.java.lang.Object
+					remove()
+				}
+				SynthChat_v0.7.java.util.Iterator <|.. EmojiHistoryIterator
+				SynthChat_v0.7.java.lang.Object "entries 0..*" <-- EmojiHistory
+				JavaPrimitiveTypes.int "size" <-- EmojiHistory
+				EmojiHistory "owner" <-- EmojiHistoryIterator
+				JavaPrimitiveTypes.int "index" <-- EmojiHistoryIterator
+			}
+		}
+	}
+}
+@enduml

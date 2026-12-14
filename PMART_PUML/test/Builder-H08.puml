@@ -1,0 +1,59 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				interface QuestSummaryAssembler {
+					buildHeader()
+					buildSignature()
+					getResult(): QuestSummary
+				}
+				class BasicQuestSummaryAssembler {
+					-buffer: SynthGame_v0.5.java.lang.String
+					<<Create>> BasicQuestSummaryAssembler()
+					buildHeader()
+					buildSignature()
+					getResult(): QuestSummary
+				}
+				class SecureQuestSummaryAssembler {
+					-buffer: SynthGame_v0.5.java.lang.String
+					<<Create>> SecureQuestSummaryAssembler()
+					buildHeader()
+					buildSignature()
+					getResult(): QuestSummary
+				}
+				class ManualQuestSummaryAssembler {
+					-buffer: SynthGame_v0.5.java.lang.String
+					<<Create>> ManualQuestSummaryAssembler()
+					buildHeader()
+					buildSignature()
+					getResult(): QuestSummary
+				}
+				class QuestSummary {
+					-content: SynthGame_v0.5.java.lang.String
+					<<Create>> QuestSummary(content : SynthGame_v0.5.java.lang.String)
+					getContent(): SynthGame_v0.5.java.lang.String
+				}
+				class QuestSummaryGenerator {
+					-builder: QuestSummaryAssembler
+					<<Create>> QuestSummaryGenerator(builder : QuestSummaryAssembler)
+					construct(): QuestSummary
+				}
+				QuestSummaryAssembler <|.. BasicQuestSummaryAssembler
+				QuestSummaryAssembler <|.. SecureQuestSummaryAssembler
+				QuestSummaryAssembler <|.. ManualQuestSummaryAssembler
+				SynthGame_v0.5.java.lang.String "buffer" <-- BasicQuestSummaryAssembler
+				SynthGame_v0.5.java.lang.String "buffer" <-- SecureQuestSummaryAssembler
+				SynthGame_v0.5.java.lang.String "buffer" <-- ManualQuestSummaryAssembler
+				SynthGame_v0.5.java.lang.String "content" <-- QuestSummary
+				QuestSummaryAssembler "builder" <-- QuestSummaryGenerator
+				QuestSummaryAssembler "questSummaryAssembler" <-- SpriteHelper
+				WeaponDao <|-- SecureWeaponDao
+				QuestSummaryGenerator "questSummaryGenerator" <-- ScoreDao
+				BasicQuestSummaryAssembler "basicQuestSummaryAssembler" <-- PlayerEvent
+				EnemyManager "INSTANCE" <-- EnemyManager
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				class RadarRegistry {
+					-entries: SynthWeather_v0.3.java.lang.Object [*]
+					-size: JavaPrimitiveTypes.int
+					add(e : Radar)
+					cursor(): SynthWeather_v0.3.java.util.Iterator
+				}
+				class RadarRegistryIterator {
+					-owner: RadarRegistry
+					-index: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): SynthWeather_v0.3.java.lang.Object
+					remove()
+				}
+				SynthWeather_v0.3.java.util.Iterator <|.. RadarRegistryIterator
+				SynthWeather_v0.3.java.lang.Object "entries 0..*" <-- RadarRegistry
+				JavaPrimitiveTypes.int "size" <-- RadarRegistry
+				RadarRegistry "owner" <-- RadarRegistryIterator
+				JavaPrimitiveTypes.int "index" <-- RadarRegistryIterator
+				RadarRegistry "radarRegistry" <-- RegionEvent
+				SampleManager "INSTANCE" <-- SampleManager
+			}
+		}
+	}
+}
+@enduml

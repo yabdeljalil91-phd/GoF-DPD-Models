@@ -1,0 +1,48 @@
+@startuml
+'Design pattern State
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: context
+				class DeliveryWorkflow {
+					-current: DeliveryState
+					setState(s : DeliveryState)
+					resume()
+					reject()
+				}
+				'DP role: state
+				interface DeliveryState {
+					resume(ctx : DeliveryWorkflow)
+					reject(ctx : DeliveryWorkflow)
+				}
+				'DP role: concreteState
+				class ClosedState {
+					resume(ctx : DeliveryWorkflow)
+					reject(ctx : DeliveryWorkflow)
+				}
+				'DP role: concreteState
+				class PausedState {
+					resume(ctx : DeliveryWorkflow)
+					reject(ctx : DeliveryWorkflow)
+				}
+				'DP role: concreteState
+				class DraftState {
+					resume(ctx : DeliveryWorkflow)
+					reject(ctx : DeliveryWorkflow)
+				}
+				'DP role: concreteState
+				class IdleState {
+					resume(ctx : DeliveryWorkflow)
+					reject(ctx : DeliveryWorkflow)
+				}
+				DeliveryState <|.. ClosedState
+				DeliveryState <|.. PausedState
+				DeliveryState <|.. DraftState
+				DeliveryState <|.. IdleState
+				DeliveryState "current" <-- DeliveryWorkflow
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				interface ScoreElement {
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthGame_v0.5.java.lang.String
+				}
+				class SpellLeaf {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthGame_v0.5.java.lang.String
+				}
+				class WeaponLeaf {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthGame_v0.5.java.lang.String
+				}
+				class ScoreGroup {
+					-children: SynthGame_v0.5.java.util.ArrayList
+					add(c : ScoreElement)
+					remove(c : ScoreElement)
+					getChild(i : JavaPrimitiveTypes.int): ScoreElement
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthGame_v0.5.java.lang.String
+				}
+				ScoreElement <|.. SpellLeaf
+				ScoreElement <|.. WeaponLeaf
+				ScoreElement <|.. ScoreGroup
+				JavaPrimitiveTypes.int "value" <-- SpellLeaf
+				JavaPrimitiveTypes.int "value" <-- WeaponLeaf
+				SynthGame_v0.5.java.util.ArrayList "children" <-- ScoreGroup
+				EnemyHelper <|-- FastEnemyHelper
+				SpellListener "spellListener" <-- SpellLeaf
+				ScoreElement "scoreElement" <-- SpriteHelper
+				EnemyManager "INSTANCE" <-- EnemyManager
+			}
+		}
+	}
+}
+@enduml

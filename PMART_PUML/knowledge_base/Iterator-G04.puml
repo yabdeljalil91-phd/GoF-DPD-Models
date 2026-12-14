@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Iterator
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: iterator
+				interface LeaveIterator {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Leave
+					reset()
+				}
+				'DP role: aggregate
+				interface LeaveArchive {
+					createIterator(): LeaveIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteAggregate
+				class ManualLeaveArchive {
+					-items: Leave [*]
+					-count: JavaPrimitiveTypes.int
+					createIterator(): LeaveIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteIterator
+				class ManualLeaveArchiveIterator {
+					-source: ManualLeaveArchive
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Leave
+					reset()
+				}
+				LeaveIterator <|.. ManualLeaveArchiveIterator
+				LeaveArchive <|.. ManualLeaveArchive
+				Leave "items 0..*" <-- ManualLeaveArchive
+				JavaPrimitiveTypes.int "count" <-- ManualLeaveArchive
+				ManualLeaveArchive "source" <-- ManualLeaveArchiveIterator
+				JavaPrimitiveTypes.int "position" <-- ManualLeaveArchiveIterator
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,60 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				abstract class GradeSummaryBuilder {
+					buildTotals()
+					buildAttachments()
+					buildSignature()
+					getGradeSummary(): GradeSummary
+				}
+				class PortableGradeSummaryBuilder {
+					-buffer: SynthSchool_v1.8.java.lang.String
+					<<Create>> PortableGradeSummaryBuilder()
+					buildTotals()
+					buildAttachments()
+					buildSignature()
+					getGradeSummary(): GradeSummary
+				}
+				class ManualGradeSummaryBuilder {
+					-buffer: SynthSchool_v1.8.java.lang.String
+					<<Create>> ManualGradeSummaryBuilder()
+					buildTotals()
+					buildAttachments()
+					buildSignature()
+					getGradeSummary(): GradeSummary
+				}
+				class LegacyGradeSummaryBuilder {
+					-buffer: SynthSchool_v1.8.java.lang.String
+					<<Create>> LegacyGradeSummaryBuilder()
+					buildTotals()
+					buildAttachments()
+					buildSignature()
+					getGradeSummary(): GradeSummary
+				}
+				class GradeSummary {
+					-content: SynthSchool_v1.8.java.lang.String
+					<<Create>> GradeSummary(content : SynthSchool_v1.8.java.lang.String)
+					getContent(): SynthSchool_v1.8.java.lang.String
+				}
+				class GradeSummaryDirector {
+					-builder: GradeSummaryBuilder
+					<<Create>> GradeSummaryDirector(builder : GradeSummaryBuilder)
+					construct(): GradeSummary
+				}
+				GradeSummaryBuilder <|-- PortableGradeSummaryBuilder
+				GradeSummaryBuilder <|-- ManualGradeSummaryBuilder
+				GradeSummaryBuilder <|-- LegacyGradeSummaryBuilder
+				SynthSchool_v1.8.java.lang.String "buffer" <-- PortableGradeSummaryBuilder
+				SynthSchool_v1.8.java.lang.String "buffer" <-- ManualGradeSummaryBuilder
+				SynthSchool_v1.8.java.lang.String "buffer" <-- LegacyGradeSummaryBuilder
+				SynthSchool_v1.8.java.lang.String "content" <-- GradeSummary
+				GradeSummaryBuilder "builder" <-- GradeSummaryDirector
+				LegacyGradeSummaryBuilder "legacyGradeSummaryBuilder" <-- GradeLogger
+				TeacherRegistry "INSTANCE" <-- TeacherRegistry
+			}
+		}
+	}
+}
+@enduml

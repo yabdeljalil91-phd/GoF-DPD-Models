@@ -1,0 +1,75 @@
+@startuml
+'Design pattern Abstract Factory
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: abstractFactory
+				abstract class AttachmentFactory {
+					createThread(): ThreadView
+					createPresence(): PresenceView
+				}
+				'DP role: abstractProduct
+				interface ThreadView {
+					update()
+					getThread(): SynthChat_v0.7.java.lang.Object
+				}
+				'DP role: abstractProduct
+				interface PresenceView {
+					refresh()
+					getPresence(): SynthChat_v0.7.java.lang.Object
+				}
+				'DP role: concreteFactory
+				class BatchAttachmentFactory {
+					<<Create>> BatchAttachmentFactory()
+					createThread(): ThreadView
+					createPresence(): PresenceView
+				}
+				'DP role: product
+				class BatchThreadView {
+					<<Create>> BatchThreadView()
+					check()
+					getThread(): SynthChat_v0.7.java.lang.Object
+				}
+				'DP role: product
+				class BatchPresenceView {
+					<<Create>> BatchPresenceView()
+					publish()
+					getPresence(): SynthChat_v0.7.java.lang.Object
+				}
+				'DP role: concreteFactory
+				class FastAttachmentFactory {
+					<<Create>> FastAttachmentFactory()
+					createThread(): ThreadView
+					createPresence(): PresenceView
+				}
+				'DP role: product
+				class FastThreadView {
+					<<Create>> FastThreadView()
+					update()
+					getThread(): SynthChat_v0.7.java.lang.Object
+				}
+				'DP role: product
+				class FastPresenceView {
+					<<Create>> FastPresenceView()
+					save()
+					getPresence(): SynthChat_v0.7.java.lang.Object
+				}
+				'DP role: client
+				class PresenceScreen {
+					-factory: AttachmentFactory
+					<<Create>> PresenceScreen(factory : AttachmentFactory)
+					build(): ThreadView
+				}
+				AttachmentFactory <|-- BatchAttachmentFactory
+				ThreadView <|.. BatchThreadView
+				PresenceView <|.. BatchPresenceView
+				AttachmentFactory <|-- FastAttachmentFactory
+				ThreadView <|.. FastThreadView
+				PresenceView <|.. FastPresenceView
+				AttachmentFactory "factory" <-- PresenceScreen
+			}
+		}
+	}
+}
+@enduml

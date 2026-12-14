@@ -1,0 +1,34 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				abstract class SnippetImporter {
+					<<Create>> SnippetImporter()
+					process(input : SynthIDE_v1.1.java.lang.Object): JavaPrimitiveTypes.boolean
+					#write(input : SynthIDE_v1.1.java.lang.Object)
+					#notify(input : SynthIDE_v1.1.java.lang.Object)
+					#prepare(input : SynthIDE_v1.1.java.lang.Object)
+				}
+				class SmartSnippetImporter {
+					#write(input : SynthIDE_v1.1.java.lang.Object)
+					isReady(): JavaPrimitiveTypes.boolean
+				}
+				class LinearSnippetImporter {
+					#write(input : SynthIDE_v1.1.java.lang.Object)
+				}
+				class AdvancedSnippetImporter {
+					#prepare(input : SynthIDE_v1.1.java.lang.Object)
+					#notify(input : SynthIDE_v1.1.java.lang.Object)
+					#write(input : SynthIDE_v1.1.java.lang.Object)
+				}
+				SnippetImporter <|-- SmartSnippetImporter
+				SnippetImporter <|-- LinearSnippetImporter
+				SnippetImporter <|-- AdvancedSnippetImporter
+				AdvancedSnippetImporter "advancedSnippetImporter" <-- BreakpointLogger
+				MarkerListener <|-- PortableMarkerListener
+			}
+		}
+	}
+}
+@enduml

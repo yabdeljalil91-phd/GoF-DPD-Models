@@ -1,0 +1,48 @@
+@startuml
+'Design pattern Visitor
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: visitor
+				interface FineAnalyzer {
+					visitShelfItem(e : ShelfItem)
+					visitReservationItem(e : ReservationItem)
+				}
+				'DP role: element
+				abstract class FineItem {
+					accept(v : FineAnalyzer)
+				}
+				'DP role: concreteVisitor
+				class PriceFineAnalyzer {
+					-result: SynthLibrary_v3.1.java.lang.String
+					visitShelfItem(e : ShelfItem)
+					visitReservationItem(e : ReservationItem)
+				}
+				'DP role: concreteVisitor
+				class ValidateFineAnalyzer {
+					-result: SynthLibrary_v3.1.java.lang.String
+					visitShelfItem(e : ShelfItem)
+					visitReservationItem(e : ReservationItem)
+				}
+				'DP role: concreteElement
+				class ShelfItem {
+					accept(v : FineAnalyzer)
+					getVolume(): SynthLibrary_v3.1.java.lang.Object
+				}
+				'DP role: concreteElement
+				class ReservationItem {
+					accept(v : FineAnalyzer)
+					getBranch(): SynthLibrary_v3.1.java.lang.Object
+				}
+				FineAnalyzer <|.. PriceFineAnalyzer
+				FineAnalyzer <|.. ValidateFineAnalyzer
+				FineItem <|-- ShelfItem
+				FineItem <|-- ReservationItem
+				SynthLibrary_v3.1.java.lang.String "result" <-- PriceFineAnalyzer
+				SynthLibrary_v3.1.java.lang.String "result" <-- ValidateFineAnalyzer
+			}
+		}
+	}
+}
+@enduml

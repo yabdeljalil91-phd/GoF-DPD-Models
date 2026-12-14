@@ -1,0 +1,39 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				interface SemesterIterator {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Semester
+				}
+				interface SemesterArchive {
+					createIterator(): SemesterIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				class SmartSemesterArchive {
+					-items: Semester [*]
+					-count: JavaPrimitiveTypes.int
+					createIterator(): SemesterIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				class SmartSemesterArchiveIterator {
+					-source: SmartSemesterArchive
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Semester
+					reset()
+				}
+				SemesterIterator <|.. SmartSemesterArchiveIterator
+				SemesterArchive <|.. SmartSemesterArchive
+				Semester "items 0..*" <-- SmartSemesterArchive
+				JavaPrimitiveTypes.int "count" <-- SmartSemesterArchive
+				SmartSemesterArchive "source" <-- SmartSemesterArchiveIterator
+				JavaPrimitiveTypes.int "position" <-- SmartSemesterArchiveIterator
+				SmartSemesterArchiveIterator "smartSemesterArchiveIterator" <-- TeacherDao
+				CourseLogger <|-- DefaultCourseLogger
+			}
+		}
+	}
+}
+@enduml

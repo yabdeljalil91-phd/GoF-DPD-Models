@@ -1,0 +1,56 @@
+@startuml
+'Design pattern Visitor
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: visitor
+				interface DatagramInspector {
+					visitPeerNode(e : PeerNode)
+					visitMessageNode(e : MessageNode)
+				}
+				'DP role: element
+				interface DatagramNode {
+					accept(v : DatagramInspector)
+				}
+				'DP role: concreteVisitor
+				class ExportDatagramInspector {
+					-result: SynthNet_v1.3.java.lang.String
+					visitPeerNode(e : PeerNode)
+					visitMessageNode(e : MessageNode)
+				}
+				'DP role: concreteVisitor
+				class IndexDatagramInspector {
+					-result: SynthNet_v1.3.java.lang.String
+					visitPeerNode(e : PeerNode)
+					visitMessageNode(e : MessageNode)
+				}
+				'DP role: concreteVisitor
+				class CountDatagramInspector {
+					-result: SynthNet_v1.3.java.lang.String
+					visitPeerNode(e : PeerNode)
+					visitMessageNode(e : MessageNode)
+				}
+				'DP role: concreteElement
+				class PeerNode {
+					accept(v : DatagramInspector)
+					getPacket(): SynthNet_v1.3.java.lang.Object
+				}
+				'DP role: concreteElement
+				class MessageNode {
+					accept(v : DatagramInspector)
+					getDatagram(): SynthNet_v1.3.java.lang.Object
+				}
+				DatagramInspector <|.. ExportDatagramInspector
+				DatagramInspector <|.. IndexDatagramInspector
+				DatagramInspector <|.. CountDatagramInspector
+				DatagramNode <|.. PeerNode
+				DatagramNode <|.. MessageNode
+				SynthNet_v1.3.java.lang.String "result" <-- ExportDatagramInspector
+				SynthNet_v1.3.java.lang.String "result" <-- IndexDatagramInspector
+				SynthNet_v1.3.java.lang.String "result" <-- CountDatagramInspector
+			}
+		}
+	}
+}
+@enduml

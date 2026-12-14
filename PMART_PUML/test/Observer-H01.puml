@@ -1,0 +1,38 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				interface StudentListener {
+					studentChanged(source : SynthSchool_v1.8.java.lang.Object)
+				}
+				abstract class StudentModel {
+					-observers: SynthSchool_v1.8.java.util.ArrayList
+					attach(o : StudentListener)
+					detach(o : StudentListener)
+					#notifyObservers()
+				}
+				class SimpleStudentModel {
+					-state: SynthSchool_v1.8.java.lang.Object
+					setStudent(v : SynthSchool_v1.8.java.lang.Object)
+				}
+				class StudentExporter {
+					studentChanged(source : SynthSchool_v1.8.java.lang.Object)
+				}
+				class StudentBadge {
+					studentChanged(source : SynthSchool_v1.8.java.lang.Object)
+					getExamCount(): JavaPrimitiveTypes.int
+				}
+				StudentModel <|-- SimpleStudentModel
+				StudentListener <|.. StudentExporter
+				StudentListener <|.. StudentBadge
+				SynthSchool_v1.8.java.util.ArrayList "observers" <-- StudentModel
+				SynthSchool_v1.8.java.lang.Object "state" <-- SimpleStudentModel
+				SemesterPanel <|-- SmartSemesterPanel
+				StudentModel "studentModel" <-- GradeEvent
+				SemesterLogger "semesterLogger" <-- SimpleStudentModel
+			}
+		}
+	}
+}
+@enduml

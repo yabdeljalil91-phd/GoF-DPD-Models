@@ -1,0 +1,59 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				interface BulletinOperation {
+					execute()
+					undo()
+				}
+				class RenameBulletinOperation {
+					-receiver: BulletinRepository
+					<<Create>> RenameBulletinOperation(r : BulletinRepository)
+					execute()
+					undo()
+				}
+				class MergeBulletinOperation {
+					-receiver: BulletinRepository
+					<<Create>> MergeBulletinOperation(r : BulletinRepository)
+					execute()
+					undo()
+				}
+				class SplitBulletinOperation {
+					-receiver: BulletinRepository
+					<<Create>> SplitBulletinOperation(r : BulletinRepository)
+					execute()
+					undo()
+				}
+				class RemoveBulletinOperation {
+					-receiver: BulletinRepository
+					<<Create>> RemoveBulletinOperation(r : BulletinRepository)
+					execute()
+					undo()
+				}
+				class BulletinRepository {
+					exportBulletin(id : SynthWeather_v0.3.java.lang.String)
+					check()
+					toString(): SynthWeather_v0.3.java.lang.String
+				}
+				class BulletinQueue {
+					-history: SynthWeather_v0.3.java.util.Stack
+					run(c : BulletinOperation)
+					undoLast()
+				}
+				BulletinOperation <|.. RenameBulletinOperation
+				BulletinOperation <|.. MergeBulletinOperation
+				BulletinOperation <|.. SplitBulletinOperation
+				BulletinOperation <|.. RemoveBulletinOperation
+				BulletinRepository "receiver" <-- RenameBulletinOperation
+				BulletinRepository "receiver" <-- MergeBulletinOperation
+				BulletinRepository "receiver" <-- SplitBulletinOperation
+				BulletinRepository "receiver" <-- RemoveBulletinOperation
+				SynthWeather_v0.3.java.util.Stack "history" <-- BulletinQueue
+				BulletinRepository "bulletinRepository" <-- ForecastLogger
+				MergeBulletinOperation "mergeBulletinOperation" <-- RegionUtil
+			}
+		}
+	}
+}
+@enduml

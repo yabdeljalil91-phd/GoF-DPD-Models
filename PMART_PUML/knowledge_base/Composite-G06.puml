@@ -1,0 +1,51 @@
+@startuml
+'Design pattern Composite
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: component
+				abstract class LoanPart {
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthLibrary_v3.1.java.lang.String
+				}
+				'DP role: leaf
+				class ReservationEntry {
+					-value: JavaPrimitiveTypes.int
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthLibrary_v3.1.java.lang.String
+				}
+				'DP role: leaf
+				class MemberLeaf {
+					-value: JavaPrimitiveTypes.int
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthLibrary_v3.1.java.lang.String
+				}
+				'DP role: leaf
+				class Shelf {
+					-value: JavaPrimitiveTypes.int
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthLibrary_v3.1.java.lang.String
+				}
+				'DP role: composite
+				class LoanComposite {
+					-children: SynthLibrary_v3.1.java.util.ArrayList
+					add(c : LoanPart)
+					remove(c : LoanPart)
+					getChild(i : JavaPrimitiveTypes.int): LoanPart
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthLibrary_v3.1.java.lang.String
+				}
+				LoanPart <|-- ReservationEntry
+				LoanPart <|-- MemberLeaf
+				LoanPart <|-- Shelf
+				LoanPart <|-- LoanComposite
+				JavaPrimitiveTypes.int "value" <-- ReservationEntry
+				JavaPrimitiveTypes.int "value" <-- MemberLeaf
+				JavaPrimitiveTypes.int "value" <-- Shelf
+				SynthLibrary_v3.1.java.util.ArrayList "children" <-- LoanComposite
+			}
+		}
+	}
+}
+@enduml

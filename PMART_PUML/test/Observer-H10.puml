@@ -1,0 +1,40 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				interface StormListener {
+					onChange(source : SynthWeather_v0.3.java.lang.Object)
+				}
+				abstract class StormMonitor {
+					-observers: SynthWeather_v0.3.java.util.Vector
+					attach(o : StormListener)
+					detach(o : StormListener)
+					#notifyObservers()
+				}
+				class AdvancedStormMonitor {
+					-state: SynthWeather_v0.3.java.lang.Object
+					setStorm(v : SynthWeather_v0.3.java.lang.Object)
+				}
+				class StormMailer {
+					onChange(source : SynthWeather_v0.3.java.lang.Object)
+					-logError(msg : SynthWeather_v0.3.java.lang.String)
+				}
+				class StormChart {
+					onChange(source : SynthWeather_v0.3.java.lang.Object)
+				}
+				StormMonitor <|-- AdvancedStormMonitor
+				StormListener <|.. StormMailer
+				StormListener <|.. StormChart
+				SynthWeather_v0.3.java.util.Vector "observers" <-- StormMonitor
+				SynthWeather_v0.3.java.lang.Object "state" <-- AdvancedStormMonitor
+				RegionUtil "regionUtil" <-- StormChart
+				StormChart "stormChart" <-- StationConfig
+				StormMonitor "stormMonitor" <-- SampleUtil
+				StormLogger "stormLogger" <-- AdvancedStormMonitor
+				RadarRegistry "INSTANCE" <-- RadarRegistry
+			}
+		}
+	}
+}
+@enduml

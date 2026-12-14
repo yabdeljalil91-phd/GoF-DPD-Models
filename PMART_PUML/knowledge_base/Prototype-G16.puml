@@ -1,0 +1,42 @@
+@startuml
+'Design pattern Prototype
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: prototype
+				interface BotElement {
+					clone(): SynthChat_v0.7.java.lang.Object
+					merge()
+				}
+				'DP role: concretePrototype
+				class PremiumBotElement {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> PremiumBotElement(other : PremiumBotElement)
+					clone(): SynthChat_v0.7.java.lang.Object
+					process()
+				}
+				'DP role: concretePrototype
+				class SimpleBotElement {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> SimpleBotElement(other : SimpleBotElement)
+					clone(): SynthChat_v0.7.java.lang.Object
+					archive()
+				}
+				'DP role: client
+				class BotPalette {
+					-prototypes: SynthChat_v0.7.java.util.HashMap
+					register(key : SynthChat_v0.7.java.lang.String, p : BotElement)
+					create(key : SynthChat_v0.7.java.lang.String): BotElement
+				}
+				SynthChat_v0.7.java.lang.Cloneable <|-- BotElement
+				BotElement <|.. PremiumBotElement
+				BotElement <|.. SimpleBotElement
+				JavaPrimitiveTypes.int "level" <-- PremiumBotElement
+				JavaPrimitiveTypes.int "color" <-- SimpleBotElement
+				SynthChat_v0.7.java.util.HashMap "prototypes" <-- BotPalette
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,57 @@
+@startuml
+'Design pattern Visitor
+package "SynthShop v1.0" as SynthShop_v1.0 {
+	package com {
+		package synthshop {
+			package store {
+				'DP role: visitor
+				interface InvoiceAnalyzer {
+					visitPaymentNode(e : PaymentNode)
+					visitReviewNode(e : ReviewNode)
+					visitProductNode(e : ProductNode)
+				}
+				'DP role: element
+				interface InvoiceNode {
+					accept(v : InvoiceAnalyzer)
+				}
+				'DP role: concreteVisitor
+				class PriceInvoiceAnalyzer {
+					-result: SynthShop_v1.0.java.lang.String
+					visitPaymentNode(e : PaymentNode)
+					visitReviewNode(e : ReviewNode)
+					visitProductNode(e : ProductNode)
+				}
+				'DP role: concreteVisitor
+				class ValidateInvoiceAnalyzer {
+					-result: SynthShop_v1.0.java.lang.String
+					visitPaymentNode(e : PaymentNode)
+					visitReviewNode(e : ReviewNode)
+					visitProductNode(e : ProductNode)
+				}
+				'DP role: concreteElement
+				class PaymentNode {
+					accept(v : InvoiceAnalyzer)
+					getCatalog(): SynthShop_v1.0.java.lang.Object
+				}
+				'DP role: concreteElement
+				class ReviewNode {
+					accept(v : InvoiceAnalyzer)
+					getShipment(): SynthShop_v1.0.java.lang.Object
+				}
+				'DP role: concreteElement
+				class ProductNode {
+					accept(v : InvoiceAnalyzer)
+					getOrder(): SynthShop_v1.0.java.lang.Object
+				}
+				InvoiceAnalyzer <|.. PriceInvoiceAnalyzer
+				InvoiceAnalyzer <|.. ValidateInvoiceAnalyzer
+				InvoiceNode <|.. PaymentNode
+				InvoiceNode <|.. ReviewNode
+				InvoiceNode <|.. ProductNode
+				SynthShop_v1.0.java.lang.String "result" <-- PriceInvoiceAnalyzer
+				SynthShop_v1.0.java.lang.String "result" <-- ValidateInvoiceAnalyzer
+			}
+		}
+	}
+}
+@enduml

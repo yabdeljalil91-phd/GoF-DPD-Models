@@ -1,0 +1,34 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				abstract class EnrollmentImporter {
+					<<Create>> EnrollmentImporter()
+					generate(input : SynthSchool_v1.8.java.lang.Object): JavaPrimitiveTypes.boolean
+					#read(input : SynthSchool_v1.8.java.lang.Object)
+					#cleanup(input : SynthSchool_v1.8.java.lang.Object)
+					#format(input : SynthSchool_v1.8.java.lang.Object)
+					#transform(input : SynthSchool_v1.8.java.lang.Object)
+				}
+				class DailyEnrollmentImporter {
+					#format(input : SynthSchool_v1.8.java.lang.Object)
+					#transform(input : SynthSchool_v1.8.java.lang.Object)
+					#read(input : SynthSchool_v1.8.java.lang.Object)
+				}
+				class ManualEnrollmentImporter {
+					#cleanup(input : SynthSchool_v1.8.java.lang.Object)
+					#transform(input : SynthSchool_v1.8.java.lang.Object)
+					#format(input : SynthSchool_v1.8.java.lang.Object)
+					#read(input : SynthSchool_v1.8.java.lang.Object)
+				}
+				EnrollmentImporter <|-- DailyEnrollmentImporter
+				EnrollmentImporter <|-- ManualEnrollmentImporter
+				EnrollmentImporter "enrollmentImporter" <-- TranscriptPanel
+				CourseLogger <|-- SecureCourseLogger
+				ExamDao "examDao" <-- DailyEnrollmentImporter
+			}
+		}
+	}
+}
+@enduml

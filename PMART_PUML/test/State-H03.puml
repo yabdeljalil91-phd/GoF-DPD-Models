@@ -1,0 +1,43 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				class SamplerSession {
+					-current: SamplerState
+					setState(s : SamplerState)
+					approve()
+					pause()
+				}
+				interface SamplerState {
+					approve(ctx : SamplerSession)
+					pause(ctx : SamplerSession)
+				}
+				class IdleState {
+					approve(ctx : SamplerSession)
+					pause(ctx : SamplerSession)
+				}
+				class PausedState {
+					approve(ctx : SamplerSession)
+					pause(ctx : SamplerSession)
+				}
+				class ApprovedState {
+					approve(ctx : SamplerSession)
+					pause(ctx : SamplerSession)
+				}
+				class RejectedState {
+					approve(ctx : SamplerSession)
+					pause(ctx : SamplerSession)
+				}
+				SamplerState <|.. IdleState
+				SamplerState <|.. PausedState
+				SamplerState <|.. ApprovedState
+				SamplerState <|.. RejectedState
+				SamplerState "current" <-- SamplerSession
+				SamplerSession "samplerSession" <-- ConsoleHelper
+				SamplerSession "samplerSession" <-- EffectConfig
+			}
+		}
+	}
+}
+@enduml

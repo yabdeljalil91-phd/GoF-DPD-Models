@@ -1,0 +1,42 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				class DriverSession {
+					-current: DriverMode
+					setMode(s : DriverMode)
+					resume()
+					start()
+				}
+				abstract class DriverMode {
+					resume(ctx : DriverSession)
+					start(ctx : DriverSession)
+				}
+				class DraftMode {
+					resume(ctx : DriverSession)
+					start(ctx : DriverSession)
+				}
+				class RunningMode {
+					resume(ctx : DriverSession)
+					start(ctx : DriverSession)
+				}
+				class ActiveMode {
+					resume(ctx : DriverSession)
+					start(ctx : DriverSession)
+				}
+				class IdleMode {
+					resume(ctx : DriverSession)
+					start(ctx : DriverSession)
+				}
+				DriverMode <|-- DraftMode
+				DriverMode <|-- RunningMode
+				DriverMode <|-- ActiveMode
+				DriverMode <|-- IdleMode
+				DriverMode "current" <-- DriverSession
+				TireHelper <|-- AsyncTireHelper
+			}
+		}
+	}
+}
+@enduml

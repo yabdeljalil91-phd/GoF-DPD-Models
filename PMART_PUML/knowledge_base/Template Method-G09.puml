@@ -1,0 +1,38 @@
+@startuml
+'Design pattern Template Method
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: abstractClass
+				abstract class AbstractCodecImporter {
+					<<Create>> AbstractCodecImporter()
+					run(input : SynthMedia_v2.1.java.lang.Object): JavaPrimitiveTypes.boolean
+					#validate(input : SynthMedia_v2.1.java.lang.Object)
+					#write(input : SynthMedia_v2.1.java.lang.Object)
+					#format(input : SynthMedia_v2.1.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class SimpleCodecImporter {
+					#format(input : SynthMedia_v2.1.java.lang.Object)
+					getId(): JavaPrimitiveTypes.long
+				}
+				'DP role: concreteClass
+				class CompactCodecImporter {
+					#validate(input : SynthMedia_v2.1.java.lang.Object)
+					#write(input : SynthMedia_v2.1.java.lang.Object)
+					#format(input : SynthMedia_v2.1.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class ScheduledCodecImporter {
+					#format(input : SynthMedia_v2.1.java.lang.Object)
+					setName(name : SynthMedia_v2.1.java.lang.String)
+				}
+				AbstractCodecImporter <|-- SimpleCodecImporter
+				AbstractCodecImporter <|-- CompactCodecImporter
+				AbstractCodecImporter <|-- ScheduledCodecImporter
+			}
+		}
+	}
+}
+@enduml

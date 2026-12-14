@@ -1,0 +1,31 @@
+@startuml
+'Design pattern Iterator
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: concreteAggregate
+				class HotelRegistry {
+					-entries: SynthTravel_v2.4.java.lang.Object [*]
+					-size: JavaPrimitiveTypes.int
+					add(e : Hotel)
+					iterator(): SynthTravel_v2.4.java.util.Iterator
+				}
+				'DP role: concreteIterator
+				class HotelRegistryWalker {
+					-owner: HotelRegistry
+					-index: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): SynthTravel_v2.4.java.lang.Object
+					remove()
+				}
+				SynthTravel_v2.4.java.util.Iterator <|.. HotelRegistryWalker
+				SynthTravel_v2.4.java.lang.Object "entries 0..*" <-- HotelRegistry
+				JavaPrimitiveTypes.int "size" <-- HotelRegistry
+				HotelRegistry "owner" <-- HotelRegistryWalker
+				JavaPrimitiveTypes.int "index" <-- HotelRegistryWalker
+			}
+		}
+	}
+}
+@enduml

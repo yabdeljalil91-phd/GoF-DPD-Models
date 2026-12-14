@@ -1,0 +1,31 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				interface LoopSink {
+					resolveLoop(id : SynthStudio_v1.0.java.lang.String): SynthStudio_v1.0.java.lang.Object
+					archive()
+				}
+				class OldLoopApi {
+					invokeRaw(code : JavaPrimitiveTypes.int): SynthStudio_v1.0.java.lang.String
+					connect(host : SynthStudio_v1.0.java.lang.String)
+				}
+				class OldLoopApiAdapter {
+					<<Create>> OldLoopApiAdapter()
+					resolveLoop(id : SynthStudio_v1.0.java.lang.String): SynthStudio_v1.0.java.lang.Object
+					archive()
+				}
+				class LoopJob {
+					-target: LoopSink
+					run()
+				}
+				LoopSink <|.. OldLoopApiAdapter
+				OldLoopApi <|-- OldLoopApiAdapter
+				LoopSink "target" <-- LoopJob
+				LoopSink "loopSink" <-- MixPanel
+			}
+		}
+	}
+}
+@enduml

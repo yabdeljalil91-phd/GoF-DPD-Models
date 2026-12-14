@@ -1,0 +1,54 @@
+@startuml
+'Design pattern State
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: context
+				class VolumeWorkflow {
+					-current: VolumeStatus
+					setStatus(s : VolumeStatus)
+					submit()
+					pause()
+					start()
+				}
+				'DP role: state
+				abstract class VolumeStatus {
+					submit(ctx : VolumeWorkflow)
+					pause(ctx : VolumeWorkflow)
+					start(ctx : VolumeWorkflow)
+				}
+				'DP role: concreteState
+				class PendingStatus {
+					submit(ctx : VolumeWorkflow)
+					pause(ctx : VolumeWorkflow)
+					start(ctx : VolumeWorkflow)
+				}
+				'DP role: concreteState
+				class PausedStatus {
+					submit(ctx : VolumeWorkflow)
+					pause(ctx : VolumeWorkflow)
+					start(ctx : VolumeWorkflow)
+				}
+				'DP role: concreteState
+				class ApprovedStatus {
+					submit(ctx : VolumeWorkflow)
+					pause(ctx : VolumeWorkflow)
+					start(ctx : VolumeWorkflow)
+				}
+				'DP role: concreteState
+				class IdleStatus {
+					submit(ctx : VolumeWorkflow)
+					pause(ctx : VolumeWorkflow)
+					start(ctx : VolumeWorkflow)
+				}
+				VolumeStatus <|-- PendingStatus
+				VolumeStatus <|-- PausedStatus
+				VolumeStatus <|-- ApprovedStatus
+				VolumeStatus <|-- IdleStatus
+				VolumeStatus "current" <-- VolumeWorkflow
+			}
+		}
+	}
+}
+@enduml

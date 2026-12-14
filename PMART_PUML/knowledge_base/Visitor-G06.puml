@@ -1,0 +1,66 @@
+@startuml
+'Design pattern Visitor
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: visitor
+				interface TicketVisitor {
+					visitItineraryItem(e : ItineraryItem)
+					visitLoungeItem(e : LoungeItem)
+					visitBookingItem(e : BookingItem)
+					visitPassengerItem(e : PassengerItem)
+				}
+				'DP role: element
+				interface TicketItem {
+					accept(v : TicketVisitor)
+				}
+				'DP role: concreteVisitor
+				class IndexTicketVisitor {
+					-result: SynthTravel_v2.4.java.lang.String
+					visitItineraryItem(e : ItineraryItem)
+					visitLoungeItem(e : LoungeItem)
+					visitBookingItem(e : BookingItem)
+					visitPassengerItem(e : PassengerItem)
+				}
+				'DP role: concreteVisitor
+				class ExportTicketVisitor {
+					-result: SynthTravel_v2.4.java.lang.String
+					visitItineraryItem(e : ItineraryItem)
+					visitLoungeItem(e : LoungeItem)
+					visitBookingItem(e : BookingItem)
+					visitPassengerItem(e : PassengerItem)
+				}
+				'DP role: concreteElement
+				class ItineraryItem {
+					accept(v : TicketVisitor)
+					getItinerary(): SynthTravel_v2.4.java.lang.Object
+				}
+				'DP role: concreteElement
+				class LoungeItem {
+					accept(v : TicketVisitor)
+					getFare(): SynthTravel_v2.4.java.lang.Object
+				}
+				'DP role: concreteElement
+				class BookingItem {
+					accept(v : TicketVisitor)
+					getPassenger(): SynthTravel_v2.4.java.lang.Object
+				}
+				'DP role: concreteElement
+				class PassengerItem {
+					accept(v : TicketVisitor)
+					getFlight(): SynthTravel_v2.4.java.lang.Object
+				}
+				TicketVisitor <|.. IndexTicketVisitor
+				TicketVisitor <|.. ExportTicketVisitor
+				TicketItem <|.. ItineraryItem
+				TicketItem <|.. LoungeItem
+				TicketItem <|.. BookingItem
+				TicketItem <|.. PassengerItem
+				SynthTravel_v2.4.java.lang.String "result" <-- IndexTicketVisitor
+				SynthTravel_v2.4.java.lang.String "result" <-- ExportTicketVisitor
+			}
+		}
+	}
+}
+@enduml

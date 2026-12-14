@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Composite
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: component
+				abstract class CarrierNode {
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthLogistics_v2.0.java.lang.String
+				}
+				'DP role: leaf
+				class ParcelItem {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthLogistics_v2.0.java.lang.String
+				}
+				'DP role: leaf
+				class WarehouseLeaf {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthLogistics_v2.0.java.lang.String
+				}
+				'DP role: composite
+				class CarrierBundle {
+					-children: SynthLogistics_v2.0.java.util.ArrayList
+					add(c : CarrierNode)
+					remove(c : CarrierNode)
+					getChild(i : JavaPrimitiveTypes.int): CarrierNode
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthLogistics_v2.0.java.lang.String
+				}
+				CarrierNode <|-- ParcelItem
+				CarrierNode <|-- WarehouseLeaf
+				CarrierNode <|-- CarrierBundle
+				JavaPrimitiveTypes.int "value" <-- ParcelItem
+				JavaPrimitiveTypes.int "value" <-- WarehouseLeaf
+				SynthLogistics_v2.0.java.util.ArrayList "children" <-- CarrierBundle
+			}
+		}
+	}
+}
+@enduml

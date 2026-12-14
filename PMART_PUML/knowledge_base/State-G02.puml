@@ -1,0 +1,48 @@
+@startuml
+'Design pattern State
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: context
+				class PresenceSession {
+					-current: PresencePhase
+					setPhase(s : PresencePhase)
+					pause()
+					reject()
+				}
+				'DP role: state
+				interface PresencePhase {
+					pause(ctx : PresenceSession)
+					reject(ctx : PresenceSession)
+				}
+				'DP role: concreteState
+				class ActivePhase {
+					pause(ctx : PresenceSession)
+					reject(ctx : PresenceSession)
+				}
+				'DP role: concreteState
+				class PausedPhase {
+					pause(ctx : PresenceSession)
+					reject(ctx : PresenceSession)
+				}
+				'DP role: concreteState
+				class PendingPhase {
+					pause(ctx : PresenceSession)
+					reject(ctx : PresenceSession)
+				}
+				'DP role: concreteState
+				class IdlePhase {
+					pause(ctx : PresenceSession)
+					reject(ctx : PresenceSession)
+				}
+				PresencePhase <|.. ActivePhase
+				PresencePhase <|.. PausedPhase
+				PresencePhase <|.. PendingPhase
+				PresencePhase <|.. IdlePhase
+				PresencePhase "current" <-- PresenceSession
+			}
+		}
+	}
+}
+@enduml

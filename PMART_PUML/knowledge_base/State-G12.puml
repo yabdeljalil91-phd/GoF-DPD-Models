@@ -1,0 +1,40 @@
+@startuml
+'Design pattern State
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: context
+				class AttachmentConnection {
+					-current: AttachmentState
+					setState(s : AttachmentState)
+					pause()
+					reject()
+					start()
+				}
+				'DP role: state
+				interface AttachmentState {
+					pause(ctx : AttachmentConnection)
+					reject(ctx : AttachmentConnection)
+					start(ctx : AttachmentConnection)
+				}
+				'DP role: concreteState
+				class ApprovedState {
+					pause(ctx : AttachmentConnection)
+					reject(ctx : AttachmentConnection)
+					start(ctx : AttachmentConnection)
+				}
+				'DP role: concreteState
+				class RejectedState {
+					pause(ctx : AttachmentConnection)
+					reject(ctx : AttachmentConnection)
+					start(ctx : AttachmentConnection)
+				}
+				AttachmentState <|.. ApprovedState
+				AttachmentState <|.. RejectedState
+				AttachmentState "current" <-- AttachmentConnection
+			}
+		}
+	}
+}
+@enduml

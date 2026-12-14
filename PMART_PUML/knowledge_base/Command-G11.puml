@@ -1,0 +1,50 @@
+@startuml
+'Design pattern Command
+package "SynthSensor v1.5" as SynthSensor_v1.5 {
+	package iot {
+		package synthsensor {
+			package hub {
+				'DP role: command
+				abstract class SensorOperation {
+					execute()
+				}
+				'DP role: concreteCommand
+				class RemoveSensorOperation {
+					-receiver: SensorBuffer
+					<<Create>> RemoveSensorOperation(r : SensorBuffer)
+					execute()
+				}
+				'DP role: concreteCommand
+				class MoveSensorOperation {
+					-receiver: SensorBuffer
+					<<Create>> MoveSensorOperation(r : SensorBuffer)
+					execute()
+				}
+				'DP role: concreteCommand
+				class ClearSensorOperation {
+					-receiver: SensorBuffer
+					<<Create>> ClearSensorOperation(r : SensorBuffer)
+					execute()
+				}
+				'DP role: receiver
+				class SensorBuffer {
+					mergeSensor(id : SynthSensor_v1.5.java.lang.String)
+					refresh()
+				}
+				'DP role: invoker
+				class SensorToolbar {
+					-pending: SynthSensor_v1.5.java.util.ArrayList
+					run(c : SensorOperation)
+				}
+				SensorOperation <|-- RemoveSensorOperation
+				SensorOperation <|-- MoveSensorOperation
+				SensorOperation <|-- ClearSensorOperation
+				SensorBuffer "receiver" <-- RemoveSensorOperation
+				SensorBuffer "receiver" <-- MoveSensorOperation
+				SensorBuffer "receiver" <-- ClearSensorOperation
+				SynthSensor_v1.5.java.util.ArrayList "pending" <-- SensorToolbar
+			}
+		}
+	}
+}
+@enduml

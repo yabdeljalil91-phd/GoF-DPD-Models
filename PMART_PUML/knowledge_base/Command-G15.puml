@@ -1,0 +1,42 @@
+@startuml
+'Design pattern Command
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: command
+				interface ClipOperation {
+					execute()
+				}
+				'DP role: concreteCommand
+				class RenameClipOperation {
+					-receiver: ClipEngine
+					<<Create>> RenameClipOperation(r : ClipEngine)
+					execute()
+				}
+				'DP role: concreteCommand
+				class SplitClipOperation {
+					-receiver: ClipEngine
+					<<Create>> SplitClipOperation(r : ClipEngine)
+					execute()
+				}
+				'DP role: receiver
+				class ClipEngine {
+					checkClip(id : SynthMedia_v2.1.java.lang.String)
+					compute()
+				}
+				'DP role: invoker
+				class ClipScheduler {
+					-pending: SynthMedia_v2.1.java.util.ArrayList
+					run(c : ClipOperation)
+				}
+				ClipOperation <|.. RenameClipOperation
+				ClipOperation <|.. SplitClipOperation
+				ClipEngine "receiver" <-- RenameClipOperation
+				ClipEngine "receiver" <-- SplitClipOperation
+				SynthMedia_v2.1.java.util.ArrayList "pending" <-- ClipScheduler
+			}
+		}
+	}
+}
+@enduml

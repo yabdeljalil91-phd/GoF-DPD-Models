@@ -1,0 +1,42 @@
+@startuml
+'Design pattern Iterator
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: iterator
+				interface DeliveryWalker {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Delivery
+				}
+				'DP role: aggregate
+				interface DeliveryArchive {
+					createWalker(): DeliveryWalker
+					size(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteAggregate
+				class BasicDeliveryArchive {
+					-items: Delivery [*]
+					-count: JavaPrimitiveTypes.int
+					createWalker(): DeliveryWalker
+					size(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteIterator
+				class BasicDeliveryArchiveWalker {
+					-source: BasicDeliveryArchive
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Delivery
+					reset()
+				}
+				DeliveryWalker <|.. BasicDeliveryArchiveWalker
+				DeliveryArchive <|.. BasicDeliveryArchive
+				Delivery "items 0..*" <-- BasicDeliveryArchive
+				JavaPrimitiveTypes.int "count" <-- BasicDeliveryArchive
+				BasicDeliveryArchive "source" <-- BasicDeliveryArchiveWalker
+				JavaPrimitiveTypes.int "position" <-- BasicDeliveryArchiveWalker
+			}
+		}
+	}
+}
+@enduml

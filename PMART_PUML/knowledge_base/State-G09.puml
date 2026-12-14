@@ -1,0 +1,47 @@
+@startuml
+'Design pattern State
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: context
+				class DatagramWorkflow {
+					-current: DatagramState
+					setState(s : DatagramState)
+					close()
+					approve()
+					pause()
+				}
+				'DP role: state
+				abstract class DatagramState {
+					close(ctx : DatagramWorkflow)
+					approve(ctx : DatagramWorkflow)
+					pause(ctx : DatagramWorkflow)
+				}
+				'DP role: concreteState
+				class ActiveState {
+					close(ctx : DatagramWorkflow)
+					approve(ctx : DatagramWorkflow)
+					pause(ctx : DatagramWorkflow)
+				}
+				'DP role: concreteState
+				class DraftState {
+					close(ctx : DatagramWorkflow)
+					approve(ctx : DatagramWorkflow)
+					pause(ctx : DatagramWorkflow)
+				}
+				'DP role: concreteState
+				class RunningState {
+					close(ctx : DatagramWorkflow)
+					approve(ctx : DatagramWorkflow)
+					pause(ctx : DatagramWorkflow)
+				}
+				DatagramState <|-- ActiveState
+				DatagramState <|-- DraftState
+				DatagramState <|-- RunningState
+				DatagramState "current" <-- DatagramWorkflow
+			}
+		}
+	}
+}
+@enduml

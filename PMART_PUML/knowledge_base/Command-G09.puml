@@ -1,0 +1,64 @@
+@startuml
+'Design pattern Command
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: command
+				interface WarehouseAction {
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class SplitWarehouseAction {
+					-receiver: WarehouseRepository
+					<<Create>> SplitWarehouseAction(r : WarehouseRepository)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class MoveWarehouseAction {
+					-receiver: WarehouseRepository
+					<<Create>> MoveWarehouseAction(r : WarehouseRepository)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class MergeWarehouseAction {
+					-receiver: WarehouseRepository
+					<<Create>> MergeWarehouseAction(r : WarehouseRepository)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class RemoveWarehouseAction {
+					-receiver: WarehouseRepository
+					<<Create>> RemoveWarehouseAction(r : WarehouseRepository)
+					execute()
+					undo()
+				}
+				'DP role: receiver
+				class WarehouseRepository {
+					processWarehouse(id : SynthLogistics_v2.0.java.lang.String)
+					resolve()
+				}
+				'DP role: invoker
+				class WarehouseQueue {
+					-history: SynthLogistics_v2.0.java.util.Stack
+					run(c : WarehouseAction)
+					undoLast()
+				}
+				WarehouseAction <|.. SplitWarehouseAction
+				WarehouseAction <|.. MoveWarehouseAction
+				WarehouseAction <|.. MergeWarehouseAction
+				WarehouseAction <|.. RemoveWarehouseAction
+				WarehouseRepository "receiver" <-- SplitWarehouseAction
+				WarehouseRepository "receiver" <-- MoveWarehouseAction
+				WarehouseRepository "receiver" <-- MergeWarehouseAction
+				WarehouseRepository "receiver" <-- RemoveWarehouseAction
+				SynthLogistics_v2.0.java.util.Stack "history" <-- WarehouseQueue
+			}
+		}
+	}
+}
+@enduml

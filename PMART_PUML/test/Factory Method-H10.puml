@@ -1,0 +1,46 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				abstract class WindModule {
+					#current: WindConnection
+					<<Create>> WindModule()
+					#makeWindConnection(): WindConnection
+					processWind(id : SynthWeather_v0.3.java.lang.String)
+					getForecastCount(): JavaPrimitiveTypes.int
+				}
+				interface WindConnection {
+					publish()
+					close()
+				}
+				class CachedWindModule {
+					<<Create>> CachedWindModule()
+					#makeWindConnection(): WindConnection
+				}
+				class CachedWindConnection {
+					apply()
+					close()
+				}
+				class BasicWindModule {
+					<<Create>> BasicWindModule()
+					#makeWindConnection(): WindConnection
+				}
+				class BasicWindConnection {
+					resolve()
+					close()
+				}
+				WindModule <|-- CachedWindModule
+				WindConnection <|.. CachedWindConnection
+				WindModule <|-- BasicWindModule
+				WindConnection <|.. BasicWindConnection
+				WindConnection "current" <-- WindModule
+				RadarEvent "radarEvent" <-- CachedWindConnection
+				CachedWindModule "cachedWindModule" <-- SamplePanel
+				StationListener <|-- LocalStationListener
+				CachedWindConnection "cachedWindConnection" <-- BulletinConfig
+			}
+		}
+	}
+}
+@enduml

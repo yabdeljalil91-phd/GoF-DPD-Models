@@ -1,0 +1,46 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				interface BusComponent {
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthStudio_v1.0.java.lang.String
+				}
+				class LoopLeaf {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthStudio_v1.0.java.lang.String
+				}
+				class Effect {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthStudio_v1.0.java.lang.String
+				}
+				class Mix {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthStudio_v1.0.java.lang.String
+				}
+				class BusComposite {
+					-children: SynthStudio_v1.0.java.util.ArrayList
+					add(c : BusComponent)
+					remove(c : BusComponent)
+					getChild(i : JavaPrimitiveTypes.int): BusComponent
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthStudio_v1.0.java.lang.String
+				}
+				BusComponent <|.. LoopLeaf
+				BusComponent <|.. Effect
+				BusComponent <|.. Mix
+				BusComponent <|.. BusComposite
+				JavaPrimitiveTypes.int "value" <-- LoopLeaf
+				JavaPrimitiveTypes.int "value" <-- Effect
+				JavaPrimitiveTypes.int "value" <-- Mix
+				SynthStudio_v1.0.java.util.ArrayList "children" <-- BusComposite
+				InstrumentListener "instrumentListener" <-- LoopLeaf
+			}
+		}
+	}
+}
+@enduml

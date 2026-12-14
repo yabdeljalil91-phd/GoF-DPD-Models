@@ -1,0 +1,33 @@
+@startuml
+'Design pattern Template Method
+package "SynthShop v1.0" as SynthShop_v1.0 {
+	package com {
+		package synthshop {
+			package store {
+				'DP role: abstractClass
+				abstract class BasePaymentGenerator {
+					<<Create>> BasePaymentGenerator()
+					process(input : SynthShop_v1.0.java.lang.Object): JavaPrimitiveTypes.boolean
+					#notify(input : SynthShop_v1.0.java.lang.Object)
+					#cleanup(input : SynthShop_v1.0.java.lang.Object)
+					#transform(input : SynthShop_v1.0.java.lang.Object)
+					#validate(input : SynthShop_v1.0.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class ScheduledPaymentGenerator {
+					#notify(input : SynthShop_v1.0.java.lang.Object)
+					#transform(input : SynthShop_v1.0.java.lang.Object)
+					#validate(input : SynthShop_v1.0.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class CachedPaymentGenerator {
+					#transform(input : SynthShop_v1.0.java.lang.Object)
+					getId(): JavaPrimitiveTypes.long
+				}
+				BasePaymentGenerator <|-- ScheduledPaymentGenerator
+				BasePaymentGenerator <|-- CachedPaymentGenerator
+			}
+		}
+	}
+}
+@enduml

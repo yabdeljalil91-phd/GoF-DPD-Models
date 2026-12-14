@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Strategy
+package "SynthShop v1.0" as SynthShop_v1.0 {
+	package com {
+		package synthshop {
+			package store {
+				'DP role: context
+				class InvoiceService {
+					-strategy: InvoiceStrategy
+					<<Create>> InvoiceService(s : InvoiceStrategy)
+					setStrategy(s : InvoiceStrategy)
+					renderInvoice(input : SynthShop_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: strategy
+				interface InvoiceStrategy {
+					compute(input : SynthShop_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class AsyncInvoiceStrategy {
+					compute(input : SynthShop_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class RemoteInvoiceStrategy {
+					compute(input : SynthShop_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class LinearInvoiceStrategy {
+					compute(input : SynthShop_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class PortableInvoiceStrategy {
+					compute(input : SynthShop_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				InvoiceStrategy <|.. AsyncInvoiceStrategy
+				InvoiceStrategy <|.. RemoteInvoiceStrategy
+				InvoiceStrategy <|.. LinearInvoiceStrategy
+				InvoiceStrategy <|.. PortableInvoiceStrategy
+				InvoiceStrategy "strategy" <-- InvoiceService
+			}
+		}
+	}
+}
+@enduml

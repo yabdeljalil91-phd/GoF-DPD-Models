@@ -1,0 +1,63 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				abstract class CardDocumentBuilder {
+					buildBody()
+					buildAttachments()
+					buildSignature()
+					buildTotals()
+					getCardDocument(): CardDocument
+				}
+				class DailyCardDocumentBuilder {
+					-buffer: SynthBank_v3.0.java.lang.String
+					<<Create>> DailyCardDocumentBuilder()
+					buildBody()
+					buildAttachments()
+					buildSignature()
+					buildTotals()
+					getCardDocument(): CardDocument
+				}
+				class CompactCardDocumentBuilder {
+					-buffer: SynthBank_v3.0.java.lang.String
+					<<Create>> CompactCardDocumentBuilder()
+					buildBody()
+					buildAttachments()
+					buildSignature()
+					buildTotals()
+					getCardDocument(): CardDocument
+				}
+				class SmartCardDocumentBuilder {
+					-buffer: SynthBank_v3.0.java.lang.String
+					<<Create>> SmartCardDocumentBuilder()
+					buildBody()
+					buildAttachments()
+					buildSignature()
+					buildTotals()
+					getCardDocument(): CardDocument
+				}
+				class CardDocument {
+					-content: SynthBank_v3.0.java.lang.String
+					<<Create>> CardDocument(content : SynthBank_v3.0.java.lang.String)
+					getContent(): SynthBank_v3.0.java.lang.String
+				}
+				class CardDocumentDirector {
+					-builder: CardDocumentBuilder
+					<<Create>> CardDocumentDirector(builder : CardDocumentBuilder)
+					construct(): CardDocument
+				}
+				CardDocumentBuilder <|-- DailyCardDocumentBuilder
+				CardDocumentBuilder <|-- CompactCardDocumentBuilder
+				CardDocumentBuilder <|-- SmartCardDocumentBuilder
+				SynthBank_v3.0.java.lang.String "buffer" <-- DailyCardDocumentBuilder
+				SynthBank_v3.0.java.lang.String "buffer" <-- CompactCardDocumentBuilder
+				SynthBank_v3.0.java.lang.String "buffer" <-- SmartCardDocumentBuilder
+				SynthBank_v3.0.java.lang.String "content" <-- CardDocument
+				CardDocumentBuilder "builder" <-- CardDocumentDirector
+				RateEvent "rateEvent" <-- CardDocumentDirector
+			}
+		}
+	}
+}
+@enduml

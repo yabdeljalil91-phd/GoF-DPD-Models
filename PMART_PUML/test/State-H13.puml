@@ -1,0 +1,39 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				class QuestConnection {
+					-current: QuestStatus
+					setStatus(s : QuestStatus)
+					reject()
+					close()
+					start()
+				}
+				interface QuestStatus {
+					reject(ctx : QuestConnection)
+					close(ctx : QuestConnection)
+					start(ctx : QuestConnection)
+				}
+				class IdleStatus {
+					reject(ctx : QuestConnection)
+					close(ctx : QuestConnection)
+					start(ctx : QuestConnection)
+				}
+				class RejectedStatus {
+					reject(ctx : QuestConnection)
+					close(ctx : QuestConnection)
+					start(ctx : QuestConnection)
+				}
+				QuestStatus <|.. IdleStatus
+				QuestStatus <|.. RejectedStatus
+				QuestStatus "current" <-- QuestConnection
+				SpritePanel "spritePanel" <-- RejectedStatus
+				EnemyLogger "enemyLogger" <-- RejectedStatus
+				IdleStatus "idleStatus" <-- ScoreListener
+				ScoreHelper "scoreHelper" <-- QuestConnection
+			}
+		}
+	}
+}
+@enduml

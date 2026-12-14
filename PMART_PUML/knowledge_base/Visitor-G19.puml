@@ -1,0 +1,57 @@
+@startuml
+'Design pattern Visitor
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: visitor
+				abstract class CommentVisitor {
+					visitTableItem(e : TableItem)
+					visitDocumentItem(e : DocumentItem)
+					visitRevisionItem(e : RevisionItem)
+				}
+				'DP role: element
+				interface CommentItem {
+					accept(v : CommentVisitor)
+				}
+				'DP role: concreteVisitor
+				class PriceCommentVisitor {
+					-result: SynthDocs_v0.9.java.lang.String
+					visitTableItem(e : TableItem)
+					visitDocumentItem(e : DocumentItem)
+					visitRevisionItem(e : RevisionItem)
+				}
+				'DP role: concreteVisitor
+				class IndexCommentVisitor {
+					-result: SynthDocs_v0.9.java.lang.String
+					visitTableItem(e : TableItem)
+					visitDocumentItem(e : DocumentItem)
+					visitRevisionItem(e : RevisionItem)
+				}
+				'DP role: concreteElement
+				class TableItem {
+					accept(v : CommentVisitor)
+					getSection(): SynthDocs_v0.9.java.lang.Object
+				}
+				'DP role: concreteElement
+				class DocumentItem {
+					accept(v : CommentVisitor)
+					getStyle(): SynthDocs_v0.9.java.lang.Object
+				}
+				'DP role: concreteElement
+				class RevisionItem {
+					accept(v : CommentVisitor)
+					getPage(): SynthDocs_v0.9.java.lang.Object
+				}
+				CommentVisitor <|-- PriceCommentVisitor
+				CommentVisitor <|-- IndexCommentVisitor
+				CommentItem <|.. TableItem
+				CommentItem <|.. DocumentItem
+				CommentItem <|.. RevisionItem
+				SynthDocs_v0.9.java.lang.String "result" <-- PriceCommentVisitor
+				SynthDocs_v0.9.java.lang.String "result" <-- IndexCommentVisitor
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+'Design pattern Iterator
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: iterator
+				interface DatagramCursor {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Datagram
+				}
+				'DP role: aggregate
+				interface DatagramSet {
+					createCursor(): DatagramCursor
+					size(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteAggregate
+				class DefaultDatagramSet {
+					-items: Datagram [*]
+					-count: JavaPrimitiveTypes.int
+					createCursor(): DatagramCursor
+					size(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteIterator
+				class DefaultDatagramSetCursor {
+					-source: DefaultDatagramSet
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Datagram
+					reset()
+				}
+				DatagramCursor <|.. DefaultDatagramSetCursor
+				DatagramSet <|.. DefaultDatagramSet
+				Datagram "items 0..*" <-- DefaultDatagramSet
+				JavaPrimitiveTypes.int "count" <-- DefaultDatagramSet
+				DefaultDatagramSet "source" <-- DefaultDatagramSetCursor
+				JavaPrimitiveTypes.int "position" <-- DefaultDatagramSetCursor
+			}
+		}
+	}
+}
+@enduml

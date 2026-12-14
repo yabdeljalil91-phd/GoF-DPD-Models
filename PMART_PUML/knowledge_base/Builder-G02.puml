@@ -1,0 +1,61 @@
+@startuml
+'Design pattern Builder
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: builder
+				interface CarrierBundleBuilder {
+					buildSignature()
+					buildFooter()
+					getResult(): CarrierBundle
+				}
+				'DP role: concreteBuilder
+				class AsyncCarrierBundleBuilder {
+					-buffer: SynthLogistics_v2.0.java.lang.String
+					<<Create>> AsyncCarrierBundleBuilder()
+					buildSignature()
+					buildFooter()
+					getResult(): CarrierBundle
+				}
+				'DP role: concreteBuilder
+				class RemoteCarrierBundleBuilder {
+					-buffer: SynthLogistics_v2.0.java.lang.String
+					<<Create>> RemoteCarrierBundleBuilder()
+					buildSignature()
+					buildFooter()
+					getResult(): CarrierBundle
+				}
+				'DP role: concreteBuilder
+				class LegacyCarrierBundleBuilder {
+					-buffer: SynthLogistics_v2.0.java.lang.String
+					<<Create>> LegacyCarrierBundleBuilder()
+					buildSignature()
+					buildFooter()
+					getResult(): CarrierBundle
+				}
+				'DP role: product
+				class CarrierBundle {
+					-content: SynthLogistics_v2.0.java.lang.String
+					<<Create>> CarrierBundle(content : SynthLogistics_v2.0.java.lang.String)
+					getContent(): SynthLogistics_v2.0.java.lang.String
+				}
+				'DP role: director
+				class CarrierBundleDirector {
+					-builder: CarrierBundleBuilder
+					<<Create>> CarrierBundleDirector(builder : CarrierBundleBuilder)
+					construct(): CarrierBundle
+				}
+				CarrierBundleBuilder <|.. AsyncCarrierBundleBuilder
+				CarrierBundleBuilder <|.. RemoteCarrierBundleBuilder
+				CarrierBundleBuilder <|.. LegacyCarrierBundleBuilder
+				SynthLogistics_v2.0.java.lang.String "buffer" <-- AsyncCarrierBundleBuilder
+				SynthLogistics_v2.0.java.lang.String "buffer" <-- RemoteCarrierBundleBuilder
+				SynthLogistics_v2.0.java.lang.String "buffer" <-- LegacyCarrierBundleBuilder
+				SynthLogistics_v2.0.java.lang.String "content" <-- CarrierBundle
+				CarrierBundleBuilder "builder" <-- CarrierBundleDirector
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,51 @@
+@startuml
+'Design pattern Composite
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: component
+				abstract class PresencePart {
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthChat_v0.7.java.lang.String
+				}
+				'DP role: leaf
+				class BotEntry {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthChat_v0.7.java.lang.String
+				}
+				'DP role: leaf
+				class MentionItem {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthChat_v0.7.java.lang.String
+				}
+				'DP role: leaf
+				class EmojiEntry {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthChat_v0.7.java.lang.String
+				}
+				'DP role: composite
+				class PresenceComposite {
+					-children: SynthChat_v0.7.java.util.ArrayList
+					add(c : PresencePart)
+					remove(c : PresencePart)
+					getChild(i : JavaPrimitiveTypes.int): PresencePart
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthChat_v0.7.java.lang.String
+				}
+				PresencePart <|-- BotEntry
+				PresencePart <|-- MentionItem
+				PresencePart <|-- EmojiEntry
+				PresencePart <|-- PresenceComposite
+				JavaPrimitiveTypes.int "value" <-- BotEntry
+				JavaPrimitiveTypes.int "value" <-- MentionItem
+				JavaPrimitiveTypes.int "value" <-- EmojiEntry
+				SynthChat_v0.7.java.util.ArrayList "children" <-- PresenceComposite
+			}
+		}
+	}
+}
+@enduml

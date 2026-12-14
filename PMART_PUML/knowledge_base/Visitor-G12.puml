@@ -1,0 +1,56 @@
+@startuml
+'Design pattern Visitor
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: visitor
+				interface PalletAnalyzer {
+					visitLabelItem(e : LabelItem)
+					visitDockItem(e : DockItem)
+				}
+				'DP role: element
+				interface PalletItem {
+					accept(v : PalletAnalyzer)
+				}
+				'DP role: concreteVisitor
+				class ExportPalletAnalyzer {
+					-result: SynthLogistics_v2.0.java.lang.String
+					visitLabelItem(e : LabelItem)
+					visitDockItem(e : DockItem)
+				}
+				'DP role: concreteVisitor
+				class PricePalletAnalyzer {
+					-result: SynthLogistics_v2.0.java.lang.String
+					visitLabelItem(e : LabelItem)
+					visitDockItem(e : DockItem)
+				}
+				'DP role: concreteVisitor
+				class PrintPalletAnalyzer {
+					-result: SynthLogistics_v2.0.java.lang.String
+					visitLabelItem(e : LabelItem)
+					visitDockItem(e : DockItem)
+				}
+				'DP role: concreteElement
+				class LabelItem {
+					accept(v : PalletAnalyzer)
+					getParcel(): SynthLogistics_v2.0.java.lang.Object
+				}
+				'DP role: concreteElement
+				class DockItem {
+					accept(v : PalletAnalyzer)
+					getDock(): SynthLogistics_v2.0.java.lang.Object
+				}
+				PalletAnalyzer <|.. ExportPalletAnalyzer
+				PalletAnalyzer <|.. PricePalletAnalyzer
+				PalletAnalyzer <|.. PrintPalletAnalyzer
+				PalletItem <|.. LabelItem
+				PalletItem <|.. DockItem
+				SynthLogistics_v2.0.java.lang.String "result" <-- ExportPalletAnalyzer
+				SynthLogistics_v2.0.java.lang.String "result" <-- PricePalletAnalyzer
+				SynthLogistics_v2.0.java.lang.String "result" <-- PrintPalletAnalyzer
+			}
+		}
+	}
+}
+@enduml

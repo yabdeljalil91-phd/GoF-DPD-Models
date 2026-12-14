@@ -1,0 +1,56 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				abstract class BedDocumentBuilder {
+					buildHeader()
+					buildBody()
+					buildFooter()
+					buildIndex()
+					getResult(): BedDocument
+				}
+				class CachedBedDocumentBuilder {
+					-buffer: SynthHealth_v2.2.java.lang.String
+					<<Create>> CachedBedDocumentBuilder()
+					buildHeader()
+					buildBody()
+					buildFooter()
+					buildIndex()
+					getResult(): BedDocument
+				}
+				class LinearBedDocumentBuilder {
+					-buffer: SynthHealth_v2.2.java.lang.String
+					<<Create>> LinearBedDocumentBuilder()
+					buildHeader()
+					buildBody()
+					buildFooter()
+					buildIndex()
+					getResult(): BedDocument
+				}
+				class BedDocument {
+					-content: SynthHealth_v2.2.java.lang.String
+					<<Create>> BedDocument(content : SynthHealth_v2.2.java.lang.String)
+					getContent(): SynthHealth_v2.2.java.lang.String
+				}
+				class BedDocumentManager {
+					-builder: BedDocumentBuilder
+					<<Create>> BedDocumentManager(builder : BedDocumentBuilder)
+					construct(): BedDocument
+				}
+				BedDocumentBuilder <|-- CachedBedDocumentBuilder
+				BedDocumentBuilder <|-- LinearBedDocumentBuilder
+				SynthHealth_v2.2.java.lang.String "buffer" <-- CachedBedDocumentBuilder
+				SynthHealth_v2.2.java.lang.String "buffer" <-- LinearBedDocumentBuilder
+				SynthHealth_v2.2.java.lang.String "content" <-- BedDocument
+				BedDocumentBuilder "builder" <-- BedDocumentManager
+				BedDocumentManager "bedDocumentManager" <-- VaccinePanel
+				ReferralListener <|-- CachedReferralListener
+				ChartHelper <|-- SecureChartHelper
+				AppointmentHelper "appointmentHelper" <-- BedDocumentManager
+				ChartManager "INSTANCE" <-- ChartManager
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				abstract class SamplerItem {
+					clone(): SynthStudio_v1.0.java.lang.Object
+					render()
+					#samplerId: JavaPrimitiveTypes.int
+				}
+				class FastSamplerItem {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> FastSamplerItem(other : FastSamplerItem)
+					clone(): SynthStudio_v1.0.java.lang.Object
+					load()
+				}
+				class SmartSamplerItem {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> SmartSamplerItem(other : SmartSamplerItem)
+					clone(): SynthStudio_v1.0.java.lang.Object
+					publish()
+				}
+				class SamplerPalette {
+					-prototypes: SynthStudio_v1.0.java.util.HashMap
+					register(key : SynthStudio_v1.0.java.lang.String, p : SamplerItem)
+					create(key : SynthStudio_v1.0.java.lang.String): SamplerItem
+				}
+				SynthStudio_v1.0.java.lang.Cloneable <|.. SamplerItem
+				SamplerItem <|-- FastSamplerItem
+				SamplerItem <|-- SmartSamplerItem
+				JavaPrimitiveTypes.int "samplerId" <-- SamplerItem
+				JavaPrimitiveTypes.int "weight" <-- FastSamplerItem
+				JavaPrimitiveTypes.int "color" <-- SmartSamplerItem
+				SynthStudio_v1.0.java.util.HashMap "prototypes" <-- SamplerPalette
+				SmartSamplerItem "smartSamplerItem" <-- MixListener
+				SmartSamplerItem "smartSamplerItem" <-- ConsoleLogger
+				FastSamplerItem "fastSamplerItem" <-- EffectUtil
+				TakeEvent "takeEvent" <-- SamplerItem
+			}
+		}
+	}
+}
+@enduml

@@ -111,15 +111,49 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					fileFolderCreated(fe : FileEvent)
 					fileRenamed(fe : FileRenameEvent)
 				}
+				'/** 
+				' * Adapter for changes in <code>FileObject</code>s. Can be attached to any  {@link FileObject}.
+				' * @see FileChangeListener
+				' * @author Jaroslav Tulach, Petr Hamernik
+				' * @version 0.15 December 14, 1997
+				' */
 				class FileChangeAdapter {
 					<<Create>> FileChangeAdapter()
+					'/** 
+					' * Fired when a file attribute is changed.
+					' * @param fe the event describing context where action has taken place,the name of attribute and the old and new values.
+					' */
 					fileAttributeChanged(fe : FileAttributeEvent)
+					'/** 
+					' * Fired when a file is changed.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileChanged(fe : FileEvent)
+					'/** 
+					' * Fired when a new file is created. This action can only be listened in folders containing the created file up to the root of file system.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileDataCreated(fe : FileEvent)
+					'/** 
+					' * Fired when a file is deleted.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileDeleted(fe : FileEvent)
+					'/** 
+					' * Fired when a new folder is created. This action can only be listened to in folders containing the created folder up to the root of file system.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileFolderCreated(fe : FileEvent)
+					'/** 
+					' * Fired when a file is renamed.
+					' * @param fe the event describing context where action has taken placeand the original name and extension.
+					' */
 					fileRenamed(fe : FileRenameEvent)
 				}
+				'/** 
+				' * Implementation of the file object for multi file system.
+				' * @author Jaroslav Tulach, 
+				' */
 				class MultiFileObject {
 					-{const} EXT_SEP: JavaPrimitiveTypes.char = .
 					-{const} PATH_SEP: JavaPrimitiveTypes.char = /
@@ -128,27 +162,92 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					-lock: Netbeans_v1.0.x.java.lang.ref.Reference
 					{const} serialVersionUID: JavaPrimitiveTypes.long = -2343651324897646809
 					-weakL: FileChangeListener
+					'/** 
+					' * Constructor. Takes reference to file system this file belongs to.
+					' * @param fs the file system
+					' * @param parent the parent object (folder)
+					' * @param name name of the object (e.g. <code>filename.ext</code>)
+					' */
 					<<Create>> MultiFileObject(fs : MultiFileSystem, parent : MultiFileObject, name : Netbeans_v1.0.x.java.lang.String)
+					'/** 
+					' * Constructor for root.
+					' * @param fs the file system
+					' */
 					<<Create>> MultiFileObject(fs : MultiFileSystem)
+					'/** 
+					' * Copies this file. This allows the filesystem to perform any additional operation associated with the copy. But the default implementation is simple copy of the file and its attributes
+					' * @param target target folder to move this file to
+					' * @param name new basename of file
+					' * @param ext new extension of file (ignored for folders)
+					' * @return the newly created file object representing the moved file
+					' */
 					copy(target : FileObject, name : Netbeans_v1.0.x.java.lang.String, ext : Netbeans_v1.0.x.java.lang.String): FileObject
+					'/** 
+					' * Copies content of one folder into another.
+					' * @param source source folder
+					' * @param target target folder
+					' * @exception IOException if it fails
+					' */
 					-{static} copyContent(source : FileObject, target : FileObject)
 					createData(name : Netbeans_v1.0.x.java.lang.String, ext : Netbeans_v1.0.x.java.lang.String): FileObject
+					'/** 
+					' * Method to create a file object for given subfile.
+					' * @param name of the subfile
+					' * @return the file object
+					' */
 					#createFile(name : Netbeans_v1.0.x.java.lang.String): AbstractFolder
 					createFolder(name : Netbeans_v1.0.x.java.lang.String): FileObject
+					'/** 
+					' * All objects that are beyond this one.
+					' * @return enumeration of FileObject
+					' */
 					-delegates(): Netbeans_v1.0.x.java.util.Enumeration
 					delete(lock : FileLock)
+					'/** 
+					' * Fired when a file attribute is changed.
+					' * @param fe the event describing context where action has taken place,the name of attribute and the old and new values.
+					' */
 					fileAttributeChanged(fe : FileAttributeEvent)
+					'/** 
+					' * Fired when a file is changed.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileChanged(fe : FileEvent)
+					'/** 
+					' * Fired when a new file is created. This action can only be listened in folders containing the created file up to the root of file system.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileDataCreated(fe : FileEvent)
+					'/** 
+					' * Fired when a file is deleted.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileDeleted(fe : FileEvent)
+					'/** 
+					' * Fired when a new folder is created. This action can only be listened to in folders containing the created folder up to the root of file system.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileFolderCreated(fe : FileEvent)
+					'/** 
+					' * Fired when a file is renamed.
+					' * @param fe the event describing context where action has taken placeand the original name and extension.
+					' */
 					fileRenamed(fe : FileRenameEvent)
 					getAttribute(attrName : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.Object
 					getAttributes(): Netbeans_v1.0.x.java.util.Enumeration
 					getInputStream(): Netbeans_v1.0.x.java.io.InputStream
+					'/** 
+					' * File system.
+					' */
 					getLeaderFileSystem(): FileSystem
 					getMIMEType(): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Getter for one of children.
+					' */
 					-getMultiChild(name : Netbeans_v1.0.x.java.lang.String): MultiFileObject
+					'/** 
+					' * Getter for the right file system 
+					' */
 					-getMultiFileSystem(): MultiFileSystem
 					getOutputStream(lock : FileLock): Netbeans_v1.0.x.java.io.OutputStream
 					getSize(): JavaPrimitiveTypes.long
@@ -156,16 +255,49 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					isFolder(): JavaPrimitiveTypes.boolean
 					isReadOnly(): JavaPrimitiveTypes.boolean
 					lastModified(): Netbeans_v1.0.x.java.util.Date
+					'/** 
+					' * Method that allows subclasses to return its children.
+					' * @return names (name . ext) of subfiles
+					' */
 					#list(): Netbeans_v1.0.x.java.lang.String
 					lock(): FileLock
+					'/** 
+					' * Moves this file. This allows the filesystem to perform any additional operation associated with the move. But the default implementation is encapsulated as copy and delete.
+					' * @param lock File must be locked before renaming.
+					' * @param target target folder to move this file to
+					' * @param name new basename of file
+					' * @param ext new extension of file (ignored for folders)
+					' * @return the newly created file object representing the moved file
+					' */
 					move(lock : FileLock, target : FileObject, name : Netbeans_v1.0.x.java.lang.String, ext : Netbeans_v1.0.x.java.lang.String): FileObject
+					'/** 
+					' * When refreshing, also update the state of delegates.
+					' */
 					#refresh(add : Netbeans_v1.0.x.java.lang.String, remove : Netbeans_v1.0.x.java.lang.String, fire : JavaPrimitiveTypes.boolean, expected : JavaPrimitiveTypes.boolean)
 					rename(lock : FileLock, name : Netbeans_v1.0.x.java.lang.String, ext : Netbeans_v1.0.x.java.lang.String)
 					setAttribute(attrName : Netbeans_v1.0.x.java.lang.String, value : Netbeans_v1.0.x.java.lang.Object)
 					setImportant(b : JavaPrimitiveTypes.boolean)
+					'/** 
+					' * Tests the lock if it is valid, if not throws exception.
+					' * @param l lock to test
+					' * @return the lock to use on leader
+					' */
 					-testLock(l : FileLock): FileLock
+					'/** 
+					' * Updates list of all references.
+					' */
 					-update()
+					'/** 
+					' * Method that goes upon list of folders and updates its locks. This is used when an object is masked which may lead to creation of folders on a disk.
+					' * @param fo folder to check
+					' * @exception IOException if something locks cannot be updated
+					' */
 					-{static} updateFoldersLock(fo : FileObject)
+					'/** 
+					' * Converts the file to be writable. The file has to be locked!
+					' * @return file object (new leader) that is writable
+					' * @exception IOException if the object cannot be writable
+					' */
 					-writable(): FileObject
 				}
 				AbstractFolder <|-- AbstractFileObject
@@ -399,6 +531,10 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					refresh()
 					-refresh(now : JavaPrimitiveTypes.long)
 				}
+				'/** 
+				' * Object that provides main functionality for xml data loader.
+				' * @author Libor Kramolis, Jaroslav Tulach
+				' */
 				class XMLDataObject {
 					{const} PROP_DOCUMENT: Netbeans_v1.0.x.java.lang.String = document
 					{const} PROP_INFO: Netbeans_v1.0.x.java.lang.String = info
@@ -417,29 +553,116 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					{const} serialVersionUID: JavaPrimitiveTypes.long = 8757854986453256578
 					-status: JavaPrimitiveTypes.int
 					-xmlDocument: Netbeans_v1.0.x.java.lang.ref.Reference
+					'/** 
+					' * Create new XMLDataObject
+					' * @param fo the primary file object
+					' * @param loader loader of this data object
+					' */
 					<<Create>> XMLDataObject(fo : Netbeans_v1.0.x.org.openide.filesystems.FileObject, loader : MultiFileLoader)
+					'/** 
+					' * Clears the document. Called when the document file is changed.
+					' */
 					clearDocument()
+					'/** 
+					' * Creates empty DOM Document. 
+					' */
 					{static} createDocument(): Netbeans_v1.0.x.org.w3c.dom.Document
+					'/** 
+					' * Allows subclasses to provide own editor cookie.
+					' * @return editor cookie to use
+					' */
 					#createEditorCookie(): Netbeans_v1.0.x.org.openide.cookies.EditorCookie
+					'/** 
+					' * Creates SAX InputSource for specified URL 
+					' */
 					{static} createInputSource(url : Netbeans_v1.0.x.java.net.URL): Netbeans_v1.0.x.org.xml.sax.InputSource
+					'/** 
+					' * Provides node that should represent this data object. When a node for representation in a parent is requested by a call to getNode (parent) it is the exact copy of this node with only parent changed. This implementation creates instance <CODE>DataNode</CODE>. <P> This method is called only once.
+					' * @return the node representation for this data object
+					' * @see DataNode
+					' */
 					#createNodeDelegate(): Netbeans_v1.0.x.org.openide.nodes.Node
+					'/** 
+					' * Creates SAX parse that can be used to parse XML files.
+					' * @return sax parser
+					' */
 					{static} createParser(): Netbeans_v1.0.x.org.xml.sax.Parser
+					'/** 
+					' * Creates SAX parse that can be used to parse XML files.
+					' * @param validate if true validating parser is returned
+					' * @return sax parser
+					' */
 					{static} createParser(validate : JavaPrimitiveTypes.boolean): Netbeans_v1.0.x.org.xml.sax.Parser
+					'/** 
+					' * @return a cookie if it has been found in the xmlinfo file
+					' */
 					getCookie(cls : Netbeans_v1.0.x.java.lang.Class): Netbeans_v1.0.x.org.openide.nodes.Node.Cookie
+					'/** 
+					' * Creates w3c's document for the xml file. Either returns cached reference or parses the file and creates new document.
+					' * @return the parsed document
+					' * @exception SAXException if there is a parsing error
+					' * @exception IOException if there is an I/O error
+					' */
 					getDocument(): Netbeans_v1.0.x.org.w3c.dom.Document
 					getHelpCtx(): Netbeans_v1.0.x.org.openide.util.HelpCtx
 					getInfo(): Info
+					'/** 
+					' * @return one of STATUS_XXX constants  
+					' */
 					getStatus(): JavaPrimitiveTypes.int
+					'/** 
+					' * Provides access to internal XML parser. This method takes URL. After successful finish the document tree is returned. Used non validating parser.
+					' * @param url the url to read the file from
+					' */
 					{static} parse(url : Netbeans_v1.0.x.java.net.URL): Netbeans_v1.0.x.org.w3c.dom.Document
+					'/** 
+					' * Provides access to internal XML parser. This method takes URL. After successful finish the document tree is returned. Used non validating parser.
+					' * @param url the url to read the file from
+					' * @param validate if true validating parser is used
+					' */
 					{static} parse(url : Netbeans_v1.0.x.java.net.URL, validate : JavaPrimitiveTypes.boolean): Netbeans_v1.0.x.org.w3c.dom.Document
+					'/** 
+					' * Provides access to internal XML parser. This method takes URL. After successful finish the document tree is returned.
+					' * @param url the url to read the file from
+					' * @param eh error handler to notify about exception
+					' */
 					{static} parse(url : Netbeans_v1.0.x.java.net.URL, eh : Netbeans_v1.0.x.org.xml.sax.ErrorHandler): Netbeans_v1.0.x.org.w3c.dom.Document
+					'/** 
+					' * Provides access to internal XML parser. This method takes URL. After successful finish the document tree is returned.
+					' * @param url the url to read the file from
+					' * @param eh error handler to notify about exception
+					' * @param validate if true validating parser is used
+					' */
 					{static} parse(url : Netbeans_v1.0.x.java.net.URL, eh : Netbeans_v1.0.x.org.xml.sax.ErrorHandler, validate : JavaPrimitiveTypes.boolean): Netbeans_v1.0.x.org.w3c.dom.Document
+					'/** 
+					' * Parses the primary file of this data object. and provide different implementation.
+					' * @return the document in the primary file
+					' * @exception IOException if error during parsing occures
+					' */
 					parsePrimaryFile(): Netbeans_v1.0.x.org.w3c.dom.Document
+					'/** 
+					' * Registers the given public ID as corresponding to a particular  URI, typically a local copy.  This URI will be used in preference to ones provided as system IDs in XML entity declarations.  This mechanism would most typically be used for Document Type Definitions (DTDs), where the public IDs are formally managed and versioned. <P> Any created parser use global entity resolver and you can register its catalog entry.
+					' * @param publicId The managed public ID being mapped
+					' * @param uri The URI of the preferred copy of that entity
+					' */
 					{static} registerCatalogEntry(publicId : Netbeans_v1.0.x.java.lang.String, uri : Netbeans_v1.0.x.java.lang.String)
+					'/** 
+					' * Registers a given public ID as corresponding to a particular Java resource in a given class loader, typically distributed with a software package.  This resource will be preferred over system IDs included in XML documents.  This mechanism should most typically be used for Document Type Definitions (DTDs), where the public IDs are formally managed and versioned. <P> If a mapping to a URI has been provided, that mapping takes precedence over this one. <P> Any created parser use global entity resolver and you can register its catalog entry.
+					' * @param publicId The managed public ID being mapped
+					' * @param resourceName The name of the Java resource
+					' * @param loader The class loader holding the resource, or null ifit is a system resource.
+					' */
 					{static} registerCatalogEntry(publicId : Netbeans_v1.0.x.java.lang.String, resourceName : Netbeans_v1.0.x.java.lang.String, loader : Netbeans_v1.0.x.java.lang.ClassLoader)
 					setInfo(ii : Info)
 					-setInfoImpl(ii : Info)
+					'/** 
+					' * Called when the info file is parsed and the icon should change.
+					' * @param res resource for the icon
+					' */
 					#updateIconBase(res : Netbeans_v1.0.x.java.lang.String)
+					'/** 
+					' * Writes DOM Document to writer. 
+					' */
 					{static} write(doc : Netbeans_v1.0.x.org.w3c.dom.Document, writer : Netbeans_v1.0.x.java.io.Writer)
 					-writeInfo()
 				}
@@ -586,28 +809,98 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 		}
 		package netbeans {
 			package core {
+				'/** 
+				' * Classloader for the filesystem pool. Attaches itself as a listener to each file a class has been loaded from. If such a file is deleted, modified or renamed clears the global variable that holds "current" classloader, so on next request for current one new is created.
+				' * @author Jaroslav Tulach
+				' */
 				class ClassLoaderSupport {
 					-{static} current: ClassLoaderSupport
 					-listener: Netbeans_v1.0.x.org.openide.filesystems.FileChangeListener
 					-{static} pool: Netbeans_v1.0.x.org.openide.filesystems.Repository
+					'/** 
+					' * Constructor that attaches itself to the filesystem pool.
+					' */
 					<<Create>> ClassLoaderSupport()
+					'/** 
+					' * Creates new classloader. Synchronized to allow only one access the current at time.
+					' */
 					{static} createClassLoader(): Netbeans_v1.0.x.java.lang.ClassLoader
+					'/** 
+					' * @return the current classloader for the system 
+					' */
 					{static} currentClassLoader(): Netbeans_v1.0.x.java.lang.ClassLoader
+					'/** 
+					' * Fired when a file attribute has been changed.
+					' * @param fe the event describing context where action has taken place,the name of attribute and old and new value.
+					' */
 					fileAttributeChanged(fe : Netbeans_v1.0.x.org.openide.filesystems.FileAttributeEvent)
+					'/** 
+					' * Fired when a file has been changed.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileChanged(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a new file has been created. This action can only be listened in folders containing the created file up to the root of file system.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileDataCreated(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a file has been deleted.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileDeleted(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a new folder has been created. This action can only be listened in folders containing the created file up to the root of file system.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileFolderCreated(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a file has been renamed.
+					' * @param fe the event describing context where action has taken placeand the original name and extension.
+					' */
 					fileRenamed(fe : Netbeans_v1.0.x.org.openide.filesystems.FileRenameEvent)
+					'/** 
+					' * Called when new file system is added to the pool.
+					' * @param ev event describing the action
+					' */
 					fileSystemAdded(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
+					'/** 
+					' * Resets the loader.
+					' */
 					fileSystemPoolReordered(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryReorderedEvent)
+					'/** 
+					' * Called when a file system is deleted from the pool.
+					' * @param ev event describing the action
+					' */
 					fileSystemRemoved(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
+					'/** 
+					' * When looking for a file, register listener on its changes.
+					' * @param name of the class
+					' * @return the Class or null
+					' */
 					#findClass(name : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.Class
+					'/** 
+					' * Resets the loader, removes it from listneing on all known objects.
+					' */
 					-reset()
+					'/** 
+					' * Resets the loader.
+					' */
 					{static} resetLoader()
+					'/** 
+					' * Tests whether this object is current loader and if so, clears the loader.
+					' * @param fo file object that initiated the action
+					' */
 					-test(fo : Netbeans_v1.0.x.org.openide.filesystems.FileObject)
+					'/** 
+					' * If this object is not current classloader, removes it from listening on given file object.
+					' */
 					-testRemove(fo : Netbeans_v1.0.x.org.openide.filesystems.FileObject)
 				}
+				'/** 
+				' * Produces list of packages.
+				' * @author   Jan Jancura, Jaroslav Tulach
+				' */
 				class Packages {
 					-{const} MIN_LIMIT: JavaPrimitiveTypes.int = 8
 					-{const} MUL_LIMIT: JavaPrimitiveTypes.int = 2
@@ -624,28 +917,102 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					-weakPCL: Netbeans_v1.0.x.java.beans.PropertyChangeListener
 					-<<Create>> Packages()
 					addPropertyChangeListener(pcl : Netbeans_v1.0.x.java.beans.PropertyChangeListener)
+					'/** 
+					' * Comparator for two FileObjects representing folders.
+					' */
 					compare(o1 : Netbeans_v1.0.x.java.lang.Object, o2 : Netbeans_v1.0.x.java.lang.Object): JavaPrimitiveTypes.int
+					'/** 
+					' * Create enumeration of all folders on all file systems.
+					' * @return enum of FileObjects
+					' */
 					-{static} createFolders(): Netbeans_v1.0.x.java.util.Enumeration
+					'/** 
+					' * Create enumeration of all subfiles under given file.
+					' * @param fo file object
+					' * @return enum of FileObjects
+					' */
 					-{static} createSubFolders(fo : Netbeans_v1.0.x.org.openide.filesystems.FileObject): Netbeans_v1.0.x.java.util.Enumeration
+					'/** 
+					' * Fired when a file attribute is changed.
+					' * @param fe the event describing context where action has taken place,the name of attribute and the old and new values.
+					' */
 					fileAttributeChanged(fe : Netbeans_v1.0.x.org.openide.filesystems.FileAttributeEvent)
+					'/** 
+					' * Fired when a file is changed.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileChanged(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a new file is created. This action can only be listened in folders containing the created file up to the root of file system.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileDataCreated(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a file is deleted.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileDeleted(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a new folder is created. This action can only be listened to in folders containing the created folder up to the root of file system.
+					' * @param fe the event describing context where action has taken place
+					' */
 					fileFolderCreated(fe : Netbeans_v1.0.x.org.openide.filesystems.FileEvent)
+					'/** 
+					' * Fired when a file is renamed.
+					' * @param fe the event describing context where action has taken placeand the original name and extension.
+					' */
 					fileRenamed(fe : Netbeans_v1.0.x.org.openide.filesystems.FileRenameEvent)
+					'/** 
+					' * Adds packages for given FS.
+					' */
 					fileSystemAdded(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
+					'/** 
+					' * Does nothing.
+					' */
 					fileSystemPoolReordered(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryReorderedEvent)
+					'/** 
+					' * Removes packages of given FS.
+					' */
 					fileSystemRemoved(ev : Netbeans_v1.0.x.org.openide.filesystems.RepositoryEvent)
+					'/** 
+					' * When finalized, stop the request processor
+					' */
 					#finalize()
+					'/** 
+					' * Getter for default instance.
+					' */
 					{static} getDefault(): Packages
+					'/** 
+					' * Getter for index of file system.
+					' */
 					-indexOf(fs : Netbeans_v1.0.x.org.openide.filesystems.FileSystem): JavaPrimitiveTypes.int
+					'/** 
+					' * Starts the initialization.
+					' */
 					-initialize()
+					'/** 
+					' * Method for sending working tasks into the queue.
+					' */
 					-postTask(r : Netbeans_v1.0.x.java.lang.Runnable)
+					'/** 
+					' * Processes packages in the enumeration.
+					' * @param en the enumeration of files to process
+					' * @param cnt max count of packages to process in this task
+					' */
 					-processPackages(en : Netbeans_v1.0.x.java.util.Enumeration, cnt : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.lang.Runnable
 					propertyChange(p1 : Netbeans_v1.0.x.java.beans.PropertyChangeEvent)
+					'/** 
+					' * Returns TreeMap of file => nodes contained in given FileObject. For null returns map of all files.
+					' */
 					-putPackages(source : Netbeans_v1.0.x.org.openide.filesystems.FileObject)
+					'/** 
+					' * Removes all packages from given file system.
+					' */
 					-removeFileSystemPackages(fs : Netbeans_v1.0.x.org.openide.filesystems.FileSystem)
 					removePropertyChangeListener(pcl : Netbeans_v1.0.x.java.beans.PropertyChangeListener)
+					'/** 
+					' * Called when a PackageChildren object wants to update its state
+					' */
 					update(ch : PackageChildren)
 				}
 				Netbeans_v1.0.x.org.openide.execution.NbClassLoader <|-- ClassLoaderSupport
@@ -679,6 +1046,10 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 			}
 			package modules {
 				package corba {
+					'/** 
+					' * Object that provides main functionality for idl data loader. This class is final only for performance reasons, can be unfinaled if desired.
+					' * @author Karel Gardas
+					' */
 					class IDLDataObject {
 						-{const} DEBUG: JavaPrimitiveTypes.boolean = false
 						-{const} STATUS_ERROR: JavaPrimitiveTypes.int = 1
@@ -701,11 +1072,20 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 						<<Create>> IDLDataObject(obj : Netbeans_v1.0.x.org.openide.filesystems.FileObject, loader : Netbeans_v1.0.x.org.openide.loaders.MultiFileLoader)
 						canGenerate(fo : Netbeans_v1.0.x.org.openide.filesystems.FileObject): JavaPrimitiveTypes.boolean
 						createCompiler(job : Netbeans_v1.0.x.org.openide.compiler.CompilerJob, type : Netbeans_v1.0.x.java.lang.Class): Netbeans_v1.0.x.org.openide.compiler.Compiler
+						'/** 
+						' * Provides node that should represent this data object. When a node for representation in a parent is requested by a call to getNode (parent) it is the exact copy of this node with only parent changed. This implementation creates instance <CODE>DataNode</CODE>. <P> This method is called only once.
+						' * @return the node representation for this data object
+						' * @see DataNode
+						' */
 						#createNodeDelegate(): Netbeans_v1.0.x.org.openide.nodes.Node
 						createPossibleNames(ic : Netbeans_v1.0.x.java.util.Vector, ii : Netbeans_v1.0.x.java.util.Vector): Netbeans_v1.0.x.java.util.Hashtable
 						generateImplementation()
 						getColumnPosition(): JavaPrimitiveTypes.int
 						getGeneratedFileObjects(): Netbeans_v1.0.x.java.util.Vector
+						'/** 
+						' * Help context for this object.
+						' * @return help context
+						' */
 						getHelpCtx(): Netbeans_v1.0.x.org.openide.util.HelpCtx
 						-getIdlConstructs(style : JavaPrimitiveTypes.int, src : Netbeans_v1.0.x.org.netbeans.modules.corba.idl.src.IDLElement): Netbeans_v1.0.x.java.util.Vector
 						-getIdlConstructs(style : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.util.Vector

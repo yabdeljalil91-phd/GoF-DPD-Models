@@ -4,6 +4,11 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 		package netbeans {
 			package editor {
 				package view {
+					'/** 
+					' * Support for creation of all the known dialogs
+					' * @author Miloslav Metelka
+					' * @version 1.00
+					' */
 					class DialogSupport {
 						-{static} dialogCreator: DialogCreator
 						-{static} findDialogSupport: FindDialogSupport
@@ -20,6 +25,11 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 						createFindDialog(findPanel : Netbeans_v1.0.x.javax.swing.JPanel, buttons : Netbeans_v1.0.x.javax.swing.JButton, defaultButtonIndex : JavaPrimitiveTypes.int, cancelButtonIndex : JavaPrimitiveTypes.int, l : Netbeans_v1.0.x.java.awt.event.ActionListener): Netbeans_v1.0.x.java.awt.Dialog
 						createGotoDialog(gotoPanel : Netbeans_v1.0.x.javax.swing.JPanel, buttons : Netbeans_v1.0.x.javax.swing.JButton, defaultButtonIndex : JavaPrimitiveTypes.int, cancelButtonIndex : JavaPrimitiveTypes.int, l : Netbeans_v1.0.x.java.awt.event.ActionListener): Netbeans_v1.0.x.java.awt.Dialog
 					}
+					'/** 
+					' * Default dialog creation methods are located here.
+					' * @author Miloslav Metelka
+					' * @version 1.00
+					' */
 					class DefaultDialogCreator {
 						#{const} FIND_TITLE_DEFAULT: Netbeans_v1.0.x.java.lang.String = Find
 						#{const} FIND_TITLE_LOCALE: Netbeans_v1.0.x.java.lang.String = find-title
@@ -444,6 +454,11 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 			}
 			package modules {
 				package editor {
+					'/** 
+					' * NetBeans dialog creation methods
+					' * @author Miloslav Metelka
+					' * @version 1.00
+					' */
 					class NbDialogCreator {
 						<<Create>> NbDialogCreator()
 						createFindDialog(findPanel : Netbeans_v1.0.x.javax.swing.JPanel, buttons : Netbeans_v1.0.x.javax.swing.JButton, defaultButtonIndex : JavaPrimitiveTypes.int, cancelButtonIndex : JavaPrimitiveTypes.int, l : Netbeans_v1.0.x.java.awt.event.ActionListener): Netbeans_v1.0.x.java.awt.Dialog
@@ -456,6 +471,16 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 	}
 	package javax {
 		package swing {
+			'/** 
+			' * The main class for creating a dialog window. You can use this class to create a custom dialog, or invoke the many class methods in  {@link JOptionPane} to create a variety of standard dialogs.For information about creating dialogs, see <em>The Java Tutorial</em> section <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/dialog.html">How to Make Dialogs</a>. <p> The  {@code JDialog} component contains a {@code JRootPane}as its only child. The  {@code contentPane} should be the parent of any children of the{@code JDialog}. As a convenience, the  {@code add},  {@code remove}, and  {@code setLayout}methods of this class are overridden, so that they delegate calls to the corresponding methods of the  {@code ContentPane}. For example, you can add a child component to a dialog as follows: <pre> dialog.add(child); </pre> And the child will be added to the contentPane. The  {@code contentPane} is always non-{@code null}. Attempting to set it to  {@code null} generates an exception.The default  {@code contentPane} has a {@code BorderLayout}manager set on it. Refer to  {@link javax.swing.RootPaneContainer}for details on adding, removing and setting the  {@code LayoutManager}of a  {@code JDialog}. <p> Please see the  {@code JRootPane} documentation for a completedescription of the  {@code contentPane},  {@code glassPane}, and  {@code layeredPane} components.<p> In a multi-screen environment, you can create a  {@code JDialog}on a different screen device than its owner.  See  {@link java.awt.Frame} formore information. <p> <strong>Warning:</strong> Swing is not thread safe. For more information see <a href="package-summary.html#threading">Swing's Threading Policy</a>. <p> <strong>Warning:</strong> Serialized objects of this class will not be compatible with future Swing releases. The current serialization support is appropriate for short term storage or RMI between applications running the same version of Swing.  As of 1.4, support for long term storage of all JavaBeans has been added to the  {@code java.beans} package.Please see  {@link java.beans.XMLEncoder}.
+			' * @see JOptionPane
+			' * @see JRootPane
+			' * @see javax.swing.RootPaneContainer
+			' * @author David Kloba
+			' * @author James Gosling
+			' * @author Scott Violet
+			' * @since 1.2
+			' */
 			class JDialog {
 				#accessibleContext: Netbeans_v1.0.x.javax.accessibility.AccessibleContext
 				-defaultCloseOperation: JavaPrimitiveTypes.int
@@ -463,50 +488,411 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 				#rootPane: JRootPane
 				#rootPaneCheckingEnabled: JavaPrimitiveTypes.boolean
 				-transferHandler: TransferHandler
+				'/** 
+				' * Creates a modeless dialog without a title and without a specified {@code Frame} owner.  A shared, hidden frame will beset as the owner of the dialog. <p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}. <p> NOTE: This constructor does not allow you to create an unowned {@code JDialog}. To create an unowned  {@code JDialog}you must use either the  {@code JDialog(Window)} or{@code JDialog(Dialog)} constructor with an argument of{@code null}.
+				' * @throws HeadlessException if {@code GraphicsEnvironment.isHeadless()}returns  {@code true}.
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' */
 				<<Create>> JDialog()
+				'/** 
+				' * Creates a modeless dialog with the specified  {@code Frame}as its owner and an empty title. If  {@code owner}is  {@code null}, a shared, hidden frame will be set as the owner of the dialog. <p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}. <p> NOTE: This constructor does not allow you to create an unowned {@code JDialog}. To create an unowned  {@code JDialog}you must use either the  {@code JDialog(Window)} or{@code JDialog(Dialog)} constructor with an argument of{@code null}.
+				' * @param owner the {@code Frame} from which the dialog is displayed
+				' * @throws HeadlessException if {@code GraphicsEnvironment.isHeadless()}returns  {@code true}.
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Frame)
+				'/** 
+				' * Creates a dialog with an empty title and the specified modality and {@code Frame} as its owner. If {@code owner} is {@code null}, a shared, hidden frame will be set as the owner of the dialog. <p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}. <p> NOTE: This constructor does not allow you to create an unowned {@code JDialog}. To create an unowned  {@code JDialog}you must use either the  {@code JDialog(Window)} or{@code JDialog(Dialog)} constructor with an argument of{@code null}.
+				' * @param owner the {@code Frame} from which the dialog is displayed
+				' * @param modal specifies whether dialog blocks user input to other top-levelwindows when shown. If  {@code true}, the modality type property is set to {@code DEFAULT_MODALITY_TYPE}, otherwise the dialog is modeless.
+				' * @throws HeadlessException if {@code GraphicsEnvironment.isHeadless()}returns  {@code true}.
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Frame, modal : JavaPrimitiveTypes.boolean)
+				'/** 
+				' * Creates a modeless dialog with the specified title and with the specified owner frame.  If  {@code owner}is  {@code null}, a shared, hidden frame will be set as the owner of the dialog. <p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}. <p> NOTE: This constructor does not allow you to create an unowned {@code JDialog}. To create an unowned  {@code JDialog}you must use either the  {@code JDialog(Window)} or{@code JDialog(Dialog)} constructor with an argument of{@code null}.
+				' * @param owner the {@code Frame} from which the dialog is displayed
+				' * @param title  the {@code String} to display in the dialog'stitle bar
+				' * @throws HeadlessException if {@code GraphicsEnvironment.isHeadless()}returns  {@code true}.
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Frame, title : Netbeans_v1.0.x.java.lang.String)
+				'/** 
+				' * Creates a dialog with the specified title, owner  {@code Frame}and modality. If  {@code owner} is {@code null}, a shared, hidden frame will be set as the owner of this dialog. <p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}. <p> NOTE: Any popup components ( {@code JComboBox}, {@code JPopupMenu},  {@code JMenuBar}) created within a modal dialog will be forced to be lightweight. <p> NOTE: This constructor does not allow you to create an unowned {@code JDialog}. To create an unowned  {@code JDialog}you must use either the  {@code JDialog(Window)} or{@code JDialog(Dialog)} constructor with an argument of{@code null}.
+				' * @param owner the {@code Frame} from which the dialog is displayed
+				' * @param title  the {@code String} to display in the dialog'stitle bar
+				' * @param modal specifies whether dialog blocks user input to other top-levelwindows when shown. If  {@code true}, the modality type property is set to {@code DEFAULT_MODALITY_TYPE} otherwise the dialog is modeless
+				' * @throws HeadlessException if {@code GraphicsEnvironment.isHeadless()}returns  {@code true}.
+				' * @see java.awt.Dialog.ModalityType
+				' * @see java.awt.Dialog.ModalityType#MODELESS
+				' * @see java.awt.Dialog#DEFAULT_MODALITY_TYPE
+				' * @see java.awt.Dialog#setModal
+				' * @see java.awt.Dialog#setModalityType
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Frame, title : Netbeans_v1.0.x.java.lang.String, modal : JavaPrimitiveTypes.boolean)
+				'/** 
+				' * Creates a dialog with the specified title, owner  {@code Frame}, modality and  {@code GraphicsConfiguration}. If  {@code owner} is {@code null}, a shared, hidden frame will be set as the owner of this dialog. <p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}. <p> NOTE: Any popup components ( {@code JComboBox}, {@code JPopupMenu},  {@code JMenuBar}) created within a modal dialog will be forced to be lightweight. <p> NOTE: This constructor does not allow you to create an unowned {@code JDialog}. To create an unowned  {@code JDialog}you must use either the  {@code JDialog(Window)} or{@code JDialog(Dialog)} constructor with an argument of{@code null}.
+				' * @param owner the {@code Frame} from which the dialog is displayed
+				' * @param title  the {@code String} to display in the dialog'stitle bar
+				' * @param modal specifies whether dialog blocks user input to other top-levelwindows when shown. If  {@code true}, the modality type property is set to {@code DEFAULT_MODALITY_TYPE}, otherwise the dialog is modeless.
+				' * @param gc the {@code GraphicsConfiguration} of the target screen device;if  {@code null}, the default system  {@code GraphicsConfiguration}is assumed
+				' * @throws HeadlessException if {@code GraphicsEnvironment.isHeadless()}returns  {@code true}.
+				' * @see java.awt.Dialog.ModalityType
+				' * @see java.awt.Dialog.ModalityType#MODELESS
+				' * @see java.awt.Dialog#DEFAULT_MODALITY_TYPE
+				' * @see java.awt.Dialog#setModal
+				' * @see java.awt.Dialog#setModalityType
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' * @since 1.4
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Frame, title : Netbeans_v1.0.x.java.lang.String, modal : JavaPrimitiveTypes.boolean, gc : Netbeans_v1.0.x.java.awt.GraphicsConfiguration)
+				'/** 
+				' * Creates a modeless dialog with the specified  {@code Dialog}as its owner and an empty title. <p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}.
+				' * @param owner the owner {@code Dialog} from which the dialog is displayedor  {@code null} if this dialog has no owner
+				' * @throws HeadlessException {@code if GraphicsEnvironment.isHeadless()}returns  {@code true}.
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Dialog)
+				'/** 
+				' * Creates a dialog with an empty title and the specified modality and {@code Dialog} as its owner.<p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}.
+				' * @param owner the owner {@code Dialog} from which the dialog is displayedor  {@code null} if this dialog has no owner
+				' * @param modal specifies whether dialog blocks user input to other top-levelwindows when shown. If  {@code true}, the modality type property is set to {@code DEFAULT_MODALITY_TYPE}, otherwise the dialog is modeless.
+				' * @throws HeadlessException if {@code GraphicsEnvironment.isHeadless()}returns  {@code true}.
+				' * @see java.awt.Dialog.ModalityType
+				' * @see java.awt.Dialog.ModalityType#MODELESS
+				' * @see java.awt.Dialog#DEFAULT_MODALITY_TYPE
+				' * @see java.awt.Dialog#setModal
+				' * @see java.awt.Dialog#setModalityType
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Dialog, modal : JavaPrimitiveTypes.boolean)
+				'/** 
+				' * Creates a modeless dialog with the specified title and with the specified owner dialog. <p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}.
+				' * @param owner the owner {@code Dialog} from which the dialog is displayedor  {@code null} if this dialog has no owner
+				' * @param title  the {@code String} to display in the dialog'stitle bar
+				' * @throws HeadlessException if {@code GraphicsEnvironment.isHeadless()}returns  {@code true}.
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Dialog, title : Netbeans_v1.0.x.java.lang.String)
+				'/** 
+				' * Creates a dialog with the specified title, modality and the specified owner  {@code Dialog}. <p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}.
+				' * @param owner the owner {@code Dialog} from which the dialog is displayedor  {@code null} if this dialog has no owner
+				' * @param title  the {@code String} to display in the dialog'stitle bar
+				' * @param modal specifies whether dialog blocks user input to other top-levelwindows when shown. If  {@code true}, the modality type property is set to {@code DEFAULT_MODALITY_TYPE}, otherwise the dialog is modeless
+				' * @throws HeadlessException if {@code GraphicsEnvironment.isHeadless()}returns  {@code true}.
+				' * @see java.awt.Dialog.ModalityType
+				' * @see java.awt.Dialog.ModalityType#MODELESS
+				' * @see java.awt.Dialog#DEFAULT_MODALITY_TYPE
+				' * @see java.awt.Dialog#setModal
+				' * @see java.awt.Dialog#setModalityType
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Dialog, title : Netbeans_v1.0.x.java.lang.String, modal : JavaPrimitiveTypes.boolean)
+				'/** 
+				' * Creates a dialog with the specified title, owner  {@code Dialog}, modality and  {@code GraphicsConfiguration}. <p> NOTE: Any popup components ( {@code JComboBox}, {@code JPopupMenu},  {@code JMenuBar}) created within a modal dialog will be forced to be lightweight. <p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}.
+				' * @param owner the owner {@code Dialog} from which the dialog is displayedor  {@code null} if this dialog has no owner
+				' * @param title  the {@code String} to display in the dialog'stitle bar
+				' * @param modal specifies whether dialog blocks user input to other top-levelwindows when shown. If  {@code true}, the modality type property is set to {@code DEFAULT_MODALITY_TYPE}, otherwise the dialog is modeless
+				' * @param gc the {@code GraphicsConfiguration} of the target screen device;if  {@code null}, the default system  {@code GraphicsConfiguration}is assumed
+				' * @throws HeadlessException if {@code GraphicsEnvironment.isHeadless()}returns  {@code true}.
+				' * @see java.awt.Dialog.ModalityType
+				' * @see java.awt.Dialog.ModalityType#MODELESS
+				' * @see java.awt.Dialog#DEFAULT_MODALITY_TYPE
+				' * @see java.awt.Dialog#setModal
+				' * @see java.awt.Dialog#setModalityType
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' * @since 1.4
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Dialog, title : Netbeans_v1.0.x.java.lang.String, modal : JavaPrimitiveTypes.boolean, gc : Netbeans_v1.0.x.java.awt.GraphicsConfiguration)
+				'/** 
+				' * Creates a modeless dialog with the specified  {@code Window}as its owner and an empty title. <p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}.
+				' * @param owner the {@code Window} from which the dialog is displayed or{@code null} if this dialog has no owner
+				' * @throws IllegalArgumentException if the  {@code owner} is not an instance of {@link java.awt.Dialog Dialog}or  {@link java.awt.Frame Frame}
+				' * @throws IllegalArgumentException if the  {@code owner}'s  {@code GraphicsConfiguration} is not from a screen device
+				' * @throws HeadlessException when  {@code GraphicsEnvironment.isHeadless()} returns {@code true}
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' * @since 1.6
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Window)
+				'/** 
+				' * Creates a dialog with an empty title and the specified modality and {@code Window} as its owner.<p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}.
+				' * @param owner the {@code Window} from which the dialog is displayed or{@code null} if this dialog has no owner
+				' * @param modalityType specifies whether dialog blocks input to otherwindows when shown.  {@code null} value and unsupported modalitytypes are equivalent to  {@code MODELESS}
+				' * @throws IllegalArgumentException if the  {@code owner} is not an instance of {@link java.awt.Dialog Dialog}or  {@link java.awt.Frame Frame}
+				' * @throws IllegalArgumentException if the  {@code owner}'s  {@code GraphicsConfiguration} is not from a screen device
+				' * @throws HeadlessException when  {@code GraphicsEnvironment.isHeadless()} returns {@code true}
+				' * @throws SecurityException if the calling thread does not have permission to create modal dialogs with the given  {@code modalityType}
+				' * @see java.awt.Dialog.ModalityType
+				' * @see java.awt.Dialog#setModal
+				' * @see java.awt.Dialog#setModalityType
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' * @since 1.6
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Window, modalityType : Netbeans_v1.0.x.java.awt.Dialog.ModalityType)
+				'/** 
+				' * Creates a modeless dialog with the specified title and owner {@code Window}. <p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}.
+				' * @param owner the {@code Window} from which the dialog is displayed or{@code null} if this dialog has no owner
+				' * @param title the {@code String} to display in the dialog'stitle bar or  {@code null} if the dialog has no title
+				' * @throws IllegalArgumentException if the  {@code owner} is not an instance of {@link java.awt.Dialog Dialog}or  {@link java.awt.Frame Frame}
+				' * @throws IllegalArgumentException if the  {@code owner}'s  {@code GraphicsConfiguration} is not from a screen device
+				' * @throws HeadlessException when  {@code GraphicsEnvironment.isHeadless()} returns {@code true}
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' * @since 1.6
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Window, title : Netbeans_v1.0.x.java.lang.String)
+				'/** 
+				' * Creates a dialog with the specified title, owner  {@code Window} andmodality. <p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}.
+				' * @param owner the {@code Window} from which the dialog is displayed or{@code null} if this dialog has no owner
+				' * @param title the {@code String} to display in the dialog'stitle bar or  {@code null} if the dialog has no title
+				' * @param modalityType specifies whether dialog blocks input to otherwindows when shown.  {@code null} value and unsupported modalitytypes are equivalent to  {@code MODELESS}
+				' * @throws IllegalArgumentException if the  {@code owner} is not an instance of {@link java.awt.Dialog Dialog}or  {@link java.awt.Frame Frame}
+				' * @throws IllegalArgumentException if the  {@code owner}'s  {@code GraphicsConfiguration} is not from a screen device
+				' * @throws HeadlessException when  {@code GraphicsEnvironment.isHeadless()} returns {@code true}
+				' * @throws SecurityException if the calling thread does not have permission to create modal dialogs with the given  {@code modalityType}
+				' * @see java.awt.Dialog.ModalityType
+				' * @see java.awt.Dialog#setModal
+				' * @see java.awt.Dialog#setModalityType
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' * @since 1.6
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Window, title : Netbeans_v1.0.x.java.lang.String, modalityType : Netbeans_v1.0.x.java.awt.Dialog.ModalityType)
+				'/** 
+				' * Creates a dialog with the specified title, owner  {@code Window}, modality and  {@code GraphicsConfiguration}. <p> NOTE: Any popup components ( {@code JComboBox}, {@code JPopupMenu},  {@code JMenuBar}) created within a modal dialog will be forced to be lightweight. <p> This constructor sets the component's locale property to the value returned by  {@code JComponent.getDefaultLocale}.
+				' * @param owner the {@code Window} from which the dialog is displayed or{@code null} if this dialog has no owner
+				' * @param title the {@code String} to display in the dialog'stitle bar or  {@code null} if the dialog has no title
+				' * @param modalityType specifies whether dialog blocks input to otherwindows when shown.  {@code null} value and unsupported modalitytypes are equivalent to  {@code MODELESS}
+				' * @param gc the {@code GraphicsConfiguration} of the target screen device;if  {@code null}, the default system  {@code GraphicsConfiguration}is assumed
+				' * @throws IllegalArgumentException if the  {@code owner} is not an instance of {@link java.awt.Dialog Dialog}or  {@link java.awt.Frame Frame}
+				' * @throws IllegalArgumentException if the  {@code owner}'s  {@code GraphicsConfiguration} is not from a screen device
+				' * @throws HeadlessException when  {@code GraphicsEnvironment.isHeadless()} returns {@code true}
+				' * @throws SecurityException if the calling thread does not have permission to create modal dialogs with the given  {@code modalityType}
+				' * @see java.awt.Dialog.ModalityType
+				' * @see java.awt.Dialog#setModal
+				' * @see java.awt.Dialog#setModalityType
+				' * @see java.awt.GraphicsEnvironment#isHeadless
+				' * @see JComponent#getDefaultLocale
+				' * @since 1.6
+				' */
 				<<Create>> JDialog(owner : Netbeans_v1.0.x.java.awt.Window, title : Netbeans_v1.0.x.java.lang.String, modalityType : Netbeans_v1.0.x.java.awt.Dialog.ModalityType, gc : Netbeans_v1.0.x.java.awt.GraphicsConfiguration)
+				'/** 
+				' * Adds the specified child  {@code Component}. This method is overridden to conditionally forward calls to the {@code contentPane}. By default, children are added to the  {@code contentPane} insteadof the frame, refer to  {@link javax.swing.RootPaneContainer} fordetails.
+				' * @param comp the component to be enhanced
+				' * @param constraints the constraints to be respected
+				' * @param index the index
+				' * @throws IllegalArgumentException if {@code index} is invalid
+				' * @throws IllegalArgumentException if adding the container's parentto itself
+				' * @throws IllegalArgumentException if adding a window to a container
+				' * @see #setRootPaneCheckingEnabled
+				' * @see javax.swing.RootPaneContainer
+				' */
 				#addImpl(comp : Netbeans_v1.0.x.java.awt.Component, constraints : Netbeans_v1.0.x.java.lang.Object, index : JavaPrimitiveTypes.int)
+				'/** 
+				' * Called by the constructor methods to create the default {@code rootPane}.
+				' * @return  a new {@code JRootPane}
+				' */
 				#createRootPane(): JRootPane
+				'/** 
+				' * Called by the constructors to init the  {@code JDialog} properly.
+				' */
 				#dialogInit()
+				'/** 
+				' * Gets the AccessibleContext associated with this JDialog. For JDialogs, the AccessibleContext takes the form of an AccessibleJDialog. A new AccessibleJDialog instance is created if necessary.
+				' * @return an AccessibleJDialog that serves as theAccessibleContext of this JDialog
+				' */
 				getAccessibleContext(): Netbeans_v1.0.x.javax.accessibility.AccessibleContext
+				'/** 
+				' * Returns the  {@code contentPane} object for this dialog.
+				' * @return the {@code contentPane} property
+				' * @see #setContentPane
+				' * @see RootPaneContainer#getContentPane
+				' */
 				getContentPane(): Netbeans_v1.0.x.java.awt.Container
+				'/** 
+				' * Returns the operation which occurs when the user initiates a "close" on this dialog.
+				' * @return an integer indicating the window-close operation
+				' * @see #setDefaultCloseOperation
+				' */
 				getDefaultCloseOperation(): JavaPrimitiveTypes.int
+				'/** 
+				' * Returns the  {@code glassPane} object for this dialog.
+				' * @return the {@code glassPane} property
+				' * @see #setGlassPane
+				' * @see RootPaneContainer#getGlassPane
+				' */
 				getGlassPane(): Netbeans_v1.0.x.java.awt.Component
+				'/** 
+				' * {@inheritDoc}
+				' * @since 1.6
+				' */
 				getGraphics(): Netbeans_v1.0.x.java.awt.Graphics
+				'/** 
+				' * Returns the menubar set on this dialog.
+				' * @return the menubar set on this dialog
+				' * @see #setJMenuBar
+				' */
 				getJMenuBar(): JMenuBar
+				'/** 
+				' * Returns the  {@code layeredPane} object for this dialog.
+				' * @return the {@code layeredPane} property
+				' * @see #setLayeredPane
+				' * @see RootPaneContainer#getLayeredPane
+				' */
 				getLayeredPane(): JLayeredPane
+				'/** 
+				' * Returns the  {@code rootPane} object for this dialog.
+				' * @see #setRootPane
+				' * @see RootPaneContainer#getRootPane
+				' */
 				getRootPane(): JRootPane
+				'/** 
+				' * Gets the  {@code transferHandler} property.
+				' * @return the value of the {@code transferHandler} property
+				' * @see TransferHandler
+				' * @see #setTransferHandler
+				' * @since 1.6
+				' */
 				getTransferHandler(): TransferHandler
+				'/** 
+				' * Returns true if newly created  {@code JDialog}s should have their Window decorations provided by the current look and feel. This is only a hint, as certain look and feels may not support this feature.
+				' * @return true if look and feel should provide Window decorations.
+				' * @since 1.4
+				' */
 				{static} isDefaultLookAndFeelDecorated(): JavaPrimitiveTypes.boolean
+				'/** 
+				' * Returns whether calls to  {@code add} and{@code setLayout} are forwarded to the {@code contentPane}.
+				' * @return true if {@code add} and {@code setLayout}are forwarded; false otherwise
+				' * @see #addImpl
+				' * @see #setLayout
+				' * @see #setRootPaneCheckingEnabled
+				' * @see javax.swing.RootPaneContainer
+				' */
 				#isRootPaneCheckingEnabled(): JavaPrimitiveTypes.boolean
+				'/** 
+				' * Returns a string representation of this  {@code JDialog}. This method is intended to be used only for debugging purposes, and the content and format of the returned string may vary between implementations. The returned string may be empty but may not be  {@code null}.
+				' * @return  a string representation of this {@code JDialog}.
+				' */
 				#paramString(): Netbeans_v1.0.x.java.lang.String
+				'/** 
+				' * Handles window events depending on the state of the {@code defaultCloseOperation} property.
+				' * @see #setDefaultCloseOperation
+				' */
 				#processWindowEvent(e : Netbeans_v1.0.x.java.awt.event.WindowEvent)
+				'/** 
+				' * Removes the specified component from the container. If {@code comp} is not the {@code rootPane}, this will forward the call to the  {@code contentPane}. This will do nothing if {@code comp} is not a child of the {@code JDialog} or{@code contentPane}.
+				' * @param comp the component to be removed
+				' * @throws NullPointerException if {@code comp} is null
+				' * @see #add
+				' * @see javax.swing.RootPaneContainer
+				' */
 				remove(comp : Netbeans_v1.0.x.java.awt.Component)
+				'/** 
+				' * Repaints the specified rectangle of this component within {@code time} milliseconds.  Refer to {@code RepaintManager}for details on how the repaint is handled.
+				' * @param time   maximum time in milliseconds before update
+				' * @param x    the <i>x</i> coordinate
+				' * @param y    the <i>y</i> coordinate
+				' * @param width    the width
+				' * @param height   the height
+				' * @see RepaintManager
+				' * @since     1.6
+				' */
 				repaint(time : JavaPrimitiveTypes.long, x : JavaPrimitiveTypes.int, y : JavaPrimitiveTypes.int, width : JavaPrimitiveTypes.int, height : JavaPrimitiveTypes.int)
+				'/** 
+				' * Sets the  {@code contentPane} property.This method is called by the constructor. <p> Swing's painting architecture requires an opaque  {@code JComponent}in the containment hierarchy. This is typically provided by the content pane. If you replace the content pane it is recommended you replace it with an opaque  {@code JComponent}.
+				' * @see JRootPane
+				' * @param contentPane the {@code contentPane} object for this dialog
+				' * @throws java.awt.IllegalComponentStateException (a runtimeexception) if the content pane parameter is  {@code null}
+				' * @see #getContentPane
+				' * @see RootPaneContainer#setContentPane
+				' */
 				setContentPane(contentPane : Netbeans_v1.0.x.java.awt.Container)
+				'/** 
+				' * Sets the operation that will happen by default when the user initiates a "close" on this dialog. You must specify one of the following choices: <br><br> <ul> <li> {@code DO_NOTHING_ON_CLOSE}(defined in  {@code WindowConstants}): Don't do anything; require the program to handle the operation in the  {@code windowClosing}method of a registered  {@code WindowListener} object.<li> {@code HIDE_ON_CLOSE}(defined in  {@code WindowConstants}): Automatically hide the dialog after invoking any registered  {@code WindowListener}objects. <li> {@code DISPOSE_ON_CLOSE}(defined in  {@code WindowConstants}): Automatically hide and dispose the dialog after invoking any registered  {@code WindowListener}objects. </ul> <p> The value is set to  {@code HIDE_ON_CLOSE} by default. Changesto the value of this property cause the firing of a property change event, with property name "defaultCloseOperation". <p> <b>Note</b>: When the last displayable window within the Java virtual machine (VM) is disposed of, the VM may terminate.  See <a href="../../java/awt/doc-files/AWTThreadIssues.html"> AWT Threading Issues</a> for more information.
+				' * @param operation the operation which should be performed when theuser closes the dialog
+				' * @throws IllegalArgumentException if defaultCloseOperation valueisn't one of the above valid values
+				' * @see #addWindowListener
+				' * @see #getDefaultCloseOperation
+				' * @see WindowConstants
+				' */
 				setDefaultCloseOperation(operation : JavaPrimitiveTypes.int)
+				'/** 
+				' * Provides a hint as to whether or not newly created  {@code JDialog}s should have their Window decorations (such as borders, widgets to close the window, title...) provided by the current look and feel. If  {@code defaultLookAndFeelDecorated} is true,the current  {@code LookAndFeel} supports providing windowdecorations, and the current window manager supports undecorated windows, then newly created  {@code JDialog}s will have their Window decorations provided by the current  {@code LookAndFeel}. Otherwise, newly created  {@code JDialog}s will have their Window decorations provided by the current window manager. <p> You can get the same effect on a single JDialog by doing the following: <pre> JDialog dialog = new JDialog(); dialog.setUndecorated(true); dialog.getRootPane().setWindowDecorationStyle(JRootPane.PLAIN_DIALOG); </pre>
+				' * @param defaultLookAndFeelDecorated A hint as to whether or not currentlook and feel should provide window decorations
+				' * @see javax.swing.LookAndFeel#getSupportsWindowDecorations
+				' * @since 1.4
+				' */
 				{static} setDefaultLookAndFeelDecorated(defaultLookAndFeelDecorated : JavaPrimitiveTypes.boolean)
+				'/** 
+				' * Sets the  {@code glassPane} property.This method is called by the constructor.
+				' * @param glassPane the {@code glassPane} object for this dialog
+				' * @see #getGlassPane
+				' * @see RootPaneContainer#setGlassPane
+				' */
 				setGlassPane(glassPane : Netbeans_v1.0.x.java.awt.Component)
+				'/** 
+				' * Sets the menubar for this dialog.
+				' * @param menu the menubar being placed in the dialog
+				' * @see #getJMenuBar
+				' */
 				setJMenuBar(menu : JMenuBar)
+				'/** 
+				' * Sets the  {@code layeredPane} property.This method is called by the constructor.
+				' * @param layeredPane the new {@code layeredPane} property
+				' * @throws java.awt.IllegalComponentStateException (a runtimeexception) if the layered pane parameter is null
+				' * @see #getLayeredPane
+				' * @see RootPaneContainer#setLayeredPane
+				' */
 				setLayeredPane(layeredPane : JLayeredPane)
+				'/** 
+				' * Sets the  {@code LayoutManager}. Overridden to conditionally forward the call to the {@code contentPane}. Refer to  {@link javax.swing.RootPaneContainer} formore information.
+				' * @param manager the {@code LayoutManager}
+				' * @see #setRootPaneCheckingEnabled
+				' * @see javax.swing.RootPaneContainer
+				' */
 				setLayout(manager : Netbeans_v1.0.x.java.awt.LayoutManager)
+				'/** 
+				' * Sets the  {@code rootPane} property.This method is called by the constructor.
+				' * @param root the {@code rootPane} object for this dialog
+				' * @see #getRootPane
+				' */
 				#setRootPane(root : JRootPane)
+				'/** 
+				' * Sets whether calls to  {@code add} and{@code setLayout} are forwarded to the {@code contentPane}.
+				' * @param enabled  true if {@code add} and {@code setLayout}are forwarded, false if they should operate directly on the {@code JDialog}.
+				' * @see #addImpl
+				' * @see #setLayout
+				' * @see #isRootPaneCheckingEnabled
+				' * @see javax.swing.RootPaneContainer
+				' */
 				#setRootPaneCheckingEnabled(enabled : JavaPrimitiveTypes.boolean)
+				'/** 
+				' * Sets the  {@code transferHandler} property, which is a mechanism tosupport transfer of data into this component. Use  {@code null}if the component does not support data transfer operations. <p> If the system property  {@code suppressSwingDropSupport} is {@code false}(the default) and the current drop target on this component is either {@code null} or not a user-set drop target, this method will change thedrop target as follows: If  {@code newHandler} is {@code null} it willclear the drop target. If not  {@code null} it will install a new{@code DropTarget}. <p> Note: When used with  {@code JDialog},  {@code TransferHandler} onlyprovides data import capability, as the data export related methods are currently typed to  {@code JComponent}. <p> Please see <a href="https://docs.oracle.com/javase/tutorial/uiswing/dnd/index.html"> How to Use Drag and Drop and Data Transfer</a>, a section in <em>The Java Tutorial</em>, for more information.
+				' * @param newHandler the new {@code TransferHandler}
+				' * @see TransferHandler
+				' * @see #getTransferHandler
+				' * @see java.awt.Component#setDropTarget
+				' * @since 1.6
+				' */
 				setTransferHandler(newHandler : TransferHandler)
+				'/** 
+				' * Calls  {@code paint(g)}.  This method was overridden to prevent an unnecessary call to clear the background.
+				' * @param g  the {@code Graphics} context in which to paint
+				' */
 				update(g : Netbeans_v1.0.x.java.awt.Graphics)
 			}
 			Netbeans_v1.0.x.java.awt.Dialog <|-- JDialog

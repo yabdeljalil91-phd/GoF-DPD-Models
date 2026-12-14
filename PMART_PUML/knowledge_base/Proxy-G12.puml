@@ -1,0 +1,40 @@
+@startuml
+'Design pattern Proxy
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: subject
+				interface TableDirectory {
+					getTable(id : SynthDocs_v0.9.java.lang.String): SynthDocs_v0.9.java.lang.Object
+					prepare()
+				}
+				'DP role: realSubject
+				class DefaultTableDirectory {
+					<<Create>> DefaultTableDirectory()
+					getTable(id : SynthDocs_v0.9.java.lang.String): SynthDocs_v0.9.java.lang.Object
+					prepare()
+				}
+				'DP role: proxy
+				class ProtectedTableDirectoryProxy {
+					-real: TableDirectory
+					-user: SynthDocs_v0.9.java.lang.String
+					-checkAccess(): JavaPrimitiveTypes.boolean
+					getTable(id : SynthDocs_v0.9.java.lang.String): SynthDocs_v0.9.java.lang.Object
+					prepare()
+				}
+				'DP role: client
+				class TableClient {
+					-service: TableDirectory
+					show()
+				}
+				TableDirectory <|.. DefaultTableDirectory
+				TableDirectory <|.. ProtectedTableDirectoryProxy
+				TableDirectory "real" <-- ProtectedTableDirectoryProxy
+				SynthDocs_v0.9.java.lang.String "user" <-- ProtectedTableDirectoryProxy
+				TableDirectory "service" <-- TableClient
+			}
+		}
+	}
+}
+@enduml

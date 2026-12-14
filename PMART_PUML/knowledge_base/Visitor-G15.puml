@@ -1,0 +1,66 @@
+@startuml
+'Design pattern Visitor
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: visitor
+				interface BranchWalker {
+					visitShelfPart(e : ShelfPart)
+					visitLoanPart(e : LoanPart)
+					visitBookPart(e : BookPart)
+				}
+				'DP role: element
+				interface BranchPart {
+					accept(v : BranchWalker)
+				}
+				'DP role: concreteVisitor
+				class IndexBranchWalker {
+					-result: SynthLibrary_v3.1.java.lang.String
+					visitShelfPart(e : ShelfPart)
+					visitLoanPart(e : LoanPart)
+					visitBookPart(e : BookPart)
+				}
+				'DP role: concreteVisitor
+				class CountBranchWalker {
+					-result: SynthLibrary_v3.1.java.lang.String
+					visitShelfPart(e : ShelfPart)
+					visitLoanPart(e : LoanPart)
+					visitBookPart(e : BookPart)
+				}
+				'DP role: concreteVisitor
+				class ExportBranchWalker {
+					-result: SynthLibrary_v3.1.java.lang.String
+					visitShelfPart(e : ShelfPart)
+					visitLoanPart(e : LoanPart)
+					visitBookPart(e : BookPart)
+				}
+				'DP role: concreteElement
+				class ShelfPart {
+					accept(v : BranchWalker)
+					getMember(): SynthLibrary_v3.1.java.lang.Object
+				}
+				'DP role: concreteElement
+				class LoanPart {
+					accept(v : BranchWalker)
+					getShelf(): SynthLibrary_v3.1.java.lang.Object
+				}
+				'DP role: concreteElement
+				class BookPart {
+					accept(v : BranchWalker)
+					getBook(): SynthLibrary_v3.1.java.lang.Object
+				}
+				BranchWalker <|.. IndexBranchWalker
+				BranchWalker <|.. CountBranchWalker
+				BranchWalker <|.. ExportBranchWalker
+				BranchPart <|.. ShelfPart
+				BranchPart <|.. LoanPart
+				BranchPart <|.. BookPart
+				SynthLibrary_v3.1.java.lang.String "result" <-- IndexBranchWalker
+				SynthLibrary_v3.1.java.lang.String "result" <-- CountBranchWalker
+				SynthLibrary_v3.1.java.lang.String "result" <-- ExportBranchWalker
+			}
+		}
+	}
+}
+@enduml

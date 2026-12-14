@@ -1,0 +1,56 @@
+@startuml
+'Design pattern Visitor
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: visitor
+				interface PresenceVisitor {
+					visitReactionElement(e : ReactionElement)
+					visitPostElement(e : PostElement)
+				}
+				'DP role: element
+				abstract class PresenceElement {
+					accept(v : PresenceVisitor)
+				}
+				'DP role: concreteVisitor
+				class PricePresenceVisitor {
+					-result: SynthChat_v0.7.java.lang.String
+					visitReactionElement(e : ReactionElement)
+					visitPostElement(e : PostElement)
+				}
+				'DP role: concreteVisitor
+				class ExportPresenceVisitor {
+					-result: SynthChat_v0.7.java.lang.String
+					visitReactionElement(e : ReactionElement)
+					visitPostElement(e : PostElement)
+				}
+				'DP role: concreteVisitor
+				class PrintPresenceVisitor {
+					-result: SynthChat_v0.7.java.lang.String
+					visitReactionElement(e : ReactionElement)
+					visitPostElement(e : PostElement)
+				}
+				'DP role: concreteElement
+				class ReactionElement {
+					accept(v : PresenceVisitor)
+					getTopic(): SynthChat_v0.7.java.lang.Object
+				}
+				'DP role: concreteElement
+				class PostElement {
+					accept(v : PresenceVisitor)
+					getPresence(): SynthChat_v0.7.java.lang.Object
+				}
+				PresenceVisitor <|.. PricePresenceVisitor
+				PresenceVisitor <|.. ExportPresenceVisitor
+				PresenceVisitor <|.. PrintPresenceVisitor
+				PresenceElement <|-- ReactionElement
+				PresenceElement <|-- PostElement
+				SynthChat_v0.7.java.lang.String "result" <-- PricePresenceVisitor
+				SynthChat_v0.7.java.lang.String "result" <-- ExportPresenceVisitor
+				SynthChat_v0.7.java.lang.String "result" <-- PrintPresenceVisitor
+			}
+		}
+	}
+}
+@enduml

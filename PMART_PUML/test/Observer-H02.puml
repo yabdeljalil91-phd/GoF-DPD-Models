@@ -1,0 +1,34 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				interface SampleSubscriber {
+					onChange(source : SynthWeather_v0.3.java.lang.Object)
+				}
+				class SampleSubject {
+					-observers: SynthWeather_v0.3.java.util.Vector
+					attach(o : SampleSubscriber)
+					detach(o : SampleSubscriber)
+					#notifyObservers()
+					setSample(v : SynthWeather_v0.3.java.lang.Object)
+				}
+				class SampleLog {
+					onChange(source : SynthWeather_v0.3.java.lang.Object)
+				}
+				class SampleBadge {
+					onChange(source : SynthWeather_v0.3.java.lang.Object)
+					isReady(): JavaPrimitiveTypes.boolean
+				}
+				SampleSubscriber <|.. SampleLog
+				SampleSubscriber <|.. SampleBadge
+				SynthWeather_v0.3.java.util.Vector "observers" <-- SampleSubject
+				SampleLog "sampleLog" <-- RadarLogger
+				ForecastUtil "forecastUtil" <-- SampleSubject
+				StormUtil "stormUtil" <-- SampleSubscriber
+				WindLogger <|-- LegacyWindLogger
+			}
+		}
+	}
+}
+@enduml

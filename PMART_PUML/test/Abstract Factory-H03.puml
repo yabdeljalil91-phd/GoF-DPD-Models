@@ -1,0 +1,89 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				abstract class TellerFactory {
+					createMortgage(): MortgageView
+					createAgency(): AgencyView
+				}
+				interface MortgageView {
+					export()
+					getMortgage(): SynthBank_v3.0.java.lang.Object
+				}
+				interface AgencyView {
+					submit()
+					getAgency(): SynthBank_v3.0.java.lang.Object
+				}
+				class FastTellerFactory {
+					<<Create>> FastTellerFactory()
+					createMortgage(): MortgageView
+					createAgency(): AgencyView
+				}
+				class FastMortgageView {
+					<<Create>> FastMortgageView()
+					apply()
+					getMortgage(): SynthBank_v3.0.java.lang.Object
+					getId(): JavaPrimitiveTypes.long
+				}
+				class FastAgencyView {
+					<<Create>> FastAgencyView()
+					validate()
+					getAgency(): SynthBank_v3.0.java.lang.Object
+					getCardCount(): JavaPrimitiveTypes.int
+				}
+				class DefaultTellerFactory {
+					<<Create>> DefaultTellerFactory()
+					createMortgage(): MortgageView
+					createAgency(): AgencyView
+				}
+				class DefaultMortgageView {
+					<<Create>> DefaultMortgageView()
+					compute()
+					getMortgage(): SynthBank_v3.0.java.lang.Object
+					getId(): JavaPrimitiveTypes.long
+				}
+				class DefaultAgencyView {
+					<<Create>> DefaultAgencyView()
+					render()
+					getAgency(): SynthBank_v3.0.java.lang.Object
+					isDirty(): JavaPrimitiveTypes.boolean
+				}
+				class BasicTellerFactory {
+					<<Create>> BasicTellerFactory()
+					createMortgage(): MortgageView
+					createAgency(): AgencyView
+				}
+				class BasicMortgageView {
+					<<Create>> BasicMortgageView()
+					validate()
+					getMortgage(): SynthBank_v3.0.java.lang.Object
+					getId(): JavaPrimitiveTypes.long
+				}
+				class BasicAgencyView {
+					<<Create>> BasicAgencyView()
+					merge()
+					getAgency(): SynthBank_v3.0.java.lang.Object
+				}
+				class RateScreen {
+					-factory: TellerFactory
+					<<Create>> RateScreen(factory : TellerFactory)
+					build(): MortgageView
+				}
+				TellerFactory <|-- FastTellerFactory
+				MortgageView <|.. FastMortgageView
+				AgencyView <|.. FastAgencyView
+				TellerFactory <|-- DefaultTellerFactory
+				MortgageView <|.. DefaultMortgageView
+				AgencyView <|.. DefaultAgencyView
+				TellerFactory <|-- BasicTellerFactory
+				MortgageView <|.. BasicMortgageView
+				AgencyView <|.. BasicAgencyView
+				TellerFactory "factory" <-- RateScreen
+				RateConfig <|-- SecureRateConfig
+				TransferEvent "transferEvent" <-- RateScreen
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				interface SnippetObserver {
+					snippetChanged(source : SynthIDE_v1.1.java.lang.Object)
+				}
+				abstract class SnippetFeed {
+					-observers: SynthIDE_v1.1.java.util.ArrayList
+					attach(o : SnippetObserver)
+					detach(o : SnippetObserver)
+					#notifyObservers()
+				}
+				class AdvancedSnippetFeed {
+					-state: SynthIDE_v1.1.java.lang.Object
+					setSnippet(v : SynthIDE_v1.1.java.lang.Object)
+				}
+				class SnippetDashboard {
+					snippetChanged(source : SynthIDE_v1.1.java.lang.Object)
+					getId(): JavaPrimitiveTypes.long
+				}
+				class SnippetChart {
+					snippetChanged(source : SynthIDE_v1.1.java.lang.Object)
+					isDirty(): JavaPrimitiveTypes.boolean
+				}
+				SnippetFeed <|-- AdvancedSnippetFeed
+				SnippetObserver <|.. SnippetDashboard
+				SnippetObserver <|.. SnippetChart
+				SynthIDE_v1.1.java.util.ArrayList "observers" <-- SnippetFeed
+				SynthIDE_v1.1.java.lang.Object "state" <-- AdvancedSnippetFeed
+				SymbolListener <|-- NativeSymbolListener
+				AdvancedSnippetFeed "advancedSnippetFeed" <-- BreakpointUtil
+				AdvancedSnippetFeed "advancedSnippetFeed" <-- ProjectPanel
+				WorkspaceConfig <|-- AdvancedWorkspaceConfig
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+'Design pattern Proxy
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: subject
+				interface RouteService {
+					getRoute(id : SynthNet_v1.3.java.lang.String): SynthNet_v1.3.java.lang.Object
+					compute()
+				}
+				'DP role: realSubject
+				class RealRouteService {
+					<<Create>> RealRouteService()
+					getRoute(id : SynthNet_v1.3.java.lang.String): SynthNet_v1.3.java.lang.Object
+					compute()
+				}
+				'DP role: proxy
+				class RemoteRouteServiceProxy {
+					-real: RealRouteService
+					-host: SynthNet_v1.3.java.lang.String
+					-port: JavaPrimitiveTypes.int
+					getRoute(id : SynthNet_v1.3.java.lang.String): SynthNet_v1.3.java.lang.Object
+					compute()
+				}
+				RouteService <|.. RealRouteService
+				RouteService <|.. RemoteRouteServiceProxy
+				RealRouteService "real" <-- RemoteRouteServiceProxy
+				SynthNet_v1.3.java.lang.String "host" <-- RemoteRouteServiceProxy
+				JavaPrimitiveTypes.int "port" <-- RemoteRouteServiceProxy
+			}
+		}
+	}
+}
+@enduml

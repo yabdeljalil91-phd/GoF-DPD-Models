@@ -1,0 +1,35 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				interface FuelCardService {
+					resolveFuelCard(id : SynthFleet_v5.0.java.lang.String): SynthFleet_v5.0.java.lang.Object
+					export()
+				}
+				class ExternalFuelCardSystem {
+					fetchRaw(code : JavaPrimitiveTypes.int): SynthFleet_v5.0.java.lang.String
+					connect(host : SynthFleet_v5.0.java.lang.String)
+				}
+				class BasicFuelCardService {
+					-adaptee: ExternalFuelCardSystem
+					<<Create>> BasicFuelCardService(a : ExternalFuelCardSystem)
+					resolveFuelCard(id : SynthFleet_v5.0.java.lang.String): SynthFleet_v5.0.java.lang.Object
+					export()
+				}
+				class FuelCardController {
+					-target: FuelCardService
+					run()
+				}
+				FuelCardService <|.. BasicFuelCardService
+				ExternalFuelCardSystem "adaptee" <-- BasicFuelCardService
+				FuelCardService "target" <-- FuelCardController
+				VehicleListener <|-- BasicVehicleListener
+				ExternalFuelCardSystem "externalFuelCardSystem" <-- OdometerConfig
+				GarageListener <|-- SecureGarageListener
+				FuelCardController "fuelCardController" <-- DriverPanel
+			}
+		}
+	}
+}
+@enduml

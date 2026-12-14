@@ -1,0 +1,46 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				interface BedBundleWriter {
+					buildBody()
+					buildAttachments()
+					getBedBundle(): BedBundle
+				}
+				class SimpleBedBundleWriter {
+					-buffer: SynthHealth_v2.2.java.lang.String
+					<<Create>> SimpleBedBundleWriter()
+					buildBody()
+					buildAttachments()
+					getBedBundle(): BedBundle
+				}
+				class LegacyBedBundleWriter {
+					-buffer: SynthHealth_v2.2.java.lang.String
+					<<Create>> LegacyBedBundleWriter()
+					buildBody()
+					buildAttachments()
+					getBedBundle(): BedBundle
+				}
+				class BedBundle {
+					-content: SynthHealth_v2.2.java.lang.String
+					<<Create>> BedBundle(content : SynthHealth_v2.2.java.lang.String)
+					getContent(): SynthHealth_v2.2.java.lang.String
+				}
+				class BedBundleDirector {
+					-builder: BedBundleWriter
+					<<Create>> BedBundleDirector(builder : BedBundleWriter)
+					construct(): BedBundle
+				}
+				BedBundleWriter <|.. SimpleBedBundleWriter
+				BedBundleWriter <|.. LegacyBedBundleWriter
+				SynthHealth_v2.2.java.lang.String "buffer" <-- SimpleBedBundleWriter
+				SynthHealth_v2.2.java.lang.String "buffer" <-- LegacyBedBundleWriter
+				SynthHealth_v2.2.java.lang.String "content" <-- BedBundle
+				BedBundleWriter "builder" <-- BedBundleDirector
+				BedBundleDirector "bedBundleDirector" <-- BedUtil
+			}
+		}
+	}
+}
+@enduml

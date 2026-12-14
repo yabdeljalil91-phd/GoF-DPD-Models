@@ -1,0 +1,38 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				interface RegionLoader {
+					getRegion(id : SynthWeather_v0.3.java.lang.String): SynthWeather_v0.3.java.lang.Object
+					validate()
+				}
+				class DefaultRegionLoader {
+					<<Create>> DefaultRegionLoader()
+					getRegion(id : SynthWeather_v0.3.java.lang.String): SynthWeather_v0.3.java.lang.Object
+					validate()
+					isValid(): JavaPrimitiveTypes.boolean
+				}
+				class ProtectedRegionLoaderProxy {
+					-real: DefaultRegionLoader
+					-user: SynthWeather_v0.3.java.lang.String
+					-checkAccess(): JavaPrimitiveTypes.boolean
+					getRegion(id : SynthWeather_v0.3.java.lang.String): SynthWeather_v0.3.java.lang.Object
+					validate()
+				}
+				class RegionViewer {
+					-service: RegionLoader
+					show()
+				}
+				RegionLoader <|.. DefaultRegionLoader
+				RegionLoader <|.. ProtectedRegionLoaderProxy
+				DefaultRegionLoader "real" <-- ProtectedRegionLoaderProxy
+				SynthWeather_v0.3.java.lang.String "user" <-- ProtectedRegionLoaderProxy
+				RegionLoader "service" <-- RegionViewer
+				RegionViewer "regionViewer" <-- HumidityListener
+				RegionHelper <|-- FastRegionHelper
+			}
+		}
+	}
+}
+@enduml

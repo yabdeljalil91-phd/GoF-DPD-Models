@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Strategy
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: context
+				class DatagramCalculator {
+					-strategy: DatagramStrategy
+					<<Create>> DatagramCalculator(s : DatagramStrategy)
+					setStrategy(s : DatagramStrategy)
+					renderDatagram(input : SynthNet_v1.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: strategy
+				abstract class DatagramStrategy {
+					route(input : SynthNet_v1.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class PremiumDatagramStrategy {
+					route(input : SynthNet_v1.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class SecureDatagramStrategy {
+					route(input : SynthNet_v1.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class ManualDatagramStrategy {
+					route(input : SynthNet_v1.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class BasicDatagramStrategy {
+					route(input : SynthNet_v1.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				DatagramStrategy <|-- PremiumDatagramStrategy
+				DatagramStrategy <|-- SecureDatagramStrategy
+				DatagramStrategy <|-- ManualDatagramStrategy
+				DatagramStrategy <|-- BasicDatagramStrategy
+				DatagramStrategy "strategy" <-- DatagramCalculator
+			}
+		}
+	}
+}
+@enduml

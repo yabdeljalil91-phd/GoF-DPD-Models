@@ -1,0 +1,49 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				class PrescriptionConnection {
+					-current: PrescriptionState
+					setState(s : PrescriptionState)
+					start()
+					submit()
+					resume()
+				}
+				interface PrescriptionState {
+					start(ctx : PrescriptionConnection)
+					submit(ctx : PrescriptionConnection)
+					resume(ctx : PrescriptionConnection)
+				}
+				class IdleState {
+					start(ctx : PrescriptionConnection)
+					submit(ctx : PrescriptionConnection)
+					resume(ctx : PrescriptionConnection)
+				}
+				class RejectedState {
+					start(ctx : PrescriptionConnection)
+					submit(ctx : PrescriptionConnection)
+					resume(ctx : PrescriptionConnection)
+				}
+				class PendingState {
+					start(ctx : PrescriptionConnection)
+					submit(ctx : PrescriptionConnection)
+					resume(ctx : PrescriptionConnection)
+				}
+				class PausedState {
+					start(ctx : PrescriptionConnection)
+					submit(ctx : PrescriptionConnection)
+					resume(ctx : PrescriptionConnection)
+				}
+				PrescriptionState <|.. IdleState
+				PrescriptionState <|.. RejectedState
+				PrescriptionState <|.. PendingState
+				PrescriptionState <|.. PausedState
+				PrescriptionState "current" <-- PrescriptionConnection
+				BedPanel <|-- DefaultBedPanel
+				PatientLogger "patientLogger" <-- PendingState
+			}
+		}
+	}
+}
+@enduml

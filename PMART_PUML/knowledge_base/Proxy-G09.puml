@@ -1,0 +1,33 @@
+@startuml
+'Design pattern Proxy
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: subject
+				interface ItineraryImage {
+					getItinerary(id : SynthTravel_v2.4.java.lang.String): SynthTravel_v2.4.java.lang.Object
+					merge()
+				}
+				'DP role: realSubject
+				class RemoteItineraryImage {
+					<<Create>> RemoteItineraryImage()
+					getItinerary(id : SynthTravel_v2.4.java.lang.String): SynthTravel_v2.4.java.lang.Object
+					merge()
+				}
+				'DP role: proxy
+				class LazyItineraryImageHandle {
+					-real: RemoteItineraryImage
+					-loaded: JavaPrimitiveTypes.boolean
+					getItinerary(id : SynthTravel_v2.4.java.lang.String): SynthTravel_v2.4.java.lang.Object
+					merge()
+				}
+				ItineraryImage <|.. RemoteItineraryImage
+				ItineraryImage <|.. LazyItineraryImageHandle
+				RemoteItineraryImage "real" <-- LazyItineraryImageHandle
+				JavaPrimitiveTypes.boolean "loaded" <-- LazyItineraryImageHandle
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+'Design pattern Prototype
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: prototype
+				abstract class AppraisalPrototype {
+					clone(): SynthHR_v4.2.java.lang.Object
+					publish()
+					#appraisalId: JavaPrimitiveTypes.int
+				}
+				'DP role: concretePrototype
+				class CompactAppraisalPrototype {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> CompactAppraisalPrototype(other : CompactAppraisalPrototype)
+					clone(): SynthHR_v4.2.java.lang.Object
+					export()
+				}
+				'DP role: concretePrototype
+				class DefaultAppraisalPrototype {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> DefaultAppraisalPrototype(other : DefaultAppraisalPrototype)
+					clone(): SynthHR_v4.2.java.lang.Object
+					prepare()
+				}
+				'DP role: client
+				class AppraisalSpawner {
+					-prototypes: SynthHR_v4.2.java.util.HashMap
+					register(key : SynthHR_v4.2.java.lang.String, p : AppraisalPrototype)
+					create(key : SynthHR_v4.2.java.lang.String): AppraisalPrototype
+				}
+				SynthHR_v4.2.java.lang.Cloneable <|.. AppraisalPrototype
+				AppraisalPrototype <|-- CompactAppraisalPrototype
+				AppraisalPrototype <|-- DefaultAppraisalPrototype
+				JavaPrimitiveTypes.int "appraisalId" <-- AppraisalPrototype
+				JavaPrimitiveTypes.int "weight" <-- CompactAppraisalPrototype
+				JavaPrimitiveTypes.int "level" <-- DefaultAppraisalPrototype
+				SynthHR_v4.2.java.util.HashMap "prototypes" <-- AppraisalSpawner
+			}
+		}
+	}
+}
+@enduml

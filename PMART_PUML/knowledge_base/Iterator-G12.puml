@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Iterator
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: iterator
+				interface ParagraphIterator {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Paragraph
+					reset()
+				}
+				'DP role: aggregate
+				interface ParagraphSet {
+					createIterator(): ParagraphIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteAggregate
+				class CachedParagraphSet {
+					-items: Paragraph [*]
+					-count: JavaPrimitiveTypes.int
+					createIterator(): ParagraphIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteIterator
+				class CachedParagraphSetIterator {
+					-source: CachedParagraphSet
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Paragraph
+					reset()
+				}
+				ParagraphIterator <|.. CachedParagraphSetIterator
+				ParagraphSet <|.. CachedParagraphSet
+				Paragraph "items 0..*" <-- CachedParagraphSet
+				JavaPrimitiveTypes.int "count" <-- CachedParagraphSet
+				CachedParagraphSet "source" <-- CachedParagraphSetIterator
+				JavaPrimitiveTypes.int "position" <-- CachedParagraphSetIterator
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,54 @@
+@startuml
+'Design pattern Prototype
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: prototype
+				abstract class PagePrototype {
+					clone(): SynthDocs_v0.9.java.lang.Object
+					save()
+					#pageId: JavaPrimitiveTypes.int
+				}
+				'DP role: concretePrototype
+				class SmartPagePrototype {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> SmartPagePrototype(other : SmartPagePrototype)
+					clone(): SynthDocs_v0.9.java.lang.Object
+					resolve()
+				}
+				'DP role: concretePrototype
+				class CachedPagePrototype {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> CachedPagePrototype(other : CachedPagePrototype)
+					clone(): SynthDocs_v0.9.java.lang.Object
+					process()
+				}
+				'DP role: concretePrototype
+				class LocalPagePrototype {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> LocalPagePrototype(other : LocalPagePrototype)
+					clone(): SynthDocs_v0.9.java.lang.Object
+					merge()
+				}
+				'DP role: client
+				class PagePalette {
+					-prototypes: SynthDocs_v0.9.java.util.HashMap
+					register(key : SynthDocs_v0.9.java.lang.String, p : PagePrototype)
+					create(key : SynthDocs_v0.9.java.lang.String): PagePrototype
+				}
+				SynthDocs_v0.9.java.lang.Cloneable <|.. PagePrototype
+				PagePrototype <|-- SmartPagePrototype
+				PagePrototype <|-- CachedPagePrototype
+				PagePrototype <|-- LocalPagePrototype
+				JavaPrimitiveTypes.int "pageId" <-- PagePrototype
+				JavaPrimitiveTypes.int "level" <-- SmartPagePrototype
+				JavaPrimitiveTypes.int "level" <-- CachedPagePrototype
+				JavaPrimitiveTypes.int "color" <-- LocalPagePrototype
+				SynthDocs_v0.9.java.util.HashMap "prototypes" <-- PagePalette
+				PagePrototype "defaultPrototype" <-- PagePalette
+			}
+		}
+	}
+}
+@enduml

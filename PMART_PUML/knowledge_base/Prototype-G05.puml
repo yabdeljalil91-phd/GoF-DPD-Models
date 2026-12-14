@@ -1,0 +1,45 @@
+@startuml
+'Design pattern Prototype
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: prototype
+				abstract class LabelPrototype {
+					clone(): SynthLogistics_v2.0.java.lang.Object
+					submit()
+					#labelId: JavaPrimitiveTypes.int
+				}
+				'DP role: concretePrototype
+				class NativeLabelPrototype {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> NativeLabelPrototype(other : NativeLabelPrototype)
+					clone(): SynthLogistics_v2.0.java.lang.Object
+					sync()
+				}
+				'DP role: concretePrototype
+				class PortableLabelPrototype {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> PortableLabelPrototype(other : PortableLabelPrototype)
+					clone(): SynthLogistics_v2.0.java.lang.Object
+					process()
+				}
+				'DP role: client
+				class LabelCatalog {
+					-prototypes: SynthLogistics_v2.0.java.util.HashMap
+					register(key : SynthLogistics_v2.0.java.lang.String, p : LabelPrototype)
+					create(key : SynthLogistics_v2.0.java.lang.String): LabelPrototype
+				}
+				SynthLogistics_v2.0.java.lang.Cloneable <|.. LabelPrototype
+				LabelPrototype <|-- NativeLabelPrototype
+				LabelPrototype <|-- PortableLabelPrototype
+				JavaPrimitiveTypes.int "labelId" <-- LabelPrototype
+				JavaPrimitiveTypes.int "level" <-- NativeLabelPrototype
+				JavaPrimitiveTypes.int "color" <-- PortableLabelPrototype
+				SynthLogistics_v2.0.java.util.HashMap "prototypes" <-- LabelCatalog
+				LabelPrototype "defaultPrototype" <-- LabelCatalog
+			}
+		}
+	}
+}
+@enduml

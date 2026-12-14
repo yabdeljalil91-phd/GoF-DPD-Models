@@ -1,0 +1,37 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				interface FuelCardService {
+					getFuelCard(id : SynthFleet_v5.0.java.lang.String): SynthFleet_v5.0.java.lang.Object
+					apply()
+				}
+				class DiskFuelCardService {
+					<<Create>> DiskFuelCardService()
+					getFuelCard(id : SynthFleet_v5.0.java.lang.String): SynthFleet_v5.0.java.lang.Object
+					apply()
+					isReady(): JavaPrimitiveTypes.boolean
+				}
+				class ProtectedFuelCardService {
+					-real: DiskFuelCardService
+					-user: SynthFleet_v5.0.java.lang.String
+					-checkAccess(): JavaPrimitiveTypes.boolean
+					getFuelCard(id : SynthFleet_v5.0.java.lang.String): SynthFleet_v5.0.java.lang.Object
+					apply()
+				}
+				class FuelCardClient {
+					-service: FuelCardService
+					show()
+				}
+				FuelCardService <|.. DiskFuelCardService
+				FuelCardService <|.. ProtectedFuelCardService
+				DiskFuelCardService "real" <-- ProtectedFuelCardService
+				SynthFleet_v5.0.java.lang.String "user" <-- ProtectedFuelCardService
+				FuelCardService "service" <-- FuelCardClient
+				DriverDao <|-- WeightedDriverDao
+			}
+		}
+	}
+}
+@enduml

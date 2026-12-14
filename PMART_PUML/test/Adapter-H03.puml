@@ -1,0 +1,34 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				interface ReferralStore {
+					saveReferral(id : SynthHealth_v2.2.java.lang.String): SynthHealth_v2.2.java.lang.Object
+					save()
+				}
+				class ExternalReferralLibrary {
+					invokeRaw(code : JavaPrimitiveTypes.int): SynthHealth_v2.2.java.lang.String
+					connect(host : SynthHealth_v2.2.java.lang.String)
+					isValid(): JavaPrimitiveTypes.boolean
+				}
+				class ExternalReferralLibraryWrapper {
+					-adaptee: ExternalReferralLibrary
+					<<Create>> ExternalReferralLibraryWrapper(a : ExternalReferralLibrary)
+					saveReferral(id : SynthHealth_v2.2.java.lang.String): SynthHealth_v2.2.java.lang.Object
+					save()
+				}
+				class ReferralImporter {
+					-target: ReferralStore
+					run()
+				}
+				ReferralStore <|.. ExternalReferralLibraryWrapper
+				ExternalReferralLibrary "adaptee" <-- ExternalReferralLibraryWrapper
+				ReferralStore "target" <-- ReferralImporter
+				DoctorPanel "doctorPanel" <-- ReferralImporter
+				DoctorLogger <|-- ManualDoctorLogger
+			}
+		}
+	}
+}
+@enduml

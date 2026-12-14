@@ -1,0 +1,42 @@
+@startuml
+'Design pattern Command
+package "SynthShop v1.0" as SynthShop_v1.0 {
+	package com {
+		package synthshop {
+			package store {
+				'DP role: command
+				abstract class CartJob {
+					execute()
+				}
+				'DP role: concreteCommand
+				class MoveCartJob {
+					-receiver: CartRepository
+					<<Create>> MoveCartJob(r : CartRepository)
+					execute()
+				}
+				'DP role: concreteCommand
+				class SplitCartJob {
+					-receiver: CartRepository
+					<<Create>> SplitCartJob(r : CartRepository)
+					execute()
+				}
+				'DP role: receiver
+				class CartRepository {
+					importCart(id : SynthShop_v1.0.java.lang.String)
+					resolve()
+				}
+				'DP role: invoker
+				class CartHistory {
+					-pending: SynthShop_v1.0.java.util.ArrayList
+					run(c : CartJob)
+				}
+				CartJob <|-- MoveCartJob
+				CartJob <|-- SplitCartJob
+				CartRepository "receiver" <-- MoveCartJob
+				CartRepository "receiver" <-- SplitCartJob
+				SynthShop_v1.0.java.util.ArrayList "pending" <-- CartHistory
+			}
+		}
+	}
+}
+@enduml

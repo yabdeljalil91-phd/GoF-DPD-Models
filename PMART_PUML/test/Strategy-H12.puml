@@ -1,0 +1,35 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				class QuestRanker {
+					-strategy: QuestAlgorithm
+					<<Create>> QuestRanker(s : QuestAlgorithm)
+					setAlgorithm(s : QuestAlgorithm)
+					updateQuest(input : SynthGame_v0.5.java.lang.Object): JavaPrimitiveTypes.double
+					-logTrace(msg : SynthGame_v0.5.java.lang.String)
+				}
+				interface QuestAlgorithm {
+					score(input : SynthGame_v0.5.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class SmartQuestAlgorithm {
+					score(input : SynthGame_v0.5.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class ManualQuestAlgorithm {
+					score(input : SynthGame_v0.5.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class PremiumQuestAlgorithm {
+					score(input : SynthGame_v0.5.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				QuestAlgorithm <|.. SmartQuestAlgorithm
+				QuestAlgorithm <|.. ManualQuestAlgorithm
+				QuestAlgorithm <|.. PremiumQuestAlgorithm
+				QuestAlgorithm "strategy" <-- QuestRanker
+				QuestListener <|-- ScheduledQuestListener
+				SpriteListener "spriteListener" <-- SmartQuestAlgorithm
+			}
+		}
+	}
+}
+@enduml

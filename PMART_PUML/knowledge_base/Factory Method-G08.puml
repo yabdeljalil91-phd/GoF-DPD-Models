@@ -1,0 +1,49 @@
+@startuml
+'Design pattern Factory Method
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: creator
+				abstract class DatagramWorkflow {
+					#current: DatagramConnection
+					<<Create>> DatagramWorkflow()
+					#makeDatagramConnection(): DatagramConnection
+					applyDatagram(id : SynthNet_v1.3.java.lang.String)
+					-logEvent(msg : SynthNet_v1.3.java.lang.String)
+				}
+				'DP role: product
+				abstract class DatagramConnection {
+					archive()
+					close()
+				}
+				'DP role: concreteCreator
+				class AdvancedDatagramWorkflow {
+					<<Create>> AdvancedDatagramWorkflow()
+					#makeDatagramConnection(): DatagramConnection
+				}
+				'DP role: concreteProduct
+				class AdvancedDatagramConnection {
+					publish()
+					close()
+				}
+				'DP role: concreteCreator
+				class DefaultDatagramWorkflow {
+					<<Create>> DefaultDatagramWorkflow()
+					#makeDatagramConnection(): DatagramConnection
+				}
+				'DP role: concreteProduct
+				class DefaultDatagramConnection {
+					schedule()
+					close()
+				}
+				DatagramWorkflow <|-- AdvancedDatagramWorkflow
+				DatagramConnection <|-- AdvancedDatagramConnection
+				DatagramWorkflow <|-- DefaultDatagramWorkflow
+				DatagramConnection <|-- DefaultDatagramConnection
+				DatagramConnection "current" <-- DatagramWorkflow
+			}
+		}
+	}
+}
+@enduml

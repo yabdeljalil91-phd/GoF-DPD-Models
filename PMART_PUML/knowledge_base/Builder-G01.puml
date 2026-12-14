@@ -1,0 +1,61 @@
+@startuml
+'Design pattern Builder
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: builder
+				interface ContractBundleBuilder {
+					buildAttachments()
+					buildSignature()
+					getContractBundle(): ContractBundle
+				}
+				'DP role: concreteBuilder
+				class BatchContractBundleBuilder {
+					-buffer: SynthHR_v4.2.java.lang.String
+					<<Create>> BatchContractBundleBuilder()
+					buildAttachments()
+					buildSignature()
+					getContractBundle(): ContractBundle
+				}
+				'DP role: concreteBuilder
+				class LinearContractBundleBuilder {
+					-buffer: SynthHR_v4.2.java.lang.String
+					<<Create>> LinearContractBundleBuilder()
+					buildAttachments()
+					buildSignature()
+					getContractBundle(): ContractBundle
+				}
+				'DP role: concreteBuilder
+				class DailyContractBundleBuilder {
+					-buffer: SynthHR_v4.2.java.lang.String
+					<<Create>> DailyContractBundleBuilder()
+					buildAttachments()
+					buildSignature()
+					getContractBundle(): ContractBundle
+				}
+				'DP role: product
+				class ContractBundle {
+					-content: SynthHR_v4.2.java.lang.String
+					<<Create>> ContractBundle(content : SynthHR_v4.2.java.lang.String)
+					getContent(): SynthHR_v4.2.java.lang.String
+				}
+				'DP role: director
+				class ContractBundleCoordinator {
+					-builder: ContractBundleBuilder
+					<<Create>> ContractBundleCoordinator(builder : ContractBundleBuilder)
+					construct(): ContractBundle
+				}
+				ContractBundleBuilder <|.. BatchContractBundleBuilder
+				ContractBundleBuilder <|.. LinearContractBundleBuilder
+				ContractBundleBuilder <|.. DailyContractBundleBuilder
+				SynthHR_v4.2.java.lang.String "buffer" <-- BatchContractBundleBuilder
+				SynthHR_v4.2.java.lang.String "buffer" <-- LinearContractBundleBuilder
+				SynthHR_v4.2.java.lang.String "buffer" <-- DailyContractBundleBuilder
+				SynthHR_v4.2.java.lang.String "content" <-- ContractBundle
+				ContractBundleBuilder "builder" <-- ContractBundleCoordinator
+			}
+		}
+	}
+}
+@enduml

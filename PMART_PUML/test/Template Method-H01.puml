@@ -1,0 +1,30 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				abstract class SamplerExporter {
+					<<Create>> SamplerExporter()
+					prepareSampler(input : SynthStudio_v1.0.java.lang.Object): JavaPrimitiveTypes.boolean
+					#notify(input : SynthStudio_v1.0.java.lang.Object)
+					#read(input : SynthStudio_v1.0.java.lang.Object)
+					#validate(input : SynthStudio_v1.0.java.lang.Object)
+				}
+				class LegacySamplerExporter {
+					#notify(input : SynthStudio_v1.0.java.lang.Object)
+					getId(): JavaPrimitiveTypes.long
+				}
+				class DailySamplerExporter {
+					#validate(input : SynthStudio_v1.0.java.lang.Object)
+					#notify(input : SynthStudio_v1.0.java.lang.Object)
+					#read(input : SynthStudio_v1.0.java.lang.Object)
+				}
+				SamplerExporter <|-- LegacySamplerExporter
+				SamplerExporter <|-- DailySamplerExporter
+				SamplerListener <|-- LinearSamplerListener
+				StemDao "stemDao" <-- DailySamplerExporter
+			}
+		}
+	}
+}
+@enduml

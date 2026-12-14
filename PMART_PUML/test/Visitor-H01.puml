@@ -1,0 +1,49 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				interface PermitInspector {
+					visitDriverNode(e : DriverNode)
+					visitOdometerNode(e : OdometerNode)
+				}
+				interface PermitNode {
+					accept(v : PermitInspector)
+				}
+				class IndexPermitInspector {
+					-result: SynthFleet_v5.0.java.lang.String
+					visitDriverNode(e : DriverNode)
+					visitOdometerNode(e : OdometerNode)
+				}
+				class ValidatePermitInspector {
+					-result: SynthFleet_v5.0.java.lang.String
+					visitDriverNode(e : DriverNode)
+					visitOdometerNode(e : OdometerNode)
+				}
+				class CountPermitInspector {
+					-result: SynthFleet_v5.0.java.lang.String
+					visitDriverNode(e : DriverNode)
+					visitOdometerNode(e : OdometerNode)
+				}
+				class DriverNode {
+					accept(v : PermitInspector)
+					getDispatch(): SynthFleet_v5.0.java.lang.Object
+				}
+				class OdometerNode {
+					accept(v : PermitInspector)
+					getFuelCard(): SynthFleet_v5.0.java.lang.Object
+				}
+				PermitInspector <|.. IndexPermitInspector
+				PermitInspector <|.. ValidatePermitInspector
+				PermitInspector <|.. CountPermitInspector
+				PermitNode <|.. DriverNode
+				PermitNode <|.. OdometerNode
+				SynthFleet_v5.0.java.lang.String "result" <-- IndexPermitInspector
+				SynthFleet_v5.0.java.lang.String "result" <-- ValidatePermitInspector
+				SynthFleet_v5.0.java.lang.String "result" <-- CountPermitInspector
+				TollUtil <|-- CompactTollUtil
+			}
+		}
+	}
+}
+@enduml

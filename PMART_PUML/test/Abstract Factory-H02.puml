@@ -1,0 +1,116 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				abstract class TakeKit {
+					createInstrument(): InstrumentView
+					createConsole(): ConsoleView
+					createMix(): MixView
+				}
+				interface InstrumentView {
+					archive()
+					getInstrument(): SynthStudio_v1.0.java.lang.Object
+				}
+				interface ConsoleView {
+					load()
+					getConsole(): SynthStudio_v1.0.java.lang.Object
+				}
+				interface MixView {
+					submit()
+					getMix(): SynthStudio_v1.0.java.lang.Object
+				}
+				class BasicTakeKit {
+					<<Create>> BasicTakeKit()
+					createInstrument(): InstrumentView
+					createConsole(): ConsoleView
+					createMix(): MixView
+				}
+				class BasicInstrumentView {
+					<<Create>> BasicInstrumentView()
+					sync()
+					getInstrument(): SynthStudio_v1.0.java.lang.Object
+					isValid(): JavaPrimitiveTypes.boolean
+				}
+				class BasicConsoleView {
+					<<Create>> BasicConsoleView()
+					archive()
+					getConsole(): SynthStudio_v1.0.java.lang.Object
+				}
+				class BasicMixView {
+					<<Create>> BasicMixView()
+					save()
+					getMix(): SynthStudio_v1.0.java.lang.Object
+					setName(name : SynthStudio_v1.0.java.lang.String)
+				}
+				class AsyncTakeKit {
+					<<Create>> AsyncTakeKit()
+					createInstrument(): InstrumentView
+					createConsole(): ConsoleView
+					createMix(): MixView
+				}
+				class AsyncInstrumentView {
+					<<Create>> AsyncInstrumentView()
+					process()
+					getInstrument(): SynthStudio_v1.0.java.lang.Object
+					isValid(): JavaPrimitiveTypes.boolean
+				}
+				class AsyncConsoleView {
+					<<Create>> AsyncConsoleView()
+					render()
+					getConsole(): SynthStudio_v1.0.java.lang.Object
+					isDirty(): JavaPrimitiveTypes.boolean
+				}
+				class AsyncMixView {
+					<<Create>> AsyncMixView()
+					merge()
+					getMix(): SynthStudio_v1.0.java.lang.Object
+				}
+				class PortableTakeKit {
+					<<Create>> PortableTakeKit()
+					createInstrument(): InstrumentView
+					createConsole(): ConsoleView
+					createMix(): MixView
+				}
+				class PortableInstrumentView {
+					<<Create>> PortableInstrumentView()
+					merge()
+					getInstrument(): SynthStudio_v1.0.java.lang.Object
+					-logTrace(msg : SynthStudio_v1.0.java.lang.String)
+				}
+				class PortableConsoleView {
+					<<Create>> PortableConsoleView()
+					check()
+					getConsole(): SynthStudio_v1.0.java.lang.Object
+					setName(name : SynthStudio_v1.0.java.lang.String)
+				}
+				class PortableMixView {
+					<<Create>> PortableMixView()
+					merge()
+					getMix(): SynthStudio_v1.0.java.lang.Object
+					-logEvent(msg : SynthStudio_v1.0.java.lang.String)
+				}
+				class MixController {
+					-factory: TakeKit
+					<<Create>> MixController(factory : TakeKit)
+					build(): InstrumentView
+				}
+				TakeKit <|-- BasicTakeKit
+				InstrumentView <|.. BasicInstrumentView
+				ConsoleView <|.. BasicConsoleView
+				MixView <|.. BasicMixView
+				TakeKit <|-- AsyncTakeKit
+				InstrumentView <|.. AsyncInstrumentView
+				ConsoleView <|.. AsyncConsoleView
+				MixView <|.. AsyncMixView
+				TakeKit <|-- PortableTakeKit
+				InstrumentView <|.. PortableInstrumentView
+				ConsoleView <|.. PortableConsoleView
+				MixView <|.. PortableMixView
+				TakeKit "factory" <-- MixController
+				AsyncConsoleView "asyncConsoleView" <-- TakeConfig
+			}
+		}
+	}
+}
+@enduml

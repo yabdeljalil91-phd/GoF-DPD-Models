@@ -1,0 +1,64 @@
+@startuml
+'Design pattern Command
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: command
+				abstract class TicketAction {
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class MoveTicketAction {
+					-receiver: TicketEngine
+					<<Create>> MoveTicketAction(r : TicketEngine)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class AddTicketAction {
+					-receiver: TicketEngine
+					<<Create>> AddTicketAction(r : TicketEngine)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class SplitTicketAction {
+					-receiver: TicketEngine
+					<<Create>> SplitTicketAction(r : TicketEngine)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class RemoveTicketAction {
+					-receiver: TicketEngine
+					<<Create>> RemoveTicketAction(r : TicketEngine)
+					execute()
+					undo()
+				}
+				'DP role: receiver
+				class TicketEngine {
+					prepareTicket(id : SynthTravel_v2.4.java.lang.String)
+					archive()
+				}
+				'DP role: invoker
+				class TicketQueue {
+					-history: SynthTravel_v2.4.java.util.Stack
+					run(c : TicketAction)
+					undoLast()
+				}
+				TicketAction <|-- MoveTicketAction
+				TicketAction <|-- AddTicketAction
+				TicketAction <|-- SplitTicketAction
+				TicketAction <|-- RemoveTicketAction
+				TicketEngine "receiver" <-- MoveTicketAction
+				TicketEngine "receiver" <-- AddTicketAction
+				TicketEngine "receiver" <-- SplitTicketAction
+				TicketEngine "receiver" <-- RemoveTicketAction
+				SynthTravel_v2.4.java.util.Stack "history" <-- TicketQueue
+			}
+		}
+	}
+}
+@enduml

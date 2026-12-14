@@ -1,0 +1,32 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				abstract class PrescriptionProcessor {
+					<<Create>> PrescriptionProcessor()
+					execute(input : SynthHealth_v2.2.java.lang.Object): JavaPrimitiveTypes.boolean
+					#write(input : SynthHealth_v2.2.java.lang.Object)
+					#validate(input : SynthHealth_v2.2.java.lang.Object)
+					#cleanup(input : SynthHealth_v2.2.java.lang.Object)
+					#prepare(input : SynthHealth_v2.2.java.lang.Object)
+				}
+				class LinearPrescriptionProcessor {
+					#write(input : SynthHealth_v2.2.java.lang.Object)
+					#validate(input : SynthHealth_v2.2.java.lang.Object)
+					#prepare(input : SynthHealth_v2.2.java.lang.Object)
+					#cleanup(input : SynthHealth_v2.2.java.lang.Object)
+					isReady(): JavaPrimitiveTypes.boolean
+				}
+				class SmartPrescriptionProcessor {
+					#cleanup(input : SynthHealth_v2.2.java.lang.Object)
+					isEnabled(): JavaPrimitiveTypes.boolean
+				}
+				PrescriptionProcessor <|-- LinearPrescriptionProcessor
+				PrescriptionProcessor <|-- SmartPrescriptionProcessor
+				PatientDao "patientDao" <-- LinearPrescriptionProcessor
+			}
+		}
+	}
+}
+@enduml

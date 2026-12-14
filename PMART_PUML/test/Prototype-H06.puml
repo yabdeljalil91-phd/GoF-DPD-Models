@@ -1,0 +1,42 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				abstract class GarageShape {
+					clone(): SynthFleet_v5.0.java.lang.Object
+					render()
+					#garageId: JavaPrimitiveTypes.int
+				}
+				class SecureGarageShape {
+					-size: JavaPrimitiveTypes.int
+					<<Create>> SecureGarageShape(other : SecureGarageShape)
+					clone(): SynthFleet_v5.0.java.lang.Object
+					sync()
+				}
+				class LegacyGarageShape {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> LegacyGarageShape(other : LegacyGarageShape)
+					clone(): SynthFleet_v5.0.java.lang.Object
+					update()
+				}
+				class GaragePalette {
+					-prototypes: SynthFleet_v5.0.java.util.HashMap
+					register(key : SynthFleet_v5.0.java.lang.String, p : GarageShape)
+					create(key : SynthFleet_v5.0.java.lang.String): GarageShape
+				}
+				SynthFleet_v5.0.java.lang.Cloneable <|.. GarageShape
+				GarageShape <|-- SecureGarageShape
+				GarageShape <|-- LegacyGarageShape
+				JavaPrimitiveTypes.int "garageId" <-- GarageShape
+				JavaPrimitiveTypes.int "size" <-- SecureGarageShape
+				JavaPrimitiveTypes.int "weight" <-- LegacyGarageShape
+				SynthFleet_v5.0.java.util.HashMap "prototypes" <-- GaragePalette
+				DispatchListener <|-- DefaultDispatchListener
+				FuelCardDao <|-- DefaultFuelCardDao
+				DispatchConfig <|-- NativeDispatchConfig
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+'Design pattern Observer
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: observer
+				interface ContractWatcher {
+					onChange(source : SynthHR_v4.2.java.lang.Object)
+				}
+				'DP role: subject
+				class ContractSubject {
+					-observers: SynthHR_v4.2.java.util.ArrayList
+					attach(o : ContractWatcher)
+					detach(o : ContractWatcher)
+					#notifyObservers()
+					setContract(v : SynthHR_v4.2.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class ContractDashboard {
+					onChange(source : SynthHR_v4.2.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class ContractChart {
+					onChange(source : SynthHR_v4.2.java.lang.Object)
+					setName(name : SynthHR_v4.2.java.lang.String)
+				}
+				ContractWatcher <|.. ContractDashboard
+				ContractWatcher <|.. ContractChart
+				SynthHR_v4.2.java.util.ArrayList "observers" <-- ContractSubject
+			}
+		}
+	}
+}
+@enduml

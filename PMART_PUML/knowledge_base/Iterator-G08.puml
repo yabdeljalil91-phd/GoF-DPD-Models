@@ -1,0 +1,31 @@
+@startuml
+'Design pattern Iterator
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: concreteAggregate
+				class CopyHistory {
+					-entries: SynthLibrary_v3.1.java.lang.Object [*]
+					-size: JavaPrimitiveTypes.int
+					add(e : Copy)
+					elements(): SynthLibrary_v3.1.java.util.Iterator
+				}
+				'DP role: concreteIterator
+				class CopyHistoryWalker {
+					-owner: CopyHistory
+					-index: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): SynthLibrary_v3.1.java.lang.Object
+					remove()
+				}
+				SynthLibrary_v3.1.java.util.Iterator <|.. CopyHistoryWalker
+				SynthLibrary_v3.1.java.lang.Object "entries 0..*" <-- CopyHistory
+				JavaPrimitiveTypes.int "size" <-- CopyHistory
+				CopyHistory "owner" <-- CopyHistoryWalker
+				JavaPrimitiveTypes.int "index" <-- CopyHistoryWalker
+			}
+		}
+	}
+}
+@enduml

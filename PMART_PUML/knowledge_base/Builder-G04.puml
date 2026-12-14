@@ -1,0 +1,69 @@
+@startuml
+'Design pattern Builder
+package "SynthSensor v1.5" as SynthSensor_v1.5 {
+	package iot {
+		package synthsensor {
+			package hub {
+				'DP role: builder
+				interface FirmwarePackageBuilder {
+					buildHeader()
+					buildFooter()
+					buildSignature()
+					buildAttachments()
+					getFirmwarePackage(): FirmwarePackage
+				}
+				'DP role: concreteBuilder
+				class FastFirmwarePackageBuilder {
+					-buffer: SynthSensor_v1.5.java.lang.String
+					<<Create>> FastFirmwarePackageBuilder()
+					buildHeader()
+					buildFooter()
+					buildSignature()
+					buildAttachments()
+					getFirmwarePackage(): FirmwarePackage
+				}
+				'DP role: concreteBuilder
+				class SecureFirmwarePackageBuilder {
+					-buffer: SynthSensor_v1.5.java.lang.String
+					<<Create>> SecureFirmwarePackageBuilder()
+					buildHeader()
+					buildFooter()
+					buildSignature()
+					buildAttachments()
+					getFirmwarePackage(): FirmwarePackage
+				}
+				'DP role: concreteBuilder
+				class LinearFirmwarePackageBuilder {
+					-buffer: SynthSensor_v1.5.java.lang.String
+					<<Create>> LinearFirmwarePackageBuilder()
+					buildHeader()
+					buildFooter()
+					buildSignature()
+					buildAttachments()
+					getFirmwarePackage(): FirmwarePackage
+				}
+				'DP role: product
+				class FirmwarePackage {
+					-content: SynthSensor_v1.5.java.lang.String
+					<<Create>> FirmwarePackage(content : SynthSensor_v1.5.java.lang.String)
+					getContent(): SynthSensor_v1.5.java.lang.String
+				}
+				'DP role: director
+				class FirmwarePackageDirector {
+					-builder: FirmwarePackageBuilder
+					<<Create>> FirmwarePackageDirector(builder : FirmwarePackageBuilder)
+					construct(): FirmwarePackage
+				}
+				FirmwarePackageBuilder <|.. FastFirmwarePackageBuilder
+				FirmwarePackageBuilder <|.. SecureFirmwarePackageBuilder
+				FirmwarePackageBuilder <|.. LinearFirmwarePackageBuilder
+				SynthSensor_v1.5.java.lang.String "buffer" <-- FastFirmwarePackageBuilder
+				SynthSensor_v1.5.java.lang.String "buffer" <-- SecureFirmwarePackageBuilder
+				SynthSensor_v1.5.java.lang.String "buffer" <-- LinearFirmwarePackageBuilder
+				SynthSensor_v1.5.java.lang.String "content" <-- FirmwarePackage
+				FirmwarePackageBuilder "builder" <-- FirmwarePackageDirector
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,41 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				interface PatientIterator {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Patient
+					reset()
+				}
+				interface PatientCollection {
+					createIterator(): PatientIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				class ManualPatientCollection {
+					-items: Patient [*]
+					-count: JavaPrimitiveTypes.int
+					createIterator(): PatientIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				class ManualPatientCollectionIterator {
+					-source: ManualPatientCollection
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Patient
+					reset()
+				}
+				PatientIterator <|.. ManualPatientCollectionIterator
+				PatientCollection <|.. ManualPatientCollection
+				Patient "items 0..*" <-- ManualPatientCollection
+				JavaPrimitiveTypes.int "count" <-- ManualPatientCollection
+				ManualPatientCollection "source" <-- ManualPatientCollectionIterator
+				JavaPrimitiveTypes.int "position" <-- ManualPatientCollectionIterator
+				DiagnosisEvent "diagnosisEvent" <-- ManualPatientCollectionIterator
+				ReferralUtil "referralUtil" <-- ManualPatientCollection
+				ReferralHelper <|-- CachedReferralHelper
+			}
+		}
+	}
+}
+@enduml

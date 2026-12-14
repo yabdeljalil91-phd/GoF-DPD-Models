@@ -1,0 +1,34 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				abstract class LedgerGenerator {
+					<<Create>> LedgerGenerator()
+					computeLedger(input : SynthBank_v3.0.java.lang.Object): JavaPrimitiveTypes.boolean
+					#format(input : SynthBank_v3.0.java.lang.Object)
+					#write(input : SynthBank_v3.0.java.lang.Object)
+					#notify(input : SynthBank_v3.0.java.lang.Object)
+				}
+				class WeightedLedgerGenerator {
+					#format(input : SynthBank_v3.0.java.lang.Object)
+				}
+				class LocalLedgerGenerator {
+					#format(input : SynthBank_v3.0.java.lang.Object)
+					#notify(input : SynthBank_v3.0.java.lang.Object)
+					#write(input : SynthBank_v3.0.java.lang.Object)
+				}
+				class ManualLedgerGenerator {
+					#notify(input : SynthBank_v3.0.java.lang.Object)
+				}
+				LedgerGenerator <|-- WeightedLedgerGenerator
+				LedgerGenerator <|-- LocalLedgerGenerator
+				LedgerGenerator <|-- ManualLedgerGenerator
+				TransferEvent "transferEvent" <-- WeightedLedgerGenerator
+				MortgageConfig "mortgageConfig" <-- LocalLedgerGenerator
+				ManualLedgerGenerator "manualLedgerGenerator" <-- MortgagePanel
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+'Design pattern Observer
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: observer
+				interface DocumentWatcher {
+					onChange(source : SynthDocs_v0.9.java.lang.Object)
+				}
+				'DP role: subject
+				class DocumentSubject {
+					-observers: SynthDocs_v0.9.java.util.ArrayList
+					attach(o : DocumentWatcher)
+					detach(o : DocumentWatcher)
+					#notifyObservers()
+					setDocument(v : SynthDocs_v0.9.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class DocumentCounter {
+					onChange(source : SynthDocs_v0.9.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class DocumentExporter {
+					onChange(source : SynthDocs_v0.9.java.lang.Object)
+					-logError(msg : SynthDocs_v0.9.java.lang.String)
+				}
+				'DP role: concreteObserver
+				class DocumentDashboard {
+					onChange(source : SynthDocs_v0.9.java.lang.Object)
+				}
+				DocumentWatcher <|.. DocumentCounter
+				DocumentWatcher <|.. DocumentExporter
+				DocumentWatcher <|.. DocumentDashboard
+				SynthDocs_v0.9.java.util.ArrayList "observers" <-- DocumentSubject
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,133 @@
+@startuml
+'Design pattern Abstract Factory
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: abstractFactory
+				interface OutlineFactory {
+					createRevision(): RevisionView
+					createTable(): TableView
+					createPage(): PageView
+				}
+				'DP role: abstractProduct
+				interface RevisionView {
+					submit()
+					getRevision(): SynthDocs_v0.9.java.lang.Object
+				}
+				'DP role: abstractProduct
+				interface TableView {
+					update()
+					getTable(): SynthDocs_v0.9.java.lang.Object
+				}
+				'DP role: abstractProduct
+				interface PageView {
+					compute()
+					getPage(): SynthDocs_v0.9.java.lang.Object
+				}
+				'DP role: concreteFactory
+				class LegacyOutlineFactory {
+					<<Create>> LegacyOutlineFactory()
+					createRevision(): RevisionView
+					createTable(): TableView
+					createPage(): PageView
+				}
+				'DP role: product
+				class LegacyRevisionView {
+					<<Create>> LegacyRevisionView()
+					apply()
+					getRevision(): SynthDocs_v0.9.java.lang.Object
+					-logEvent(msg : SynthDocs_v0.9.java.lang.String)
+				}
+				'DP role: product
+				class LegacyTableView {
+					<<Create>> LegacyTableView()
+					load()
+					getTable(): SynthDocs_v0.9.java.lang.Object
+				}
+				'DP role: product
+				class LegacyPageView {
+					<<Create>> LegacyPageView()
+					merge()
+					getPage(): SynthDocs_v0.9.java.lang.Object
+					setName(name : SynthDocs_v0.9.java.lang.String)
+				}
+				'DP role: concreteFactory
+				class SecureOutlineFactory {
+					<<Create>> SecureOutlineFactory()
+					createRevision(): RevisionView
+					createTable(): TableView
+					createPage(): PageView
+				}
+				'DP role: product
+				class SecureRevisionView {
+					<<Create>> SecureRevisionView()
+					validate()
+					getRevision(): SynthDocs_v0.9.java.lang.Object
+				}
+				'DP role: product
+				class SecureTableView {
+					<<Create>> SecureTableView()
+					merge()
+					getTable(): SynthDocs_v0.9.java.lang.Object
+					getGlyphCount(): JavaPrimitiveTypes.int
+				}
+				'DP role: product
+				class SecurePageView {
+					<<Create>> SecurePageView()
+					prepare()
+					getPage(): SynthDocs_v0.9.java.lang.Object
+					isReady(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: concreteFactory
+				class SimpleOutlineFactory {
+					<<Create>> SimpleOutlineFactory()
+					createRevision(): RevisionView
+					createTable(): TableView
+					createPage(): PageView
+				}
+				'DP role: product
+				class SimpleRevisionView {
+					<<Create>> SimpleRevisionView()
+					resolve()
+					getRevision(): SynthDocs_v0.9.java.lang.Object
+					toString(): SynthDocs_v0.9.java.lang.String
+				}
+				'DP role: product
+				class SimpleTableView {
+					<<Create>> SimpleTableView()
+					load()
+					getTable(): SynthDocs_v0.9.java.lang.Object
+					-logTrace(msg : SynthDocs_v0.9.java.lang.String)
+				}
+				'DP role: product
+				class SimplePageView {
+					<<Create>> SimplePageView()
+					prepare()
+					getPage(): SynthDocs_v0.9.java.lang.Object
+					setName(name : SynthDocs_v0.9.java.lang.String)
+				}
+				'DP role: client
+				class DocumentPanel {
+					-factory: OutlineFactory
+					<<Create>> DocumentPanel(factory : OutlineFactory)
+					build(): RevisionView
+				}
+				OutlineFactory <|.. LegacyOutlineFactory
+				RevisionView <|.. LegacyRevisionView
+				TableView <|.. LegacyTableView
+				PageView <|.. LegacyPageView
+				OutlineFactory <|.. SecureOutlineFactory
+				RevisionView <|.. SecureRevisionView
+				TableView <|.. SecureTableView
+				PageView <|.. SecurePageView
+				OutlineFactory <|.. SimpleOutlineFactory
+				RevisionView <|.. SimpleRevisionView
+				TableView <|.. SimpleTableView
+				PageView <|.. SimplePageView
+				OutlineFactory "factory" <-- DocumentPanel
+			}
+		}
+	}
+}
+@enduml

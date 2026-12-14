@@ -1,0 +1,40 @@
+@startuml
+'Design pattern Proxy
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: subject
+				interface BookService {
+					getBook(id : SynthLibrary_v3.1.java.lang.String): SynthLibrary_v3.1.java.lang.Object
+					refresh()
+				}
+				'DP role: realSubject
+				class RealBookService {
+					<<Create>> RealBookService()
+					getBook(id : SynthLibrary_v3.1.java.lang.String): SynthLibrary_v3.1.java.lang.Object
+					refresh()
+					getId(): JavaPrimitiveTypes.long
+				}
+				'DP role: proxy
+				class LazyBookServiceProxy {
+					-real: BookService
+					-loaded: JavaPrimitiveTypes.boolean
+					getBook(id : SynthLibrary_v3.1.java.lang.String): SynthLibrary_v3.1.java.lang.Object
+					refresh()
+				}
+				'DP role: client
+				class BookViewer {
+					-service: BookService
+					show()
+				}
+				BookService <|.. RealBookService
+				BookService <|.. LazyBookServiceProxy
+				BookService "real" <-- LazyBookServiceProxy
+				JavaPrimitiveTypes.boolean "loaded" <-- LazyBookServiceProxy
+				BookService "service" <-- BookViewer
+			}
+		}
+	}
+}
+@enduml

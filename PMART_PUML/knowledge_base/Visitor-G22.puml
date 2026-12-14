@@ -1,0 +1,66 @@
+@startuml
+'Design pattern Visitor
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: visitor
+				interface WarehouseVisitor {
+					visitParcelPart(e : ParcelPart)
+					visitDockPart(e : DockPart)
+					visitTruckPart(e : TruckPart)
+					visitDeliveryPart(e : DeliveryPart)
+				}
+				'DP role: element
+				interface WarehousePart {
+					accept(v : WarehouseVisitor)
+				}
+				'DP role: concreteVisitor
+				class PrintWarehouseVisitor {
+					-result: SynthLogistics_v2.0.java.lang.String
+					visitParcelPart(e : ParcelPart)
+					visitDockPart(e : DockPart)
+					visitTruckPart(e : TruckPart)
+					visitDeliveryPart(e : DeliveryPart)
+				}
+				'DP role: concreteVisitor
+				class CountWarehouseVisitor {
+					-result: SynthLogistics_v2.0.java.lang.String
+					visitParcelPart(e : ParcelPart)
+					visitDockPart(e : DockPart)
+					visitTruckPart(e : TruckPart)
+					visitDeliveryPart(e : DeliveryPart)
+				}
+				'DP role: concreteElement
+				class ParcelPart {
+					accept(v : WarehouseVisitor)
+					getCarrier(): SynthLogistics_v2.0.java.lang.Object
+				}
+				'DP role: concreteElement
+				class DockPart {
+					accept(v : WarehouseVisitor)
+					getPallet(): SynthLogistics_v2.0.java.lang.Object
+				}
+				'DP role: concreteElement
+				class TruckPart {
+					accept(v : WarehouseVisitor)
+					getCarrier(): SynthLogistics_v2.0.java.lang.Object
+				}
+				'DP role: concreteElement
+				class DeliveryPart {
+					accept(v : WarehouseVisitor)
+					getManifest(): SynthLogistics_v2.0.java.lang.Object
+				}
+				WarehouseVisitor <|.. PrintWarehouseVisitor
+				WarehouseVisitor <|.. CountWarehouseVisitor
+				WarehousePart <|.. ParcelPart
+				WarehousePart <|.. DockPart
+				WarehousePart <|.. TruckPart
+				WarehousePart <|.. DeliveryPart
+				SynthLogistics_v2.0.java.lang.String "result" <-- PrintWarehouseVisitor
+				SynthLogistics_v2.0.java.lang.String "result" <-- CountWarehouseVisitor
+			}
+		}
+	}
+}
+@enduml

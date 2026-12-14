@@ -1,0 +1,51 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				abstract class InventoryAction {
+					execute()
+				}
+				class SplitInventoryAction {
+					-receiver: InventoryEngine
+					<<Create>> SplitInventoryAction(r : InventoryEngine)
+					execute()
+				}
+				class RenameInventoryAction {
+					-receiver: InventoryEngine
+					<<Create>> RenameInventoryAction(r : InventoryEngine)
+					execute()
+				}
+				class ClearInventoryAction {
+					-receiver: InventoryEngine
+					<<Create>> ClearInventoryAction(r : InventoryEngine)
+					execute()
+				}
+				class AddInventoryAction {
+					-receiver: InventoryEngine
+					<<Create>> AddInventoryAction(r : InventoryEngine)
+					execute()
+				}
+				class InventoryEngine {
+					syncInventory(id : SynthGame_v0.5.java.lang.String)
+					process()
+				}
+				class InventoryHistory {
+					-pending: SynthGame_v0.5.java.util.ArrayList
+					run(c : InventoryAction)
+				}
+				InventoryAction <|-- SplitInventoryAction
+				InventoryAction <|-- RenameInventoryAction
+				InventoryAction <|-- ClearInventoryAction
+				InventoryAction <|-- AddInventoryAction
+				InventoryEngine "receiver" <-- SplitInventoryAction
+				InventoryEngine "receiver" <-- RenameInventoryAction
+				InventoryEngine "receiver" <-- ClearInventoryAction
+				InventoryEngine "receiver" <-- AddInventoryAction
+				SynthGame_v0.5.java.util.ArrayList "pending" <-- InventoryHistory
+				EnemyConfig <|-- SmartEnemyConfig
+			}
+		}
+	}
+}
+@enduml

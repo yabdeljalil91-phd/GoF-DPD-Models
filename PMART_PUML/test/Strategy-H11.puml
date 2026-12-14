@@ -1,0 +1,36 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				class AccountPlanner {
+					-strategy: AccountStrategy
+					<<Create>> AccountPlanner(s : AccountStrategy)
+					setStrategy(s : AccountStrategy)
+					computeAccount(input : SynthBank_v3.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				interface AccountStrategy {
+					compute(input : SynthBank_v3.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class ManualAccountStrategy {
+					compute(input : SynthBank_v3.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class PremiumAccountStrategy {
+					compute(input : SynthBank_v3.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class PortableAccountStrategy {
+					compute(input : SynthBank_v3.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				AccountStrategy <|.. ManualAccountStrategy
+				AccountStrategy <|.. PremiumAccountStrategy
+				AccountStrategy <|.. PortableAccountStrategy
+				AccountStrategy "strategy" <-- AccountPlanner
+				AccountPanel "accountPanel" <-- PortableAccountStrategy
+				TellerEvent <|-- LegacyTellerEvent
+				StatementPanel "statementPanel" <-- AccountPlanner
+				MortgageManager "INSTANCE" <-- MortgageManager
+			}
+		}
+	}
+}
+@enduml

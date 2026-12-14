@@ -1,0 +1,61 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				interface TakeVisitor {
+					visitBusElement(e : BusElement)
+					visitSamplerElement(e : SamplerElement)
+					visitEffectElement(e : EffectElement)
+				}
+				interface TakeElement {
+					accept(v : TakeVisitor)
+				}
+				class PriceTakeVisitor {
+					-result: SynthStudio_v1.0.java.lang.String
+					visitBusElement(e : BusElement)
+					visitSamplerElement(e : SamplerElement)
+					visitEffectElement(e : EffectElement)
+				}
+				class CountTakeVisitor {
+					-result: SynthStudio_v1.0.java.lang.String
+					visitBusElement(e : BusElement)
+					visitSamplerElement(e : SamplerElement)
+					visitEffectElement(e : EffectElement)
+				}
+				class IndexTakeVisitor {
+					-result: SynthStudio_v1.0.java.lang.String
+					visitBusElement(e : BusElement)
+					visitSamplerElement(e : SamplerElement)
+					visitEffectElement(e : EffectElement)
+				}
+				class BusElement {
+					accept(v : TakeVisitor)
+					getInstrument(): SynthStudio_v1.0.java.lang.Object
+				}
+				class SamplerElement {
+					accept(v : TakeVisitor)
+					getConsole(): SynthStudio_v1.0.java.lang.Object
+				}
+				class EffectElement {
+					accept(v : TakeVisitor)
+					getEffect(): SynthStudio_v1.0.java.lang.Object
+				}
+				TakeVisitor <|.. PriceTakeVisitor
+				TakeVisitor <|.. CountTakeVisitor
+				TakeVisitor <|.. IndexTakeVisitor
+				TakeElement <|.. BusElement
+				TakeElement <|.. SamplerElement
+				TakeElement <|.. EffectElement
+				SynthStudio_v1.0.java.lang.String "result" <-- PriceTakeVisitor
+				SynthStudio_v1.0.java.lang.String "result" <-- CountTakeVisitor
+				SynthStudio_v1.0.java.lang.String "result" <-- IndexTakeVisitor
+				ConsoleEvent <|-- ScheduledConsoleEvent
+				LoopDao <|-- DailyLoopDao
+				SamplerUtil <|-- WeightedSamplerUtil
+				InstrumentManager "INSTANCE" <-- InstrumentManager
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,52 @@
+@startuml
+'Design pattern Prototype
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: prototype
+				interface BookPrototype {
+					clone(): SynthLibrary_v3.1.java.lang.Object
+					sync()
+				}
+				'DP role: concretePrototype
+				class BasicBookPrototype {
+					-size: JavaPrimitiveTypes.int
+					<<Create>> BasicBookPrototype(other : BasicBookPrototype)
+					clone(): SynthLibrary_v3.1.java.lang.Object
+					schedule()
+				}
+				'DP role: concretePrototype
+				class FastBookPrototype {
+					-size: JavaPrimitiveTypes.int
+					<<Create>> FastBookPrototype(other : FastBookPrototype)
+					clone(): SynthLibrary_v3.1.java.lang.Object
+					check()
+				}
+				'DP role: concretePrototype
+				class AdvancedBookPrototype {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> AdvancedBookPrototype(other : AdvancedBookPrototype)
+					clone(): SynthLibrary_v3.1.java.lang.Object
+					load()
+				}
+				'DP role: client
+				class BookRegistry {
+					-prototypes: SynthLibrary_v3.1.java.util.HashMap
+					register(key : SynthLibrary_v3.1.java.lang.String, p : BookPrototype)
+					create(key : SynthLibrary_v3.1.java.lang.String): BookPrototype
+				}
+				SynthLibrary_v3.1.java.lang.Cloneable <|-- BookPrototype
+				BookPrototype <|.. BasicBookPrototype
+				BookPrototype <|.. FastBookPrototype
+				BookPrototype <|.. AdvancedBookPrototype
+				JavaPrimitiveTypes.int "size" <-- BasicBookPrototype
+				JavaPrimitiveTypes.int "size" <-- FastBookPrototype
+				JavaPrimitiveTypes.int "color" <-- AdvancedBookPrototype
+				SynthLibrary_v3.1.java.util.HashMap "prototypes" <-- BookRegistry
+				BookPrototype "defaultPrototype" <-- BookRegistry
+			}
+		}
+	}
+}
+@enduml

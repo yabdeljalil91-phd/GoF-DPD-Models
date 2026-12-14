@@ -1,0 +1,33 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				interface SemesterLoader {
+					getSemester(id : SynthSchool_v1.8.java.lang.String): SynthSchool_v1.8.java.lang.Object
+					prepare()
+				}
+				class DefaultSemesterLoader {
+					<<Create>> DefaultSemesterLoader()
+					getSemester(id : SynthSchool_v1.8.java.lang.String): SynthSchool_v1.8.java.lang.Object
+					prepare()
+					-logEvent(msg : SynthSchool_v1.8.java.lang.String)
+				}
+				class ProtectedSemesterLoaderProxy {
+					-real: DefaultSemesterLoader
+					-user: SynthSchool_v1.8.java.lang.String
+					-checkAccess(): JavaPrimitiveTypes.boolean
+					getSemester(id : SynthSchool_v1.8.java.lang.String): SynthSchool_v1.8.java.lang.Object
+					prepare()
+				}
+				SemesterLoader <|.. DefaultSemesterLoader
+				SemesterLoader <|.. ProtectedSemesterLoaderProxy
+				DefaultSemesterLoader "real" <-- ProtectedSemesterLoaderProxy
+				SynthSchool_v1.8.java.lang.String "user" <-- ProtectedSemesterLoaderProxy
+				TranscriptHelper "transcriptHelper" <-- DefaultSemesterLoader
+				SemesterLoader "semesterLoader" <-- ClassroomDao
+			}
+		}
+	}
+}
+@enduml

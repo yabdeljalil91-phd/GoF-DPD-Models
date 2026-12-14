@@ -1,0 +1,42 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				interface VaccineComponent {
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthHealth_v2.2.java.lang.String
+				}
+				class ChartItem {
+					-value: JavaPrimitiveTypes.int
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthHealth_v2.2.java.lang.String
+				}
+				class Diagnosis {
+					-value: JavaPrimitiveTypes.int
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthHealth_v2.2.java.lang.String
+				}
+				class VaccineContainer {
+					-children: SynthHealth_v2.2.java.util.ArrayList
+					add(c : VaccineComponent)
+					remove(c : VaccineComponent)
+					getChild(i : JavaPrimitiveTypes.int): VaccineComponent
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthHealth_v2.2.java.lang.String
+				}
+				VaccineComponent <|.. ChartItem
+				VaccineComponent <|.. Diagnosis
+				VaccineComponent <|.. VaccineContainer
+				JavaPrimitiveTypes.int "value" <-- ChartItem
+				JavaPrimitiveTypes.int "value" <-- Diagnosis
+				SynthHealth_v2.2.java.util.ArrayList "children" <-- VaccineContainer
+				ChartItem "chartItem" <-- DoctorUtil
+				Diagnosis "diagnosis" <-- WardPanel
+				VaccineComponent "vaccineComponent" <-- ChartPanel
+				PatientManager "INSTANCE" <-- PatientManager
+			}
+		}
+	}
+}
+@enduml

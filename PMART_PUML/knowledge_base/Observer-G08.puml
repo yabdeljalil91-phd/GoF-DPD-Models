@@ -1,0 +1,40 @@
+@startuml
+'Design pattern Observer
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: observer
+				interface PalletSubscriber {
+					notify(source : SynthLogistics_v2.0.java.lang.Object)
+				}
+				'DP role: subject
+				abstract class PalletMonitor {
+					-observers: SynthLogistics_v2.0.java.util.Vector
+					attach(o : PalletSubscriber)
+					detach(o : PalletSubscriber)
+					#notifyObservers()
+				}
+				'DP role: concreteSubject
+				class BasicPalletMonitor {
+					-state: SynthLogistics_v2.0.java.lang.Object
+					setPallet(v : SynthLogistics_v2.0.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class PalletMailer {
+					notify(source : SynthLogistics_v2.0.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class PalletCounter {
+					notify(source : SynthLogistics_v2.0.java.lang.Object)
+				}
+				PalletMonitor <|-- BasicPalletMonitor
+				PalletSubscriber <|.. PalletMailer
+				PalletSubscriber <|.. PalletCounter
+				SynthLogistics_v2.0.java.util.Vector "observers" <-- PalletMonitor
+				SynthLogistics_v2.0.java.lang.Object "state" <-- BasicPalletMonitor
+			}
+		}
+	}
+}
+@enduml

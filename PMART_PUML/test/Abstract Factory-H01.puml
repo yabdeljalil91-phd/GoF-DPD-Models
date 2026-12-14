@@ -1,0 +1,70 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				abstract class PermitKit {
+					createToll(): TollView
+					createFuelCard(): FuelCardView
+				}
+				interface TollView {
+					archive()
+					getToll(): SynthFleet_v5.0.java.lang.Object
+				}
+				interface FuelCardView {
+					merge()
+					getFuelCard(): SynthFleet_v5.0.java.lang.Object
+				}
+				class CompactPermitKit {
+					<<Create>> CompactPermitKit()
+					createToll(): TollView
+					createFuelCard(): FuelCardView
+				}
+				class CompactTollView {
+					<<Create>> CompactTollView()
+					prepare()
+					getToll(): SynthFleet_v5.0.java.lang.Object
+					setName(name : SynthFleet_v5.0.java.lang.String)
+				}
+				class CompactFuelCardView {
+					<<Create>> CompactFuelCardView()
+					save()
+					getFuelCard(): SynthFleet_v5.0.java.lang.Object
+					getId(): JavaPrimitiveTypes.long
+				}
+				class FastPermitKit {
+					<<Create>> FastPermitKit()
+					createToll(): TollView
+					createFuelCard(): FuelCardView
+				}
+				class FastTollView {
+					<<Create>> FastTollView()
+					export()
+					getToll(): SynthFleet_v5.0.java.lang.Object
+					getDriverCount(): JavaPrimitiveTypes.int
+				}
+				class FastFuelCardView {
+					<<Create>> FastFuelCardView()
+					submit()
+					getFuelCard(): SynthFleet_v5.0.java.lang.Object
+					setName(name : SynthFleet_v5.0.java.lang.String)
+				}
+				class OdometerService {
+					-factory: PermitKit
+					<<Create>> OdometerService(factory : PermitKit)
+					build(): TollView
+				}
+				PermitKit <|-- CompactPermitKit
+				TollView <|.. CompactTollView
+				FuelCardView <|.. CompactFuelCardView
+				PermitKit <|-- FastPermitKit
+				TollView <|.. FastTollView
+				FuelCardView <|.. FastFuelCardView
+				PermitKit "factory" <-- OdometerService
+				VehicleUtil "vehicleUtil" <-- FastPermitKit
+				DriverHelper <|-- CompactDriverHelper
+			}
+		}
+	}
+}
+@enduml

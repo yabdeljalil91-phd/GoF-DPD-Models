@@ -1,0 +1,61 @@
+@startuml
+'Design pattern Factory Method
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: creator
+				abstract class BookTool {
+					#current: BookHandler
+					<<Create>> BookTool()
+					#createBookHandler(): BookHandler
+					renderBook(id : SynthLibrary_v3.1.java.lang.String)
+				}
+				'DP role: product
+				abstract class BookHandler {
+					export()
+					close()
+				}
+				'DP role: concreteCreator
+				class ManualBookTool {
+					<<Create>> ManualBookTool()
+					#createBookHandler(): BookHandler
+				}
+				'DP role: concreteProduct
+				class ManualBookHandler {
+					refresh()
+					close()
+				}
+				'DP role: concreteCreator
+				class NativeBookTool {
+					<<Create>> NativeBookTool()
+					#createBookHandler(): BookHandler
+				}
+				'DP role: concreteProduct
+				class NativeBookHandler {
+					process()
+					close()
+				}
+				'DP role: concreteCreator
+				class PremiumBookTool {
+					<<Create>> PremiumBookTool()
+					#createBookHandler(): BookHandler
+				}
+				'DP role: concreteProduct
+				class PremiumBookHandler {
+					save()
+					close()
+					getId(): JavaPrimitiveTypes.long
+				}
+				BookTool <|-- ManualBookTool
+				BookHandler <|-- ManualBookHandler
+				BookTool <|-- NativeBookTool
+				BookHandler <|-- NativeBookHandler
+				BookTool <|-- PremiumBookTool
+				BookHandler <|-- PremiumBookHandler
+				BookHandler "current" <-- BookTool
+			}
+		}
+	}
+}
+@enduml

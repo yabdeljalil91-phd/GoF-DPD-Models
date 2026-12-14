@@ -1,0 +1,57 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				abstract class BufferApplication {
+					#current: BufferHandler
+					<<Create>> BufferApplication()
+					#makeBufferHandler(): BufferHandler
+					updateBuffer(id : SynthIDE_v1.1.java.lang.String)
+					-logEvent(msg : SynthIDE_v1.1.java.lang.String)
+				}
+				interface BufferHandler {
+					save()
+					close()
+				}
+				class PremiumBufferApplication {
+					<<Create>> PremiumBufferApplication()
+					#makeBufferHandler(): BufferHandler
+				}
+				class PremiumBufferHandler {
+					refresh()
+					close()
+					-logTrace(msg : SynthIDE_v1.1.java.lang.String)
+				}
+				class AsyncBufferApplication {
+					<<Create>> AsyncBufferApplication()
+					#makeBufferHandler(): BufferHandler
+				}
+				class AsyncBufferHandler {
+					save()
+					close()
+				}
+				class NativeBufferApplication {
+					<<Create>> NativeBufferApplication()
+					#makeBufferHandler(): BufferHandler
+				}
+				class NativeBufferHandler {
+					schedule()
+					close()
+				}
+				BufferApplication <|-- PremiumBufferApplication
+				BufferHandler <|.. PremiumBufferHandler
+				BufferApplication <|-- AsyncBufferApplication
+				BufferHandler <|.. AsyncBufferHandler
+				BufferApplication <|-- NativeBufferApplication
+				BufferHandler <|.. NativeBufferHandler
+				BufferHandler "current" <-- BufferApplication
+				PluginPanel <|-- AsyncPluginPanel
+				ProjectHelper "projectHelper" <-- PremiumBufferApplication
+				RefactoringEvent "refactoringEvent" <-- BufferHandler
+				AsyncBufferApplication "asyncBufferApplication" <-- BuildListener
+			}
+		}
+	}
+}
+@enduml

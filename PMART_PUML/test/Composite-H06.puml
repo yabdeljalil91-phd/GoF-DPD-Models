@@ -1,0 +1,40 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				abstract class AgencyComponent {
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthBank_v3.0.java.lang.String
+				}
+				class RateLeaf {
+					-value: JavaPrimitiveTypes.int
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthBank_v3.0.java.lang.String
+				}
+				class Teller {
+					-value: JavaPrimitiveTypes.int
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthBank_v3.0.java.lang.String
+				}
+				class AgencyComposite {
+					-children: SynthBank_v3.0.java.util.ArrayList
+					add(c : AgencyComponent)
+					remove(c : AgencyComponent)
+					getChild(i : JavaPrimitiveTypes.int): AgencyComponent
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthBank_v3.0.java.lang.String
+				}
+				AgencyComponent <|-- RateLeaf
+				AgencyComponent <|-- Teller
+				AgencyComponent <|-- AgencyComposite
+				JavaPrimitiveTypes.int "value" <-- RateLeaf
+				JavaPrimitiveTypes.int "value" <-- Teller
+				SynthBank_v3.0.java.util.ArrayList "children" <-- AgencyComposite
+				AgencyComponent "agencyComponent" <-- StatementHelper
+				TransferRegistry "INSTANCE" <-- TransferRegistry
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				interface EnemyObserver {
+					enemyChanged(source : SynthGame_v0.5.java.lang.Object)
+				}
+				class EnemyMonitor {
+					-observers: SynthGame_v0.5.java.util.Vector
+					attach(o : EnemyObserver)
+					detach(o : EnemyObserver)
+					#notifyObservers()
+					setEnemy(v : SynthGame_v0.5.java.lang.Object)
+				}
+				class EnemyBadge {
+					enemyChanged(source : SynthGame_v0.5.java.lang.Object)
+				}
+				class EnemyLog {
+					enemyChanged(source : SynthGame_v0.5.java.lang.Object)
+					getLevelCount(): JavaPrimitiveTypes.int
+				}
+				EnemyObserver <|.. EnemyBadge
+				EnemyObserver <|.. EnemyLog
+				SynthGame_v0.5.java.util.Vector "observers" <-- EnemyMonitor
+				SpellPanel "spellPanel" <-- EnemyBadge
+				LevelConfig <|-- WeightedLevelConfig
+				EnemyLog "enemyLog" <-- LevelUtil
+				EnemyDao <|-- NativeEnemyDao
+				EnemyRegistry "INSTANCE" <-- EnemyRegistry
+			}
+		}
+	}
+}
+@enduml

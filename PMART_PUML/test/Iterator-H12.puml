@@ -1,0 +1,33 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				class OdometerBatch {
+					-entries: SynthFleet_v5.0.java.lang.Object [*]
+					-size: JavaPrimitiveTypes.int
+					add(e : Odometer)
+					elements(): SynthFleet_v5.0.java.util.Iterator
+				}
+				class OdometerBatchIterator {
+					-owner: OdometerBatch
+					-index: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): SynthFleet_v5.0.java.lang.Object
+					remove()
+				}
+				class OdometerPrinter {
+					print(a : OdometerBatch)
+				}
+				SynthFleet_v5.0.java.util.Iterator <|.. OdometerBatchIterator
+				SynthFleet_v5.0.java.lang.Object "entries 0..*" <-- OdometerBatch
+				JavaPrimitiveTypes.int "size" <-- OdometerBatch
+				OdometerBatch "owner" <-- OdometerBatchIterator
+				JavaPrimitiveTypes.int "index" <-- OdometerBatchIterator
+				OdometerPrinter "odometerPrinter" <-- TireEvent
+				VehicleRegistry "INSTANCE" <-- VehicleRegistry
+			}
+		}
+	}
+}
+@enduml

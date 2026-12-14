@@ -1,0 +1,39 @@
+@startuml
+'Design pattern Strategy
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: context
+				class MemberPlanner {
+					-strategy: MemberScheme
+					<<Create>> MemberPlanner(s : MemberScheme)
+					setScheme(s : MemberScheme)
+					archiveMember(input : SynthLibrary_v3.1.java.lang.Object): JavaPrimitiveTypes.double
+					getBookCount(): JavaPrimitiveTypes.int
+				}
+				'DP role: strategy
+				interface MemberScheme {
+					calculate(input : SynthLibrary_v3.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class AdvancedMemberScheme {
+					calculate(input : SynthLibrary_v3.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class DefaultMemberScheme {
+					calculate(input : SynthLibrary_v3.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class PortableMemberScheme {
+					calculate(input : SynthLibrary_v3.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				MemberScheme <|.. AdvancedMemberScheme
+				MemberScheme <|.. DefaultMemberScheme
+				MemberScheme <|.. PortableMemberScheme
+				MemberScheme "strategy" <-- MemberPlanner
+			}
+		}
+	}
+}
+@enduml

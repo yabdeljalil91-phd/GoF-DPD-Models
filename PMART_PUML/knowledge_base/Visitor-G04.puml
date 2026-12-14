@@ -1,0 +1,48 @@
+@startuml
+'Design pattern Visitor
+package "SynthSensor v1.5" as SynthSensor_v1.5 {
+	package iot {
+		package synthsensor {
+			package hub {
+				'DP role: visitor
+				abstract class ProbeVisitor {
+					visitFirmwareNode(e : FirmwareNode)
+					visitGatewayNode(e : GatewayNode)
+				}
+				'DP role: element
+				interface ProbeNode {
+					accept(v : ProbeVisitor)
+				}
+				'DP role: concreteVisitor
+				class CountProbeVisitor {
+					-result: SynthSensor_v1.5.java.lang.String
+					visitFirmwareNode(e : FirmwareNode)
+					visitGatewayNode(e : GatewayNode)
+				}
+				'DP role: concreteVisitor
+				class ValidateProbeVisitor {
+					-result: SynthSensor_v1.5.java.lang.String
+					visitFirmwareNode(e : FirmwareNode)
+					visitGatewayNode(e : GatewayNode)
+				}
+				'DP role: concreteElement
+				class FirmwareNode {
+					accept(v : ProbeVisitor)
+					getProbe(): SynthSensor_v1.5.java.lang.Object
+				}
+				'DP role: concreteElement
+				class GatewayNode {
+					accept(v : ProbeVisitor)
+					getReading(): SynthSensor_v1.5.java.lang.Object
+				}
+				ProbeVisitor <|-- CountProbeVisitor
+				ProbeVisitor <|-- ValidateProbeVisitor
+				ProbeNode <|.. FirmwareNode
+				ProbeNode <|.. GatewayNode
+				SynthSensor_v1.5.java.lang.String "result" <-- CountProbeVisitor
+				SynthSensor_v1.5.java.lang.String "result" <-- ValidateProbeVisitor
+			}
+		}
+	}
+}
+@enduml

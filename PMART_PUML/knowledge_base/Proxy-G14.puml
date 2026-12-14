@@ -1,0 +1,40 @@
+@startuml
+'Design pattern Proxy
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: subject
+				interface SalaryService {
+					getSalary(id : SynthHR_v4.2.java.lang.String): SynthHR_v4.2.java.lang.Object
+					prepare()
+				}
+				'DP role: realSubject
+				class RealSalaryService {
+					<<Create>> RealSalaryService()
+					getSalary(id : SynthHR_v4.2.java.lang.String): SynthHR_v4.2.java.lang.Object
+					prepare()
+					isReady(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: proxy
+				class LoggingSalaryServiceProxy {
+					-real: RealSalaryService
+					-log: SynthHR_v4.2.java.util.ArrayList
+					getSalary(id : SynthHR_v4.2.java.lang.String): SynthHR_v4.2.java.lang.Object
+					prepare()
+				}
+				'DP role: client
+				class SalaryViewer {
+					-service: SalaryService
+					show()
+				}
+				SalaryService <|.. RealSalaryService
+				SalaryService <|.. LoggingSalaryServiceProxy
+				RealSalaryService "real" <-- LoggingSalaryServiceProxy
+				SynthHR_v4.2.java.util.ArrayList "log" <-- LoggingSalaryServiceProxy
+				SalaryService "service" <-- SalaryViewer
+			}
+		}
+	}
+}
+@enduml

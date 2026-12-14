@@ -1,0 +1,47 @@
+@startuml
+'Design pattern Command
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: command
+				abstract class TableCommand {
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class CopyTableCommand {
+					-receiver: TableModel
+					<<Create>> CopyTableCommand(r : TableModel)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class SplitTableCommand {
+					-receiver: TableModel
+					<<Create>> SplitTableCommand(r : TableModel)
+					execute()
+					undo()
+				}
+				'DP role: receiver
+				class TableModel {
+					scheduleTable(id : SynthDocs_v0.9.java.lang.String)
+					validate()
+					isReady(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: invoker
+				class TableMenu {
+					-history: SynthDocs_v0.9.java.util.Stack
+					run(c : TableCommand)
+					undoLast()
+				}
+				TableCommand <|-- CopyTableCommand
+				TableCommand <|-- SplitTableCommand
+				TableModel "receiver" <-- CopyTableCommand
+				TableModel "receiver" <-- SplitTableCommand
+				SynthDocs_v0.9.java.util.Stack "history" <-- TableMenu
+			}
+		}
+	}
+}
+@enduml

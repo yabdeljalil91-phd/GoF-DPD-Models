@@ -1,0 +1,50 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				class MortgageOrder {
+					-current: MortgageState
+					setState(s : MortgageState)
+					resume()
+					close()
+					cancel()
+				}
+				abstract class MortgageState {
+					resume(ctx : MortgageOrder)
+					close(ctx : MortgageOrder)
+					cancel(ctx : MortgageOrder)
+				}
+				class DraftState {
+					resume(ctx : MortgageOrder)
+					close(ctx : MortgageOrder)
+					cancel(ctx : MortgageOrder)
+				}
+				class RejectedState {
+					resume(ctx : MortgageOrder)
+					close(ctx : MortgageOrder)
+					cancel(ctx : MortgageOrder)
+				}
+				class ClosedState {
+					resume(ctx : MortgageOrder)
+					close(ctx : MortgageOrder)
+					cancel(ctx : MortgageOrder)
+				}
+				class PendingState {
+					resume(ctx : MortgageOrder)
+					close(ctx : MortgageOrder)
+					cancel(ctx : MortgageOrder)
+				}
+				MortgageState <|-- DraftState
+				MortgageState <|-- RejectedState
+				MortgageState <|-- ClosedState
+				MortgageState <|-- PendingState
+				MortgageState "current" <-- MortgageOrder
+				MortgageDao <|-- RemoteMortgageDao
+				StatementDao "statementDao" <-- RejectedState
+				RateLogger "rateLogger" <-- MortgageState
+			}
+		}
+	}
+}
+@enduml

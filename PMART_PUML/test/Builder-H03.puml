@@ -1,0 +1,65 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				abstract class TeacherReportWriter {
+					buildFooter()
+					buildBody()
+					buildTotals()
+					buildAttachments()
+					getResult(): TeacherReport
+				}
+				class AdvancedTeacherReportWriter {
+					-buffer: SynthSchool_v1.8.java.lang.String
+					<<Create>> AdvancedTeacherReportWriter()
+					buildFooter()
+					buildBody()
+					buildTotals()
+					buildAttachments()
+					getResult(): TeacherReport
+				}
+				class LegacyTeacherReportWriter {
+					-buffer: SynthSchool_v1.8.java.lang.String
+					<<Create>> LegacyTeacherReportWriter()
+					buildFooter()
+					buildBody()
+					buildTotals()
+					buildAttachments()
+					getResult(): TeacherReport
+				}
+				class BasicTeacherReportWriter {
+					-buffer: SynthSchool_v1.8.java.lang.String
+					<<Create>> BasicTeacherReportWriter()
+					buildFooter()
+					buildBody()
+					buildTotals()
+					buildAttachments()
+					getResult(): TeacherReport
+				}
+				class TeacherReport {
+					-content: SynthSchool_v1.8.java.lang.String
+					<<Create>> TeacherReport(content : SynthSchool_v1.8.java.lang.String)
+					getContent(): SynthSchool_v1.8.java.lang.String
+				}
+				class TeacherReportDirector {
+					-builder: TeacherReportWriter
+					<<Create>> TeacherReportDirector(builder : TeacherReportWriter)
+					construct(): TeacherReport
+				}
+				TeacherReportWriter <|-- AdvancedTeacherReportWriter
+				TeacherReportWriter <|-- LegacyTeacherReportWriter
+				TeacherReportWriter <|-- BasicTeacherReportWriter
+				SynthSchool_v1.8.java.lang.String "buffer" <-- AdvancedTeacherReportWriter
+				SynthSchool_v1.8.java.lang.String "buffer" <-- LegacyTeacherReportWriter
+				SynthSchool_v1.8.java.lang.String "buffer" <-- BasicTeacherReportWriter
+				SynthSchool_v1.8.java.lang.String "content" <-- TeacherReport
+				TeacherReportWriter "builder" <-- TeacherReportDirector
+				TeacherReport "teacherReport" <-- CourseUtil
+				TeacherReport "teacherReport" <-- LessonUtil
+				TeacherReportDirector "teacherReportDirector" <-- ExamHelper
+			}
+		}
+	}
+}
+@enduml

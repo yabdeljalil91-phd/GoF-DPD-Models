@@ -1,0 +1,43 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				interface InventoryIterator {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Inventory
+					reset()
+				}
+				interface InventoryCollection {
+					createIterator(): InventoryIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				class DailyInventoryCollection {
+					-items: Inventory [*]
+					-count: JavaPrimitiveTypes.int
+					createIterator(): InventoryIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				class DailyInventoryCollectionIterator {
+					-source: DailyInventoryCollection
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Inventory
+					reset()
+				}
+				InventoryIterator <|.. DailyInventoryCollectionIterator
+				InventoryCollection <|.. DailyInventoryCollection
+				Inventory "items 0..*" <-- DailyInventoryCollection
+				JavaPrimitiveTypes.int "count" <-- DailyInventoryCollection
+				DailyInventoryCollection "source" <-- DailyInventoryCollectionIterator
+				JavaPrimitiveTypes.int "position" <-- DailyInventoryCollectionIterator
+				QuestHelper <|-- AdvancedQuestHelper
+				ArenaPanel <|-- LinearArenaPanel
+				InventoryConfig "inventoryConfig" <-- InventoryIterator
+				QuestEvent <|-- DefaultQuestEvent
+				WeaponManager "INSTANCE" <-- WeaponManager
+			}
+		}
+	}
+}
+@enduml

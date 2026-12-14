@@ -67,6 +67,11 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 							JavaPrimitiveTypes.long "serialVersionUID" <-- ConnectionNodeInfo
 						}
 						package nodes {
+							'/** 
+							' * Abstract class that can be used as super class of all data objects that should contain some nodes. It provides methods for adding/removing sub nodes.
+							' * @author Miloslav Metelka, Slavek Psenicka
+							' * @version 0.10, Jul 14, 1998
+							' */
 							class RootNode {
 								-{static} option: Netbeans_v1.0.x.org.netbeans.modules.db.explorer.DatabaseOption
 								sfactory: Netbeans_v1.0.x.org.netbeans.lib.ddl.impl.SpecificationFactory
@@ -184,6 +189,9 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 							supportedDatabases(): Netbeans_v1.0.x.java.util.Set
 							supportedDrivers(): Netbeans_v1.0.x.java.util.Set
 						}
+						'/** 
+						' * @author Slavek Psenicka
+						' */
 						class Specification {
 							{const} ADD_COLUMN: Netbeans_v1.0.x.java.lang.String = AddColumnCommand
 							{const} ADD_CONSTRAINT: Netbeans_v1.0.x.java.lang.String = AddConstraintCommand
@@ -212,41 +220,160 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 							dmdAdaptor: Netbeans_v1.0.x.java.sql.DatabaseMetaData
 							factory: SpecificationFactory
 							-jdbccon: Netbeans_v1.0.x.java.sql.Connection
+							'/** 
+							' * Constructor 
+							' */
 							<<Create>> Specification(description : Netbeans_v1.0.x.java.util.HashMap)
+							'/** 
+							' * Constructor 
+							' */
 							<<Create>> Specification(description : Netbeans_v1.0.x.java.util.HashMap, c : Netbeans_v1.0.x.java.sql.Connection)
 							closeJDBCConnection()
+							'/** 
+							' * Creates command identified by commandName. Command names will include create/rename/drop table/view/index/column and comment table/column. It  returns null if command specified by commandName was not found. Used  system allows developers to extend db-specification files and simply  address new commands (everybody can implement createXXXCommand()).
+							' */
 							createCommand(commandName : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.org.netbeans.lib.ddl.DDLCommand
+							'/** 
+							' * Creates command identified by commandName on table tableName. Returns null if command specified by commandName was not found. It does not check tableName existency; it simply waits for relevant execute() command which fires SQLException.
+							' */
 							createCommand(commandName : Netbeans_v1.0.x.java.lang.String, tableName : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.org.netbeans.lib.ddl.DDLCommand
+							'/** 
+							' * Add column 
+							' */
 							createCommandAddColumn(tableName : Netbeans_v1.0.x.java.lang.String): AddColumn
+							'/** 
+							' * Comment table command
+							' * @param tableName Name of the table
+							' * @param comment New comment
+							' */
 							createCommandCommentTable(tableName : Netbeans_v1.0.x.java.lang.String, comment : Netbeans_v1.0.x.java.lang.String): CommentTable
+							'/** 
+							' * Comment view command
+							' * @param tableName Name of the view
+							' * @param comment New comment
+							' */
 							createCommandCommentView(viewName : Netbeans_v1.0.x.java.lang.String, comment : Netbeans_v1.0.x.java.lang.String): CommentView
+							'/** 
+							' * Create function
+							' * @param viewname Name of function
+							' */
 							createCommandCreateFunction(name : Netbeans_v1.0.x.java.lang.String): CreateFunction
+							'/** 
+							' * Create index
+							' * @param indexName Name of index
+							' * @param tableName Name of the table
+							' */
 							createCommandCreateIndex(tableName : Netbeans_v1.0.x.java.lang.String): CreateIndex
+							'/** 
+							' * Create procedure
+							' * @param viewname Name of procedure
+							' */
 							createCommandCreateProcedure(name : Netbeans_v1.0.x.java.lang.String): CreateProcedure
+							'/** 
+							' * Create table command
+							' * @param tableName Name of the table
+							' */
 							createCommandCreateTable(tableName : Netbeans_v1.0.x.java.lang.String): CreateTable
+							'/** 
+							' * Create trigger
+							' * @param viewname Name of trigger
+							' */
 							createCommandCreateTrigger(name : Netbeans_v1.0.x.java.lang.String, tablename : Netbeans_v1.0.x.java.lang.String, timing : JavaPrimitiveTypes.int): CreateTrigger
+							'/** 
+							' * Create view
+							' * @param viewname Name of index
+							' */
 							createCommandCreateView(viewname : Netbeans_v1.0.x.java.lang.String): CreateView
+							'/** 
+							' * Drop function
+							' * @param viewname Name of function
+							' */
 							createCommandDropFunction(name : Netbeans_v1.0.x.java.lang.String): AbstractCommand
+							'/** 
+							' * Drop index
+							' * @param indexName Name of index
+							' */
 							createCommandDropIndex(indexName : Netbeans_v1.0.x.java.lang.String): AbstractCommand
+							'/** 
+							' * Drop procedure
+							' * @param viewname Name of procedure
+							' */
 							createCommandDropProcedure(name : Netbeans_v1.0.x.java.lang.String): AbstractCommand
+							'/** 
+							' * Drop table command
+							' * @param tableName Name of the table
+							' */
 							createCommandDropTable(tableName : Netbeans_v1.0.x.java.lang.String): AbstractCommand
+							'/** 
+							' * Drop trigger
+							' * @param viewname Name of trigger
+							' */
 							createCommandDropTrigger(name : Netbeans_v1.0.x.java.lang.String): AbstractCommand
+							'/** 
+							' * Drop view
+							' * @param viewname Name of index
+							' */
 							createCommandDropView(viewname : Netbeans_v1.0.x.java.lang.String): AbstractCommand
+							'/** 
+							' * Modify column 
+							' */
 							createCommandModifyColumn(tableName : Netbeans_v1.0.x.java.lang.String): ModifyColumn
+							'/** 
+							' * Remove column
+							' * @param tableName Name of the table
+							' */
 							createCommandRemoveColumn(tableName : Netbeans_v1.0.x.java.lang.String): RemoveColumn
+							'/** 
+							' * Rename column 
+							' */
 							createCommandRenameColumn(tableName : Netbeans_v1.0.x.java.lang.String): RenameColumn
+							'/** 
+							' * Drop table command
+							' * @param tableName Name of the table
+							' */
 							createCommandRenameTable(tableName : Netbeans_v1.0.x.java.lang.String, newName : Netbeans_v1.0.x.java.lang.String): RenameTable
+							'/** 
+							' * Drop table command
+							' * @param tableName Name of the table
+							' */
 							createCommandRenameView(tableName : Netbeans_v1.0.x.java.lang.String, newName : Netbeans_v1.0.x.java.lang.String): RenameView
+							'/** 
+							' * Returns command description 
+							' */
 							getCommandProperties(command : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.util.Map
+							'/** 
+							' * Returns used connection 
+							' */
 							getConnection(): Netbeans_v1.0.x.org.netbeans.lib.ddl.DBConnection
+							'/** 
+							' * Returns JDBC connection. Commands must test if the connection is not open yet; if you simply call openJDBCConnection without test (and the connection will be open by user), a DDLException throws. This is a self-checking mechanism; you must always close used connection.
+							' */
 							getJDBCConnection(): Netbeans_v1.0.x.java.sql.Connection
+							'/** 
+							' * Returns database metadata 
+							' */
 							getMetaData(): Netbeans_v1.0.x.java.sql.DatabaseMetaData
 							getMetaDataAdaptorClassName(): Netbeans_v1.0.x.java.lang.String
+							'/** 
+							' * Returns all database properties 
+							' */
 							getProperties(): Netbeans_v1.0.x.java.util.Map
 							getSpecificationFactory(): Netbeans_v1.0.x.org.netbeans.lib.ddl.DatabaseSpecificationFactory
+							'/** 
+							' * Returns DBType where maps specified java type 
+							' */
 							getType(type : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.lang.String
+							'/** 
+							' * Returns DBType where maps specified java type 
+							' */
 							{static} getType(type : Netbeans_v1.0.x.java.lang.String): JavaPrimitiveTypes.int
+							'/** 
+							' * Returns type map 
+							' */
 							getTypeMap(): Netbeans_v1.0.x.java.util.Map
+							'/** 
+							' * Opens JDBC Connection. This method usually calls command when it need to process something.  But you can call it explicitly and leave connection open until last command gets executed. Don't forget to close it.
+							' */
 							openJDBCConnection(): Netbeans_v1.0.x.java.sql.Connection
 							setMetaDataAdaptorClassName(name : Netbeans_v1.0.x.java.lang.String)
 							setSpecificationFactory(fac : Netbeans_v1.0.x.org.netbeans.lib.ddl.DatabaseSpecificationFactory)

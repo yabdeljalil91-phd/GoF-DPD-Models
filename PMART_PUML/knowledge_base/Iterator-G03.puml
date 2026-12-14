@@ -1,0 +1,31 @@
+@startuml
+'Design pattern Iterator
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: concreteAggregate
+				class PacketCatalog {
+					-entries: SynthNet_v1.3.java.lang.Object [*]
+					-size: JavaPrimitiveTypes.int
+					add(e : Packet)
+					elements(): SynthNet_v1.3.java.util.Iterator
+				}
+				'DP role: concreteIterator
+				class PacketCatalogWalker {
+					-owner: PacketCatalog
+					-index: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): SynthNet_v1.3.java.lang.Object
+					remove()
+				}
+				SynthNet_v1.3.java.util.Iterator <|.. PacketCatalogWalker
+				SynthNet_v1.3.java.lang.Object "entries 0..*" <-- PacketCatalog
+				JavaPrimitiveTypes.int "size" <-- PacketCatalog
+				PacketCatalog "owner" <-- PacketCatalogWalker
+				JavaPrimitiveTypes.int "index" <-- PacketCatalogWalker
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+'Design pattern State
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: context
+				class OutlineOrder {
+					-current: OutlineStatus
+					setStatus(s : OutlineStatus)
+					cancel()
+					pause()
+					reject()
+				}
+				'DP role: state
+				abstract class OutlineStatus {
+					cancel(ctx : OutlineOrder)
+					pause(ctx : OutlineOrder)
+					reject(ctx : OutlineOrder)
+				}
+				'DP role: concreteState
+				class ApprovedStatus {
+					cancel(ctx : OutlineOrder)
+					pause(ctx : OutlineOrder)
+					reject(ctx : OutlineOrder)
+				}
+				'DP role: concreteState
+				class ActiveStatus {
+					cancel(ctx : OutlineOrder)
+					pause(ctx : OutlineOrder)
+					reject(ctx : OutlineOrder)
+				}
+				OutlineStatus <|-- ApprovedStatus
+				OutlineStatus <|-- ActiveStatus
+				OutlineStatus "current" <-- OutlineOrder
+			}
+		}
+	}
+}
+@enduml

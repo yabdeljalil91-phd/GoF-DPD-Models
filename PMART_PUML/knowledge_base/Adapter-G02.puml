@@ -1,0 +1,33 @@
+@startuml
+'Design pattern Adapter
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: client
+				class ShiftMonitor {
+					-listeners: SynthHR_v4.2.java.util.Vector
+					addShiftListener(l : ShiftListener)
+					removeShiftListener(l : ShiftListener)
+					#fireOpened()
+					setName(name : SynthHR_v4.2.java.lang.String)
+				}
+				'DP role: target
+				interface ShiftListener {
+					shiftOpened(e : ShiftEvent)
+					shiftMoved(e : ShiftEvent)
+				}
+				'DP role: adapter
+				class ShiftAdapter {
+					<<Create>> ShiftAdapter()
+					shiftOpened(e : ShiftEvent)
+					shiftMoved(e : ShiftEvent)
+				}
+				SynthHR_v4.2.java.util.EventListener <|-- ShiftListener
+				ShiftListener <|.. ShiftAdapter
+				SynthHR_v4.2.java.util.Vector "listeners" <-- ShiftMonitor
+			}
+		}
+	}
+}
+@enduml

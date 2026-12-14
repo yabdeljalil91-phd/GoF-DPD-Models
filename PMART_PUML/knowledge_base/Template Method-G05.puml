@@ -1,0 +1,34 @@
+@startuml
+'Design pattern Template Method
+package "SynthSensor v1.5" as SynthSensor_v1.5 {
+	package iot {
+		package synthsensor {
+			package hub {
+				'DP role: abstractClass
+				abstract class AbstractProbeGenerator {
+					<<Create>> AbstractProbeGenerator()
+					run(input : SynthSensor_v1.5.java.lang.Object): JavaPrimitiveTypes.boolean
+					#read(input : SynthSensor_v1.5.java.lang.Object)
+					#notify(input : SynthSensor_v1.5.java.lang.Object)
+					#transform(input : SynthSensor_v1.5.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class LocalProbeGenerator {
+					#transform(input : SynthSensor_v1.5.java.lang.Object)
+					#read(input : SynthSensor_v1.5.java.lang.Object)
+					#notify(input : SynthSensor_v1.5.java.lang.Object)
+					-logEvent(msg : SynthSensor_v1.5.java.lang.String)
+				}
+				'DP role: concreteClass
+				class PortableProbeGenerator {
+					#notify(input : SynthSensor_v1.5.java.lang.Object)
+					#read(input : SynthSensor_v1.5.java.lang.Object)
+					#transform(input : SynthSensor_v1.5.java.lang.Object)
+				}
+				AbstractProbeGenerator <|-- LocalProbeGenerator
+				AbstractProbeGenerator <|-- PortableProbeGenerator
+			}
+		}
+	}
+}
+@enduml

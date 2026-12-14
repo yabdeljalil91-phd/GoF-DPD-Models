@@ -1,0 +1,37 @@
+@startuml
+'Design pattern Adapter
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: target
+				interface TableStore {
+					validateTable(id : SynthDocs_v0.9.java.lang.String): SynthDocs_v0.9.java.lang.Object
+					prepare()
+				}
+				'DP role: adaptee
+				class OldTableClient {
+					queryRaw(code : JavaPrimitiveTypes.int): SynthDocs_v0.9.java.lang.String
+					connect(host : SynthDocs_v0.9.java.lang.String)
+					getGlyphCount(): JavaPrimitiveTypes.int
+				}
+				'DP role: adapter
+				class OldTableClientAdapter {
+					-adaptee: OldTableClient
+					<<Create>> OldTableClientAdapter(a : OldTableClient)
+					validateTable(id : SynthDocs_v0.9.java.lang.String): SynthDocs_v0.9.java.lang.Object
+					prepare()
+				}
+				'DP role: client
+				class TableClient {
+					-target: TableStore
+					run()
+				}
+				TableStore <|.. OldTableClientAdapter
+				OldTableClient "adaptee" <-- OldTableClientAdapter
+				TableStore "target" <-- TableClient
+			}
+		}
+	}
+}
+@enduml

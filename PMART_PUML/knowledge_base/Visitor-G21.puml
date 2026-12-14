@@ -1,0 +1,57 @@
+@startuml
+'Design pattern Visitor
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: visitor
+				interface ContractVisitor {
+					visitEmployeeElement(e : EmployeeElement)
+					visitLeaveElement(e : LeaveElement)
+					visitPayrollElement(e : PayrollElement)
+				}
+				'DP role: element
+				interface ContractElement {
+					accept(v : ContractVisitor)
+				}
+				'DP role: concreteVisitor
+				class IndexContractVisitor {
+					-result: SynthHR_v4.2.java.lang.String
+					visitEmployeeElement(e : EmployeeElement)
+					visitLeaveElement(e : LeaveElement)
+					visitPayrollElement(e : PayrollElement)
+				}
+				'DP role: concreteVisitor
+				class ExportContractVisitor {
+					-result: SynthHR_v4.2.java.lang.String
+					visitEmployeeElement(e : EmployeeElement)
+					visitLeaveElement(e : LeaveElement)
+					visitPayrollElement(e : PayrollElement)
+				}
+				'DP role: concreteElement
+				class EmployeeElement {
+					accept(v : ContractVisitor)
+					getLeave(): SynthHR_v4.2.java.lang.Object
+				}
+				'DP role: concreteElement
+				class LeaveElement {
+					accept(v : ContractVisitor)
+					getShift(): SynthHR_v4.2.java.lang.Object
+				}
+				'DP role: concreteElement
+				class PayrollElement {
+					accept(v : ContractVisitor)
+					getTeam(): SynthHR_v4.2.java.lang.Object
+				}
+				ContractVisitor <|.. IndexContractVisitor
+				ContractVisitor <|.. ExportContractVisitor
+				ContractElement <|.. EmployeeElement
+				ContractElement <|.. LeaveElement
+				ContractElement <|.. PayrollElement
+				SynthHR_v4.2.java.lang.String "result" <-- IndexContractVisitor
+				SynthHR_v4.2.java.lang.String "result" <-- ExportContractVisitor
+			}
+		}
+	}
+}
+@enduml

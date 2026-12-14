@@ -1,0 +1,42 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				class ForecastWorkflow {
+					-current: ForecastStatus
+					setStatus(s : ForecastStatus)
+					resume()
+					approve()
+				}
+				abstract class ForecastStatus {
+					resume(ctx : ForecastWorkflow)
+					approve(ctx : ForecastWorkflow)
+				}
+				class RejectedStatus {
+					resume(ctx : ForecastWorkflow)
+					approve(ctx : ForecastWorkflow)
+				}
+				class ClosedStatus {
+					resume(ctx : ForecastWorkflow)
+					approve(ctx : ForecastWorkflow)
+				}
+				class DraftStatus {
+					resume(ctx : ForecastWorkflow)
+					approve(ctx : ForecastWorkflow)
+				}
+				class ApprovedStatus {
+					resume(ctx : ForecastWorkflow)
+					approve(ctx : ForecastWorkflow)
+				}
+				ForecastStatus <|-- RejectedStatus
+				ForecastStatus <|-- ClosedStatus
+				ForecastStatus <|-- DraftStatus
+				ForecastStatus <|-- ApprovedStatus
+				ForecastStatus "current" <-- ForecastWorkflow
+				StationConfig <|-- DefaultStationConfig
+			}
+		}
+	}
+}
+@enduml

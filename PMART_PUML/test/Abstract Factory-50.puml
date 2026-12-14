@@ -3,6 +3,11 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 	package org {
 		package netbeans {
 			package editor {
+				'/** 
+				' * Find management
+				' * @author Miloslav Metelka
+				' * @version 1.00
+				' */
 				class FindSupport {
 					-{const} FOUND_DEFAULT: Netbeans_v1.0.x.java.lang.String = found at
 					-{const} FOUND_LOCALE: Netbeans_v1.0.x.java.lang.String = find-found
@@ -20,32 +25,89 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					{static} findSupport: FindSupport
 					finderCreator: FinderCreator
 					-<<Create>> FindSupport()
+					'/** 
+					' * Add weak listener to listen to change of any property. The caller must hold the listener object in some instance variable to prevent it from being garbage collected.
+					' */
 					addPropertyChangeListener(l : Netbeans_v1.0.x.java.beans.PropertyChangeListener)
 					addPropertyChangeListener(findPropertyName : Netbeans_v1.0.x.java.lang.String, l : Netbeans_v1.0.x.java.beans.PropertyChangeListener)
+					'/** 
+					' * Find the text from the caret position.
+					' * @param props search properties
+					' * @param oppositeDir whether search in opposite direction
+					' */
 					find(props : Netbeans_v1.0.x.java.util.Map, oppositeDir : JavaPrimitiveTypes.boolean): JavaPrimitiveTypes.boolean
+					'/** 
+					' * Find the searched expression
+					' * @param startPos position from which to search. It must be inside the block.
+					' * @param blockStartPos starting position of the block. It mustbe valid position greater or equal than zero. It must be lower than or equal to blockEndPos (except blockEndPos=-1).
+					' * @param blockEndPos ending position of the block. It can be -1 for the endof document. It must be greater or equal than blockStartPos (except blockEndPos=-1).
+					' * @param props search properties
+					' * @param oppositeDir whether search in opposite direction
+					' * @param displayWrap whether display messages about the wrapping
+					' * @return either null when nothing was found or integer array with three membersret[0] - starting position of the found string ret[1] - ending position of the found string ret[2] - 1 or 0 when wrap was or wasn't performed in order to find the string 
+					' */
 					findInBlock(c : Netbeans_v1.0.x.javax.swing.text.JTextComponent, startPos : JavaPrimitiveTypes.int, blockStartPos : JavaPrimitiveTypes.int, blockEndPos : JavaPrimitiveTypes.int, props : Netbeans_v1.0.x.java.util.Map, oppositeDir : JavaPrimitiveTypes.boolean): JavaPrimitiveTypes.int
 					firePropertyChange(settingName : Netbeans_v1.0.x.java.lang.String, oldValue : Netbeans_v1.0.x.java.lang.Object, newValue : Netbeans_v1.0.x.java.lang.Object)
 					getBlocks(blocks : JavaPrimitiveTypes.int, doc : BaseDocument, startPos : JavaPrimitiveTypes.int, endPos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get position pairs finder depending on find properties 
+					' */
 					getBlocksFinder(doc : BaseDocument, props : Netbeans_v1.0.x.java.util.Map): BlocksFinder
 					getDefaultFindProperties(): Netbeans_v1.0.x.java.util.Map
 					getFindProperties(): Netbeans_v1.0.x.java.util.Map
+					'/** 
+					' * Get find property with specified name 
+					' */
 					getFindProperty(name : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.Object
+					'/** 
+					' * Get shared instance of find support 
+					' */
 					{static} getFindSupport(): FindSupport
+					'/** 
+					' * Get current finder creator 
+					' */
 					getFinderCreator(): FinderCreator
+					'/** 
+					' * Get find property without performing initialization of find properties. This is useful for example for base document when it wants to query whether it should do highlight search.
+					' */
 					getPropertyNoInit(name : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.Object
+					'/** 
+					' * Get opposite direction finder depending on find properties 
+					' */
 					getStringBwdFinder(doc : BaseDocument, props : Netbeans_v1.0.x.java.util.Map): StringFinder
+					'/** 
+					' * Get finder depending on find properties 
+					' */
 					getStringFinder(doc : BaseDocument, props : Netbeans_v1.0.x.java.util.Map): StringFinder
 					-getValidFindProperties(props : Netbeans_v1.0.x.java.util.Map): Netbeans_v1.0.x.java.util.Map
+					'/** 
+					' * Get position of wrap mark for some document 
+					' */
 					getWrapSearchMarkPos(doc : BaseDocument): JavaPrimitiveTypes.int
 					incSearch(props : Netbeans_v1.0.x.java.util.Map): JavaPrimitiveTypes.boolean
 					incSearchReset()
 					-isBackSearch(props : Netbeans_v1.0.x.java.util.Map, oppositeDir : JavaPrimitiveTypes.boolean): JavaPrimitiveTypes.boolean
+					'/** 
+					' * Add/replace properties from some other map to current find properties. If the added properties are different than the original ones, the property change is fired.
+					' */
 					putFindProperties(propsToAdd : Netbeans_v1.0.x.java.util.Map)
+					'/** 
+					' * Set find property with specified name and fire change.
+					' */
 					putFindProperty(name : Netbeans_v1.0.x.java.lang.String, newValue : Netbeans_v1.0.x.java.lang.Object)
+					'/** 
+					' * Remove listener for changes in properties 
+					' */
 					removePropertyChangeListener(l : Netbeans_v1.0.x.java.beans.PropertyChangeListener)
 					replace(props : Netbeans_v1.0.x.java.util.Map, oppositeDir : JavaPrimitiveTypes.boolean): JavaPrimitiveTypes.boolean
 					replaceAll(props : Netbeans_v1.0.x.java.util.Map)
+					'/** 
+					' * Set customized finder creator 
+					' */
 					setFinderCreator(finderCreator : FinderCreator)
+					'/** 
+					' * Set new position of wrap mark for some document 
+					' */
 					setWrapSearchMarkPos(doc : BaseDocument, pos : JavaPrimitiveTypes.int)
 				}
 				interface Finder {

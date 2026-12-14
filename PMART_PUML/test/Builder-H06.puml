@@ -1,0 +1,63 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				abstract class EffectPackageWriter {
+					buildIndex()
+					buildTotals()
+					buildHeader()
+					buildSignature()
+					getResult(): EffectPackage
+				}
+				class BasicEffectPackageWriter {
+					-buffer: SynthStudio_v1.0.java.lang.String
+					<<Create>> BasicEffectPackageWriter()
+					buildIndex()
+					buildTotals()
+					buildHeader()
+					buildSignature()
+					getResult(): EffectPackage
+				}
+				class PortableEffectPackageWriter {
+					-buffer: SynthStudio_v1.0.java.lang.String
+					<<Create>> PortableEffectPackageWriter()
+					buildIndex()
+					buildTotals()
+					buildHeader()
+					buildSignature()
+					getResult(): EffectPackage
+				}
+				class LinearEffectPackageWriter {
+					-buffer: SynthStudio_v1.0.java.lang.String
+					<<Create>> LinearEffectPackageWriter()
+					buildIndex()
+					buildTotals()
+					buildHeader()
+					buildSignature()
+					getResult(): EffectPackage
+				}
+				class EffectPackage {
+					-content: SynthStudio_v1.0.java.lang.String
+					<<Create>> EffectPackage(content : SynthStudio_v1.0.java.lang.String)
+					getContent(): SynthStudio_v1.0.java.lang.String
+				}
+				class EffectPackageGenerator {
+					-builder: EffectPackageWriter
+					<<Create>> EffectPackageGenerator(builder : EffectPackageWriter)
+					construct(): EffectPackage
+				}
+				EffectPackageWriter <|-- BasicEffectPackageWriter
+				EffectPackageWriter <|-- PortableEffectPackageWriter
+				EffectPackageWriter <|-- LinearEffectPackageWriter
+				SynthStudio_v1.0.java.lang.String "buffer" <-- BasicEffectPackageWriter
+				SynthStudio_v1.0.java.lang.String "buffer" <-- PortableEffectPackageWriter
+				SynthStudio_v1.0.java.lang.String "buffer" <-- LinearEffectPackageWriter
+				SynthStudio_v1.0.java.lang.String "content" <-- EffectPackage
+				EffectPackageWriter "builder" <-- EffectPackageGenerator
+				BasicEffectPackageWriter "basicEffectPackageWriter" <-- LoopEvent
+			}
+		}
+	}
+}
+@enduml

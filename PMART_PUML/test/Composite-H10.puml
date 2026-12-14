@@ -1,0 +1,46 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				interface TeacherItem {
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthSchool_v1.8.java.lang.String
+				}
+				class EnrollmentLeaf {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthSchool_v1.8.java.lang.String
+				}
+				class Exam {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthSchool_v1.8.java.lang.String
+				}
+				class GradeEntry {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthSchool_v1.8.java.lang.String
+				}
+				class TeacherComposite {
+					-children: SynthSchool_v1.8.java.util.ArrayList
+					add(c : TeacherItem)
+					remove(c : TeacherItem)
+					getChild(i : JavaPrimitiveTypes.int): TeacherItem
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthSchool_v1.8.java.lang.String
+				}
+				TeacherItem <|.. EnrollmentLeaf
+				TeacherItem <|.. Exam
+				TeacherItem <|.. GradeEntry
+				TeacherItem <|.. TeacherComposite
+				JavaPrimitiveTypes.int "value" <-- EnrollmentLeaf
+				JavaPrimitiveTypes.int "value" <-- Exam
+				JavaPrimitiveTypes.int "value" <-- GradeEntry
+				SynthSchool_v1.8.java.util.ArrayList "children" <-- TeacherComposite
+				TeacherItem "teacherItem" <-- GradeUtil
+			}
+		}
+	}
+}
+@enduml

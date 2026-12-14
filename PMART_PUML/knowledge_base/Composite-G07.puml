@@ -1,0 +1,51 @@
+@startuml
+'Design pattern Composite
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: component
+				interface PassengerElement {
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthTravel_v2.4.java.lang.String
+				}
+				'DP role: leaf
+				class FlightLeaf {
+					-value: JavaPrimitiveTypes.int
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthTravel_v2.4.java.lang.String
+				}
+				'DP role: leaf
+				class FareEntry {
+					-value: JavaPrimitiveTypes.int
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthTravel_v2.4.java.lang.String
+				}
+				'DP role: leaf
+				class LoungeLeaf {
+					-value: JavaPrimitiveTypes.int
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthTravel_v2.4.java.lang.String
+				}
+				'DP role: composite
+				class PassengerComposite {
+					-children: SynthTravel_v2.4.java.util.ArrayList
+					add(c : PassengerElement)
+					remove(c : PassengerElement)
+					getChild(i : JavaPrimitiveTypes.int): PassengerElement
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthTravel_v2.4.java.lang.String
+				}
+				PassengerElement <|.. FlightLeaf
+				PassengerElement <|.. FareEntry
+				PassengerElement <|.. LoungeLeaf
+				PassengerElement <|.. PassengerComposite
+				JavaPrimitiveTypes.int "value" <-- FlightLeaf
+				JavaPrimitiveTypes.int "value" <-- FareEntry
+				JavaPrimitiveTypes.int "value" <-- LoungeLeaf
+				SynthTravel_v2.4.java.util.ArrayList "children" <-- PassengerComposite
+			}
+		}
+	}
+}
+@enduml

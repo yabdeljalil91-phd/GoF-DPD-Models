@@ -1,0 +1,42 @@
+@startuml
+'Design pattern Iterator
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: iterator
+				interface CommentIterator {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Comment
+				}
+				'DP role: aggregate
+				interface CommentList {
+					createIterator(): CommentIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteAggregate
+				class LinearCommentList {
+					-items: Comment [*]
+					-count: JavaPrimitiveTypes.int
+					createIterator(): CommentIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				'DP role: concreteIterator
+				class LinearCommentListIterator {
+					-source: LinearCommentList
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Comment
+					reset()
+				}
+				CommentIterator <|.. LinearCommentListIterator
+				CommentList <|.. LinearCommentList
+				Comment "items 0..*" <-- LinearCommentList
+				JavaPrimitiveTypes.int "count" <-- LinearCommentList
+				LinearCommentList "source" <-- LinearCommentListIterator
+				JavaPrimitiveTypes.int "position" <-- LinearCommentListIterator
+			}
+		}
+	}
+}
+@enduml

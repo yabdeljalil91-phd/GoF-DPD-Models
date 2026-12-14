@@ -1,0 +1,66 @@
+@startuml
+'Design pattern Visitor
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: visitor
+				interface LeaveVisitor {
+					visitShiftItem(e : ShiftItem)
+					visitAppraisalItem(e : AppraisalItem)
+					visitEmployeeItem(e : EmployeeItem)
+				}
+				'DP role: element
+				abstract class LeaveItem {
+					accept(v : LeaveVisitor)
+				}
+				'DP role: concreteVisitor
+				class CountLeaveVisitor {
+					-result: SynthHR_v4.2.java.lang.String
+					visitShiftItem(e : ShiftItem)
+					visitAppraisalItem(e : AppraisalItem)
+					visitEmployeeItem(e : EmployeeItem)
+				}
+				'DP role: concreteVisitor
+				class ValidateLeaveVisitor {
+					-result: SynthHR_v4.2.java.lang.String
+					visitShiftItem(e : ShiftItem)
+					visitAppraisalItem(e : AppraisalItem)
+					visitEmployeeItem(e : EmployeeItem)
+				}
+				'DP role: concreteVisitor
+				class ExportLeaveVisitor {
+					-result: SynthHR_v4.2.java.lang.String
+					visitShiftItem(e : ShiftItem)
+					visitAppraisalItem(e : AppraisalItem)
+					visitEmployeeItem(e : EmployeeItem)
+				}
+				'DP role: concreteElement
+				class ShiftItem {
+					accept(v : LeaveVisitor)
+					getPayroll(): SynthHR_v4.2.java.lang.Object
+				}
+				'DP role: concreteElement
+				class AppraisalItem {
+					accept(v : LeaveVisitor)
+					getLeave(): SynthHR_v4.2.java.lang.Object
+				}
+				'DP role: concreteElement
+				class EmployeeItem {
+					accept(v : LeaveVisitor)
+					getLeave(): SynthHR_v4.2.java.lang.Object
+				}
+				LeaveVisitor <|.. CountLeaveVisitor
+				LeaveVisitor <|.. ValidateLeaveVisitor
+				LeaveVisitor <|.. ExportLeaveVisitor
+				LeaveItem <|-- ShiftItem
+				LeaveItem <|-- AppraisalItem
+				LeaveItem <|-- EmployeeItem
+				SynthHR_v4.2.java.lang.String "result" <-- CountLeaveVisitor
+				SynthHR_v4.2.java.lang.String "result" <-- ValidateLeaveVisitor
+				SynthHR_v4.2.java.lang.String "result" <-- ExportLeaveVisitor
+			}
+		}
+	}
+}
+@enduml

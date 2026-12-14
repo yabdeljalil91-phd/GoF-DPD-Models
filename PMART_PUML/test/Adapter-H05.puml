@@ -1,0 +1,31 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				interface StationStore {
+					importStation(id : SynthWeather_v0.3.java.lang.String): SynthWeather_v0.3.java.lang.Object
+					archive()
+				}
+				class ExternalStationClient {
+					callRaw(code : JavaPrimitiveTypes.int): SynthWeather_v0.3.java.lang.String
+					connect(host : SynthWeather_v0.3.java.lang.String)
+				}
+				class RemoteStationStore {
+					<<Create>> RemoteStationStore()
+					importStation(id : SynthWeather_v0.3.java.lang.String): SynthWeather_v0.3.java.lang.Object
+					archive()
+				}
+				class StationJob {
+					-target: StationStore
+					run()
+				}
+				StationStore <|.. RemoteStationStore
+				ExternalStationClient <|-- RemoteStationStore
+				StationStore "target" <-- StationJob
+				WindEvent <|-- DefaultWindEvent
+			}
+		}
+	}
+}
+@enduml

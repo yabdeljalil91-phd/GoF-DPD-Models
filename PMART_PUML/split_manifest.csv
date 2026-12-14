@@ -1,0 +1,341 @@
+file,label,split,source,group,fingerprint,merged_from
+,Abstract Factory,dropped,P-MARt,g003,506df14945bf92d2,backup:PMART_PUML/knowledge_base/Abstract Factory-42.puml | backup:PMART_PUML/test/Abstract Factory-42.puml | git:PMART_PUML/knowledge_base/Abstract Factory-42.puml | git:PMART_PUML/test/Abstract Factory-42.puml
+,Abstract Factory,dropped,P-MARt,g003,20fe5331790b2b52,backup:PMART_PUML/knowledge_base/Abstract Factory-45.puml | backup:PMART_PUML/test/Abstract Factory-45.puml | git:PMART_PUML/knowledge_base/Abstract Factory-45.puml | git:PMART_PUML/test/Abstract Factory-45.puml
+,Abstract Factory,dropped,dpd_jdt,g002,54d5db32da64ad54,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_3.puml
+,Abstract Factory,dropped,dpd_jdt,g002,0c5c475c2b54ed37,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_7.puml
+,Adapter,dropped,P-MARt,g010,84600ab3487cb914,backup:PMART_PUML/knowledge_base/Adapter-14.puml | git:PMART_PUML/knowledge_base/Adapter-14.puml
+,Adapter,dropped,P-MARt,g010,4f307a091e46b85c,backup:PMART_PUML/knowledge_base/Adapter-15.puml | git:PMART_PUML/knowledge_base/Adapter-15.puml
+,Adapter,dropped,P-MARt,g010,1a2c11a153b1d489,backup:PMART_PUML/knowledge_base/Adapter-18.puml | git:PMART_PUML/knowledge_base/Adapter-18.puml | git:data/Adapter-18.puml
+,Adapter,dropped,P-MARt,g010,d47eb3ec5948b4ee,backup:PMART_PUML/knowledge_base/Adapter-19.puml | git:PMART_PUML/knowledge_base/Adapter-19.puml
+,Adapter,dropped,P-MARt,g010,9eb5ef2ddd2ef652,backup:PMART_PUML/knowledge_base/Adapter-21.puml | git:PMART_PUML/knowledge_base/Adapter-21.puml
+,Adapter,dropped,P-MARt,g010,72fd7efa6b510b68,backup:PMART_PUML/knowledge_base/Adapter-22.puml | git:PMART_PUML/knowledge_base/Adapter-22.puml
+,Adapter,dropped,P-MARt,g010,fbabcb86b027d629,backup:PMART_PUML/knowledge_base/Adapter-23.puml | git:PMART_PUML/knowledge_base/Adapter-23.puml
+,Adapter,dropped,P-MARt,g010,cf6702cd19128541,backup:PMART_PUML/knowledge_base/Adapter-24.puml | git:PMART_PUML/knowledge_base/Adapter-24.puml
+,Adapter,dropped,P-MARt,g010,8623ffff92f09934,backup:PMART_PUML/knowledge_base/Adapter-25.puml | git:PMART_PUML/knowledge_base/Adapter-25.puml
+,Adapter,dropped,P-MARt,g010,6253cbf56c372f41,backup:PMART_PUML/knowledge_base/Adapter-26.puml | git:PMART_PUML/knowledge_base/Adapter-26.puml
+,Adapter,dropped,P-MARt,g010,7df71373366bd17c,backup:PMART_PUML/knowledge_base/Adapter-28.puml | git:PMART_PUML/knowledge_base/Adapter-28.puml
+,Adapter,dropped,P-MARt,g014,66997a8c790116cf,backup:PMART_PUML/knowledge_base/Adapter-55.puml | backup:PMART_PUML/test/Adapter-55.puml | git:PMART_PUML/knowledge_base/Adapter-55.puml | git:PMART_PUML/test/Adapter-55.puml
+,Adapter,dropped,P-MARt,g010,0af9c0f629665f71,git:data/Adapter-14.puml
+,Adapter,dropped,P-MARt,g010,10bb8c2da1bc1b48,git:data/Adapter-15.puml
+,Adapter,dropped,P-MARt,g010,56c3e9dbe967462b,git:data/Adapter-16.puml
+,Adapter,dropped,P-MARt,g010,65945f4cf13e444c,git:data/Adapter-17.puml
+,Adapter,dropped,P-MARt,g010,1453bea35529e577,git:data/Adapter-19.puml
+,Adapter,dropped,P-MARt,g010,03893d9f50204783,git:data/Adapter-21.puml
+,Builder,dropped,dpd_jdt,g023,d60948f06eec4c42,disk:PMART_PUML/puml_test/builder/builder_15.puml
+,Builder,dropped,dpd_jdt,g023,6b4e3aa7263effaa,disk:PMART_PUML/puml_test/builder/builder_5.puml
+,Builder,dropped,dpd_jdt,g023,8da191b6a4f52eea,disk:PMART_PUML/puml_test/builder/builder_7.puml
+,Builder,dropped,dpd_jdt,g023,818491236b7a7d29,disk:PMART_PUML/puml_test/builder/builder_8.puml
+,Builder,dropped,P-MARt,g023,0cb88ea49e3cf370,git:data/Builder-8.puml
+,Command,dropped,P-MARt,g025,d3b358b161b4e95e,backup:PMART_PUML/knowledge_base/Command-3a.puml | git:PMART_PUML/knowledge_base/Command-3a.puml
+,Factory Method,dropped,P-MARt,g038,26ef45c6d30a5c7e,backup:PMART_PUML/knowledge_base/Factory Method-78y.puml | backup:PMART_PUML/knowledge_base/FactoryMethod-78.puml | git:PMART_PUML/knowledge_base/Factory Method-78y.puml | git:PMART_PUML/knowledge_base/FactoryMethod-78.puml
+,Factory Method,dropped,P-MARt,g038,ac5a948eb090bb44,backup:PMART_PUML/knowledge_base/Factory Method-79y.puml | git:PMART_PUML/knowledge_base/Factory Method-79y.puml
+,Factory Method,dropped,dpd_jdt,g038,795a2cd713b2452c,disk:PMART_PUML/puml_test/factorymethod/factorymethod_1.puml
+,Prototype,dropped,P-MARt,g051,020cadcbb6aa1d94,backup:PMART_PUML/knowledge_base/Prototype-83.puml | git:PMART_PUML/knowledge_base/Prototype-83.puml
+,Prototype,dropped,P-MARt,g051,010fd83f95ea892b,backup:PMART_PUML/knowledge_base/Prototype-84.puml | git:PMART_PUML/knowledge_base/Prototype-84.puml
+,Prototype,dropped,dpd_jdt,g051,f5790958cffde976,disk:PMART_PUML/puml_test/prototype/prototype_1.puml
+,Prototype,dropped,dpd_jdt,g051,f1cfc79b244316aa,disk:PMART_PUML/puml_test/prototype/prototype_11.puml
+,Prototype,dropped,dpd_jdt,g051,4d384c36c3a941d9,disk:PMART_PUML/puml_test/prototype/prototype_12.puml
+,Prototype,dropped,dpd_jdt,g051,b4df165e1bae6cc6,disk:PMART_PUML/puml_test/prototype/prototype_13.puml
+,Prototype,dropped,dpd_jdt,g051,857b46591351ff58,disk:PMART_PUML/puml_test/prototype/prototype_14.puml
+,Prototype,dropped,dpd_jdt,g051,b6b5de7ffcdd6033,disk:PMART_PUML/puml_test/prototype/prototype_15.puml
+,Prototype,dropped,dpd_jdt,g051,5e0df23ea6a8c46d,disk:PMART_PUML/puml_test/prototype/prototype_16.puml
+,Prototype,dropped,dpd_jdt,g051,19ec44d7466a77f0,disk:PMART_PUML/puml_test/prototype/prototype_17.puml
+,Prototype,dropped,dpd_jdt,g051,6978dc289e3b4df4,disk:PMART_PUML/puml_test/prototype/prototype_19.puml
+,Prototype,dropped,dpd_jdt,g051,6ae49b2b4af27a64,disk:PMART_PUML/puml_test/prototype/prototype_24.puml
+,Prototype,dropped,dpd_jdt,g051,c2886aa2515001c2,disk:PMART_PUML/puml_test/prototype/prototype_25.puml
+,Prototype,dropped,dpd_jdt,g051,3981e8cf7dd7f1d5,disk:PMART_PUML/puml_test/prototype/prototype_26.puml
+,Prototype,dropped,dpd_jdt,g051,ad0981375e077b89,disk:PMART_PUML/puml_test/prototype/prototype_27.puml
+,Prototype,dropped,dpd_jdt,g051,93753f435ec10a1d,disk:PMART_PUML/puml_test/prototype/prototype_28.puml
+,Prototype,dropped,dpd_jdt,g051,7d10368f4b277f15,disk:PMART_PUML/puml_test/prototype/prototype_30.puml
+,Prototype,dropped,dpd_jdt,g051,9c74ce7f225b6c02,disk:PMART_PUML/puml_test/prototype/prototype_31.puml
+,Prototype,dropped,dpd_jdt,g051,6410fed1ee2321f8,disk:PMART_PUML/puml_test/prototype/prototype_32.puml
+,Prototype,dropped,dpd_jdt,g051,8e96771a2ac83f59,disk:PMART_PUML/puml_test/prototype/prototype_4.puml
+,Prototype,dropped,dpd_jdt,g051,331d71b44bf439fe,disk:PMART_PUML/puml_test/prototype/prototype_6.puml
+,Prototype,dropped,dpd_jdt,g051,959a04784c886f05,disk:PMART_PUML/puml_test/prototype/prototype_8.puml
+,Prototype,dropped,dpd_jdt,g051,d6c57339c5e0bb1f,disk:PMART_PUML/puml_test/prototype/prototype_9.puml
+,Singleton,dropped,dpd_jdt,g064,27f683a13b651210,disk:PMART_PUML/puml_test/singleton/singleton_4.puml
+,Singleton,dropped,P-MARt,g062,71b48f2d9c043737,git:data/Singleton-7y.puml
+,Singleton,dropped,dpd_jdt,g062,f238f06f54313095,git:data/Singleton.name/singleton_5.puml
+Abstract Factory-40.puml,Abstract Factory,test,P-MARt,g002,f7815323929f86e7,backup:PMART_PUML/knowledge_base/Abstract Factory-40.puml | backup:PMART_PUML/test/Abstract Factory-40.puml | git:PMART_PUML/knowledge_base/Abstract Factory-40.puml | git:PMART_PUML/test/Abstract Factory-40.puml
+Abstract Factory-41.puml,Abstract Factory,test,P-MARt,g003,40f0a1fe6e382802,backup:PMART_PUML/knowledge_base/Abstract Factory-41.puml | backup:PMART_PUML/test/Abstract Factory-41.puml | git:PMART_PUML/knowledge_base/Abstract Factory-41.puml | git:PMART_PUML/test/Abstract Factory-41.puml
+Abstract Factory-43.puml,Abstract Factory,test,P-MARt,g003,cec03d68d32ffdc7,backup:PMART_PUML/test/Abstract Factory-43.puml | git:PMART_PUML/knowledge_base/Abstract Factory-43.puml | git:PMART_PUML/test/Abstract Factory-43.puml
+Abstract Factory-48.puml,Abstract Factory,test,P-MARt,g002,931d5f55069e3511,backup:PMART_PUML/knowledge_base/Abstract Factory-48.puml | backup:PMART_PUML/test/Abstract Factory-48.puml | git:PMART_PUML/knowledge_base/Abstract Factory-48.puml | git:PMART_PUML/test/Abstract Factory-48.puml
+Abstract Factory-49.puml,Abstract Factory,test,P-MARt,g007,c235d90e25d3c0c3,backup:PMART_PUML/knowledge_base/Abstract Factory-49.puml | backup:PMART_PUML/test/Abstract Factory-49.puml | git:PMART_PUML/knowledge_base/Abstract Factory-49.puml | git:PMART_PUML/test/Abstract Factory-49.puml
+Abstract Factory-50.puml,Abstract Factory,test,P-MARt,g003,1d613f8fdad2c6ad,backup:PMART_PUML/knowledge_base/Abstract Factory-50.puml | backup:PMART_PUML/test/Abstract Factory-50.puml | git:PMART_PUML/knowledge_base/Abstract Factory-50.puml | git:PMART_PUML/test/Abstract Factory-50.puml
+Abstract Factory-jdt10.puml,Abstract Factory,test,dpd_jdt,g002,6f79ada490c99299,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_10.puml
+Abstract Factory-jdt9.puml,Abstract Factory,test,dpd_jdt,g007,3958a56d06a12ec7,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_9.puml
+Adapter-125.puml,Adapter,test,P-MARt,g080,afb6cf33e0d6b37f,backup:PMART_PUML/test/Adapter-125.puml | git:PMART_PUML/test/Adapter-125.puml
+Adapter-16.puml,Adapter,test,P-MARt,g010,8aa47250f015dfed,backup:PMART_PUML/knowledge_base/Adapter-16.puml | git:PMART_PUML/knowledge_base/Adapter-16.puml
+Adapter-17.puml,Adapter,test,P-MARt,g010,b4fdc19ac8583e2a,backup:PMART_PUML/knowledge_base/Adapter-17.puml | git:PMART_PUML/knowledge_base/Adapter-17.puml
+Adapter-27.puml,Adapter,test,P-MARt,g010,b92935b896b2e24f,backup:PMART_PUML/knowledge_base/Adapter-27.puml | git:PMART_PUML/knowledge_base/Adapter-27.puml
+Adapter-53.puml,Adapter,test,P-MARt,g014,4cbbbad5ad39b3f7,backup:PMART_PUML/knowledge_base/Adapter-53.puml | backup:PMART_PUML/test/Adapter-53.puml | git:PMART_PUML/knowledge_base/Adapter-53.puml | git:PMART_PUML/test/Adapter-53.puml
+Adapter-54.puml,Adapter,test,P-MARt,g014,f634042b95e5081d,backup:PMART_PUML/knowledge_base/Adapter-54.puml | backup:PMART_PUML/test/Adapter-54.puml | git:PMART_PUML/knowledge_base/Adapter-54.puml | git:PMART_PUML/test/Adapter-54.puml
+Adapter-58.puml,Adapter,test,P-MARt,g014,f731940a388a8394,backup:PMART_PUML/knowledge_base/Adapter-58.puml | backup:PMART_PUML/test/Adapter-58.puml | git:PMART_PUML/knowledge_base/Adapter-58.puml | git:PMART_PUML/test/Adapter-58.puml
+Adapter-96.puml,Adapter,test,P-MARt,g018,497b864e3f455c36,backup:PMART_PUML/knowledge_base/Adapter-96.puml | git:PMART_PUML/knowledge_base/Adapter-96.puml
+Builder-8.puml,Builder,test,P-MARt,g023,84f91fdf5c1bd8c7,backup:PMART_PUML/knowledge_base/Builder-8.puml | git:PMART_PUML/knowledge_base/Builder-8.puml
+Builder-jdt13.puml,Builder,test,dpd_jdt,g023,f2327fd867649e58,disk:PMART_PUML/puml_test/builder/builder_13.puml
+Builder-jdt16.puml,Builder,test,dpd_jdt,g023,46810a2ae2b1d9e5,disk:PMART_PUML/puml_test/builder/builder_16.puml
+Builder-jdt6.puml,Builder,test,dpd_jdt,g115,20eaa76a93d37fbb,disk:PMART_PUML/puml_test/builder/builder_6.puml
+Command-113.puml,Command,test,P-MARt,g024,d01ba43780d6728b,backup:PMART_PUML/knowledge_base/Command-113.puml | git:PMART_PUML/knowledge_base/Command-113.puml
+Command-114.puml,Command,test,P-MARt,g024,8c15a0a6ad91b0d4,backup:PMART_PUML/knowledge_base/Command-114.puml | git:PMART_PUML/knowledge_base/Command-114.puml
+Command-3.puml,Command,test,P-MARt,g025,68dac8a0e9d1301c,backup:PMART_PUML/knowledge_base/Command-3.puml | git:PMART_PUML/knowledge_base/Command-3.puml
+Command-3b.puml,Command,test,P-MARt,g025,90b2234b40122d9c,backup:PMART_PUML/knowledge_base/Command-3b.puml | git:PMART_PUML/knowledge_base/Command-3b.puml
+Command-74.puml,Command,test,P-MARt,g025,67f4ef9fb14616a4,backup:PMART_PUML/knowledge_base/Command-74.puml | git:PMART_PUML/knowledge_base/Command-74.puml
+Composite-4.puml,Composite,test,P-MARt,g029,d6faebb3c79fc08d,backup:PMART_PUML/knowledge_base/Composite-4.puml | git:PMART_PUML/knowledge_base/Composite-4.puml
+Composite-75.puml,Composite,test,P-MARt,g031,9da33db0b07ddca3,backup:PMART_PUML/knowledge_base/Composite-75.puml | git:PMART_PUML/knowledge_base/Composite-75.puml
+Factory Method-77.puml,Factory Method,test,P-MARt,g038,c553257b169cdd8c,backup:PMART_PUML/knowledge_base/FactoryMethod-77.puml | git:PMART_PUML/knowledge_base/FactoryMethod-77.puml
+Factory Method-77y.puml,Factory Method,test,P-MARt,g038,47e7ceb8a06aebb8,backup:PMART_PUML/knowledge_base/FactoryMethod-77y.puml | git:PMART_PUML/knowledge_base/FactoryMethod-77y.puml
+Factory Method-79.puml,Factory Method,test,P-MARt,g038,b738a1bb4abc5b12,backup:PMART_PUML/knowledge_base/Factory Method-79.puml | git:PMART_PUML/knowledge_base/Factory Method-79.puml
+Factory Method-jdt7.puml,Factory Method,test,dpd_jdt,g117,225bce9b6001e261,disk:PMART_PUML/puml_test/factorymethod/factorymethod_7.puml
+Iterator-124.puml,Iterator,test,P-MARt,g039,ecf95dd5da632c42,backup:PMART_PUML/knowledge_base/Iterator-124.puml | git:PMART_PUML/knowledge_base/Iterator-124.puml
+Iterator-62.puml,Iterator,test,P-MARt,g042,3143a027db28229b,backup:PMART_PUML/knowledge_base/Iterator-62.puml | backup:PMART_PUML/test/Iterator-62.puml | git:PMART_PUML/knowledge_base/Iterator-62.puml | git:PMART_PUML/test/Iterator-62.puml
+Iterator-63.puml,Iterator,test,P-MARt,g042,2054ac08ff41c3dd,backup:PMART_PUML/knowledge_base/Iterator-63.puml | backup:PMART_PUML/test/Iterator-63.puml | git:PMART_PUML/knowledge_base/Iterator-63.puml | git:PMART_PUML/test/Iterator-63.puml
+Observer-136.puml,Observer,test,P-MARt,g046,a89858bf5e0c7298,backup:PMART_PUML/knowledge_base/Observer-136.puml | git:PMART_PUML/knowledge_base/Observer-136.puml
+Observer-136_2.puml,Observer,test,P-MARt,g046,2f8c8105278231d2,git:data/Observer-136.puml
+Observer-68.puml,Observer,test,P-MARt,g049,d177c92b9a1604c7,backup:PMART_PUML/knowledge_base/Observer-68.puml | git:PMART_PUML/knowledge_base/Observer-68.puml
+Observer-68_2.puml,Observer,test,P-MARt,g049,29f71df2b2a5abcd,git:data/Observer-68.puml
+Prototype-jdt2.puml,Prototype,test,dpd_jdt,g120,16a418ba89209736,disk:PMART_PUML/puml_test/prototype/prototype_2.puml
+Prototype-jdt20.puml,Prototype,test,dpd_jdt,g051,5b1b30e96e606e47,disk:PMART_PUML/puml_test/prototype/prototype_20.puml
+Prototype-jdt21.puml,Prototype,test,dpd_jdt,g121,0e79d30d217f69de,disk:PMART_PUML/puml_test/prototype/prototype_21.puml
+Prototype-jdt23.puml,Prototype,test,dpd_jdt,g051,913a5711eead1d48,disk:PMART_PUML/puml_test/prototype/prototype_23.puml
+Prototype-jdt3.puml,Prototype,test,dpd_jdt,g051,428a85691bb8e0d5,disk:PMART_PUML/puml_test/prototype/prototype_3.puml
+Singleton-33y.puml,Singleton,test,P-MARt,g059,1b475562caf3c049,backup:PMART_PUML/knowledge_base/Singleton-33y.puml | git:PMART_PUML/knowledge_base/Singleton-33y.puml
+Singleton-33y_2.puml,Singleton,test,P-MARt,g059,aad4768c3cd855e8,git:data/Singleton-33y.puml
+Singleton-409.puml,Singleton,test,P-MARt,g093,d311cad138af8f8b,backup:PMART_PUML/test/Singleton-409.puml | git:PMART_PUML/test/Singleton-409.puml
+Singleton-419.puml,Singleton,test,P-MARt,g094,aa503f7d05983c04,backup:PMART_PUML/test/Singleton-419.puml | git:PMART_PUML/test/Singleton-419.puml
+Singleton-438.puml,Singleton,test,P-MARt,g093,476b087c0bbc8948,backup:PMART_PUML/test/Singleton-438.puml | git:PMART_PUML/test/Singleton-438.puml
+Singleton-71y.puml,Singleton,test,P-MARt,g060,2ef2507c0fb84ea5,backup:PMART_PUML/knowledge_base/Singleton-71y.puml | git:PMART_PUML/knowledge_base/Singleton-71y.puml
+Singleton-7y.puml,Singleton,test,P-MARt,g062,cca33dee4985b802,backup:PMART_PUML/knowledge_base/Singleton-7y.puml | git:PMART_PUML/knowledge_base/Singleton-7y.puml
+Singleton-86y.puml,Singleton,test,P-MARt,g064,156966ee192d6398,backup:PMART_PUML/knowledge_base/Singleton-86y.puml | git:PMART_PUML/knowledge_base/Singleton-86y.puml
+Singleton-86y_2.puml,Singleton,test,P-MARt,g064,e699eba48870256b,git:data/Singleton-86y.puml
+Singleton-jdt13_2.puml,Singleton,test,dpd_jdt,g059,74a13255934be1dd,git:data/Singleton.name/singleton_13.puml
+Singleton-jdt16.puml,Singleton,test,dpd_jdt,g131,b105c7f4a4bb9f0e,disk:PMART_PUML/puml_test/singleton/singleton_16.puml
+Singleton-jdt16_2.puml,Singleton,test,dpd_jdt,g131,f47770d98e13e7bf,git:data/Singleton.name/singleton_16.puml
+Singleton-jdt17.puml,Singleton,test,dpd_jdt,g132,af874cf3f77e20c0,disk:PMART_PUML/puml_test/singleton/singleton_17.puml
+Singleton-jdt17_2.puml,Singleton,test,dpd_jdt,g132,fe8bc0c946e0867c,git:data/Singleton.name/singleton_17.puml
+Singleton-jdt2.puml,Singleton,test,dpd_jdt,g134,6961db22895a6904,disk:PMART_PUML/puml_test/singleton/singleton_2.puml
+Singleton-jdt21.puml,Singleton,test,dpd_jdt,g060,050f06bc1148c6d9,disk:PMART_PUML/puml_test/singleton/singleton_21.puml
+Singleton-jdt21_2.puml,Singleton,test,dpd_jdt,g060,961ee2f391fb2d7a,git:data/Singleton.name/singleton_21.puml
+Singleton-jdt24.puml,Singleton,test,dpd_jdt,g136,1d06d928e17243e5,disk:PMART_PUML/puml_test/singleton/singleton_24.puml
+Singleton-jdt24_2.puml,Singleton,test,dpd_jdt,g136,e323e63050fc953b,git:data/Singleton.name/singleton_24.puml
+Singleton-jdt2_2.puml,Singleton,test,dpd_jdt,g134,954032b8a5a146ac,git:data/Singleton.name/singleton_2.puml
+Singleton-jdt4.puml,Singleton,test,dpd_jdt,g064,0a9ff86deffe7cfc,git:data/Singleton.name/singleton_4.puml
+Singleton-jdt5.puml,Singleton,test,dpd_jdt,g062,37c3640e5b544e38,disk:PMART_PUML/puml_test/singleton/singleton_5.puml
+Singleton-jdtCurrentSummary.puml,Singleton,test,dpd_jdt,g136,704f00d741d28953,git:data/Singleton/CurrentSummary.puml
+Singleton-jdtEditorOperations.puml,Singleton,test,dpd_jdt,g134,e44e2c6354f2616a,git:data/Singleton/EditorOperations.puml
+Singleton-jdtIconManager.puml,Singleton,test,dpd_jdt,g062,fcefc3b385532acc,git:data/Singleton/IconManager.puml
+Singleton-jdtTokenEntry.puml,Singleton,test,dpd_jdt,g131,fac39b4f6be08c07,git:data/Singleton/TokenEntry.puml
+State-2050.puml,State,test,P-MARt,g096,ba2b495367692db2,backup:PMART_PUML/test/State-2050.puml | git:PMART_PUML/test/State-2050.puml
+State-35.puml,State,test,P-MARt,g065,12868f8ee5f038b7,backup:PMART_PUML/knowledge_base/State-35.puml | git:PMART_PUML/knowledge_base/State-35.puml
+Strategy-105.puml,Strategy,test,P-MARt,g068,10833aa529672517,backup:PMART_PUML/knowledge_base/Strategy-105.puml | git:PMART_PUML/knowledge_base/Strategy-105.puml
+Strategy-89.puml,Strategy,test,P-MARt,g071,9720b0fde22b2c9a,backup:PMART_PUML/knowledge_base/Strategy-89.puml | git:PMART_PUML/knowledge_base/Strategy-89.puml
+Strategy-91.puml,Strategy,test,P-MARt,g071,fbdac1f86f167ffa,backup:PMART_PUML/knowledge_base/Strategy-91.puml | git:PMART_PUML/knowledge_base/Strategy-91.puml
+Template Method-135.puml,Template Method,test,P-MARt,g075,8e45fec304027ac4,backup:PMART_PUML/knowledge_base/Template Method-135.puml | git:PMART_PUML/knowledge_base/Template Method-135.puml
+Template Method-135y.puml,Template Method,test,P-MARt,g075,fcae421053b00f48,backup:PMART_PUML/knowledge_base/Template Method-135y.puml | git:PMART_PUML/knowledge_base/Template Method-135y.puml
+Template Method-2110.puml,Template Method,test,P-MARt,g105,79cb5525103f08bc,backup:PMART_PUML/test/Template Method-2110.puml | git:PMART_PUML/test/Template Method-2110.puml
+Template Method-2222.puml,Template Method,test,P-MARt,g105,c9a8d8a09dbcad7d,backup:PMART_PUML/test/Template Method-2222.puml | git:PMART_PUML/test/Template Method-2222.puml
+Template Method-2223.puml,Template Method,test,P-MARt,g106,1a9e9d1e42f5427e,backup:PMART_PUML/test/Template Method-2223.puml | git:PMART_PUML/test/Template Method-2223.puml
+Template Method-2225.puml,Template Method,test,P-MARt,g108,2bcaf51376cbe79f,backup:PMART_PUML/test/Template Method-2225.puml | git:PMART_PUML/test/Template Method-2225.puml
+Abstract Factory-1.puml,Abstract Factory,train,P-MARt,g000,a17fc340c0c3b3b0,backup:PMART_PUML/knowledge_base/Abstract Factory-1.puml | git:PMART_PUML/knowledge_base/Abstract Factory-1.puml
+Abstract Factory-39.puml,Abstract Factory,train,P-MARt,g001,1f8ebdf8fac484fa,backup:PMART_PUML/knowledge_base/Abstract Factory-39.puml | backup:PMART_PUML/test/Abstract Factory-39.puml | git:PMART_PUML/knowledge_base/Abstract Factory-39.puml | git:PMART_PUML/test/Abstract Factory-39.puml
+Abstract Factory-44.puml,Abstract Factory,train,P-MARt,g004,cb45e73003c22cda,backup:PMART_PUML/knowledge_base/Abstract Factory-44.puml | backup:PMART_PUML/test/Abstract Factory-44.puml | git:PMART_PUML/knowledge_base/Abstract Factory-44.puml | git:PMART_PUML/test/Abstract Factory-44.puml
+Abstract Factory-46.puml,Abstract Factory,train,P-MARt,g005,b6930e157f37959c,backup:PMART_PUML/knowledge_base/Abstract Factory-46.puml | backup:PMART_PUML/test/Abstract Factory-46.puml | git:PMART_PUML/knowledge_base/Abstract Factory-46.puml | git:PMART_PUML/test/Abstract Factory-46.puml
+Abstract Factory-47.puml,Abstract Factory,train,P-MARt,g006,6638cb8e808d55ac,backup:PMART_PUML/knowledge_base/Abstract Factory-47.puml | backup:PMART_PUML/test/Abstract Factory-47.puml | git:PMART_PUML/knowledge_base/Abstract Factory-47.puml | git:PMART_PUML/test/Abstract Factory-47.puml
+Abstract Factory-95.puml,Abstract Factory,train,P-MARt,g008,a1a29f38779e7aab,backup:PMART_PUML/knowledge_base/Abstract Factory-95.puml | git:PMART_PUML/knowledge_base/Abstract Factory-95.puml
+Abstract Factory-jdt1.puml,Abstract Factory,train,dpd_jdt,g001,3e8967bb34c02796,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_1.puml
+Abstract Factory-jdt11.puml,Abstract Factory,train,dpd_jdt,g006,e5c742047253ef71,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_11.puml
+Abstract Factory-jdt12.puml,Abstract Factory,train,dpd_jdt,g110,bdbd1d90d26fa387,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_12.puml
+Abstract Factory-jdt13.puml,Abstract Factory,train,dpd_jdt,g001,be66f3e8b53fbe3c,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_13.puml
+Abstract Factory-jdt14.puml,Abstract Factory,train,dpd_jdt,g008,e724b30fdc85e9b0,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_14.puml
+Abstract Factory-jdt15.puml,Abstract Factory,train,dpd_jdt,g001,f14cf3324e8e50d1,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_15.puml
+Abstract Factory-jdt16.puml,Abstract Factory,train,dpd_jdt,g001,fc3720bdba79770d,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_16.puml
+Abstract Factory-jdt2.puml,Abstract Factory,train,dpd_jdt,g001,324ea00eb87676af,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_2.puml
+Abstract Factory-jdt4.puml,Abstract Factory,train,dpd_jdt,g111,691d9e11dcfaaf96,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_4.puml
+Abstract Factory-jdt5.puml,Abstract Factory,train,dpd_jdt,g001,f7d5d21da4f253ee,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_5.puml
+Abstract Factory-jdt6.puml,Abstract Factory,train,dpd_jdt,g008,5842827a183c1263,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_6.puml
+Abstract Factory-jdt8.puml,Abstract Factory,train,dpd_jdt,g001,2b568cb7a41e2f5e,disk:PMART_PUML/puml_test/abstractfactory/abstractfactory_8.puml
+Adapter-120.puml,Adapter,train,P-MARt,g079,c5addf959f96beaf,backup:PMART_PUML/test/Adapter-120.puml | git:PMART_PUML/test/Adapter-120.puml
+Adapter-121.puml,Adapter,train,P-MARt,g079,f21d50c17ffaa964,backup:PMART_PUML/test/Adapter-121.puml | git:PMART_PUML/test/Adapter-121.puml
+Adapter-13.puml,Adapter,train,P-MARt,g009,f9733d123cdc453f,backup:PMART_PUML/knowledge_base/Adapter-13.puml | git:PMART_PUML/knowledge_base/Adapter-13.puml
+Adapter-13_2.puml,Adapter,train,P-MARt,g009,5f832cae98baf31f,git:data/Adapter-13.puml
+Adapter-2868.puml,Adapter,train,P-MARt,g081,6a719259861c3915,backup:PMART_PUML/test/Adapter-2868.puml | git:PMART_PUML/test/Adapter-2868.puml
+Adapter-29.puml,Adapter,train,P-MARt,g011,ee3ed5aa4feb926c,backup:PMART_PUML/knowledge_base/Adapter-29.puml | git:PMART_PUML/knowledge_base/Adapter-29.puml
+Adapter-411.puml,Adapter,train,P-MARt,g081,3fe236b14acb6dcf,backup:PMART_PUML/test/Adapter-411.puml | git:PMART_PUML/test/Adapter-411.puml
+Adapter-430.puml,Adapter,train,P-MARt,g081,c4f3a831823f0590,backup:PMART_PUML/test/Adapter-430.puml | git:PMART_PUML/test/Adapter-430.puml
+Adapter-51.puml,Adapter,train,P-MARt,g012,c7b3d4c23912c6ff,backup:PMART_PUML/knowledge_base/Adapter-51.puml | backup:PMART_PUML/test/Adapter-51.puml | git:PMART_PUML/knowledge_base/Adapter-51.puml | git:PMART_PUML/test/Adapter-51.puml
+Adapter-52.puml,Adapter,train,P-MARt,g013,cc307c3defa47c80,backup:PMART_PUML/knowledge_base/Adapter-52.puml | backup:PMART_PUML/test/Adapter-52.puml | git:PMART_PUML/knowledge_base/Adapter-52.puml | git:PMART_PUML/test/Adapter-52.puml
+Adapter-56.puml,Adapter,train,P-MARt,g015,8966a80a03434c40,backup:PMART_PUML/knowledge_base/Adapter-56.puml | backup:PMART_PUML/test/Adapter-56.puml | git:PMART_PUML/knowledge_base/Adapter-56.puml | git:PMART_PUML/test/Adapter-56.puml
+Adapter-57.puml,Adapter,train,P-MARt,g016,2e4d484ac7ed529b,backup:PMART_PUML/knowledge_base/Adapter-57.puml | backup:PMART_PUML/test/Adapter-57.puml | git:PMART_PUML/knowledge_base/Adapter-57.puml | git:PMART_PUML/test/Adapter-57.puml
+Adapter-73.puml,Adapter,train,P-MARt,g017,b791cb68a5b8ccf9,backup:PMART_PUML/knowledge_base/Adapter-73.puml | git:PMART_PUML/knowledge_base/Adapter-73.puml
+Adapter-97.puml,Adapter,train,P-MARt,g019,565c9e7127d8fb83,backup:PMART_PUML/knowledge_base/Adapter-97.puml | git:PMART_PUML/knowledge_base/Adapter-97.puml
+Builder-126.puml,Builder,train,P-MARt,g020,bfcde9de6b4cd963,backup:PMART_PUML/knowledge_base/Builder-126.puml | git:PMART_PUML/knowledge_base/Builder-126.puml | git:data/Builder-126.puml
+Builder-127.puml,Builder,train,P-MARt,g020,0910d04b0b62c8d3,backup:PMART_PUML/knowledge_base/Builder-127.puml | git:PMART_PUML/knowledge_base/Builder-127.puml
+Builder-127_2.puml,Builder,train,P-MARt,g020,7b73d69b9092b069,git:data/Builder-127.puml
+Builder-2.puml,Builder,train,P-MARt,g021,cf85b872e1efceb8,backup:PMART_PUML/knowledge_base/Builder-2.puml | git:PMART_PUML/knowledge_base/Builder-2.puml
+Builder-2_2.puml,Builder,train,P-MARt,g021,1590f33c297801a7,git:data/Builder-2.puml
+Builder-2a.puml,Builder,train,P-MARt,g021,f9b1e9cf46e6dd67,backup:PMART_PUML/knowledge_base/Builder-2a.puml | git:PMART_PUML/knowledge_base/Builder-2a.puml | git:data/Builder-2a.puml
+Builder-31.puml,Builder,train,P-MARt,g022,44de836327735d2a,backup:PMART_PUML/knowledge_base/Builder-31.puml | git:PMART_PUML/knowledge_base/Builder-31.puml
+Builder-31_2.puml,Builder,train,P-MARt,g022,0347cddbc8d8cd30,git:data/Builder-31.puml
+Builder-jdt0.puml,Builder,train,dpd_jdt,g021,f0e67b89a1736fb3,disk:PMART_PUML/puml_test/builder/builder_0.puml
+Builder-jdt1.puml,Builder,train,dpd_jdt,g021,111729a8c8161966,disk:PMART_PUML/puml_test/builder/builder_1.puml
+Builder-jdt10.puml,Builder,train,dpd_jdt,g022,45361a1fcc44a759,disk:PMART_PUML/puml_test/builder/builder_10.puml
+Builder-jdt11.puml,Builder,train,dpd_jdt,g022,809c458d4dff9e52,disk:PMART_PUML/puml_test/builder/builder_11.puml
+Builder-jdt12.puml,Builder,train,dpd_jdt,g020,1efae8764057f714,disk:PMART_PUML/puml_test/builder/builder_12.puml
+Builder-jdt14.puml,Builder,train,dpd_jdt,g112,6ae57eb11b23bfc3,disk:PMART_PUML/puml_test/builder/builder_14.puml
+Builder-jdt17.puml,Builder,train,dpd_jdt,g113,678880f184be3f10,disk:PMART_PUML/puml_test/builder/builder_17.puml
+Builder-jdt2.puml,Builder,train,dpd_jdt,g114,c06e5822f1b0b1e4,disk:PMART_PUML/puml_test/builder/builder_2.puml
+Builder-jdt3.puml,Builder,train,dpd_jdt,g022,cdbe69faf0319e0d,disk:PMART_PUML/puml_test/builder/builder_3.puml
+Builder-jdt4.puml,Builder,train,dpd_jdt,g020,60b6e6b967c967e9,disk:PMART_PUML/puml_test/builder/builder_4.puml
+Builder-jdt9.puml,Builder,train,dpd_jdt,g113,6db1ab49fba5f0d2,disk:PMART_PUML/puml_test/builder/builder_9.puml
+Command-412.puml,Command,train,P-MARt,g082,2d1c6338a8da77ee,backup:PMART_PUML/test/Command-412.puml | git:PMART_PUML/test/Command-412.puml
+Command-415.puml,Command,train,P-MARt,g083,d950dbcb4400f016,backup:PMART_PUML/test/Command-415.puml | git:PMART_PUML/test/Command-415.puml
+Command-417.puml,Command,train,P-MARt,g083,66ad90902ea7c161,backup:PMART_PUML/test/Command-417.puml | git:PMART_PUML/test/Command-417.puml
+Command-425.puml,Command,train,P-MARt,g082,6b17d58c3728eaf3,backup:PMART_PUML/test/Command-425.puml | git:PMART_PUML/test/Command-425.puml
+Command-59.puml,Command,train,P-MARt,g026,9470e5ccf28fd252,backup:PMART_PUML/knowledge_base/Command-59.puml | backup:PMART_PUML/test/Command-59.puml | git:PMART_PUML/knowledge_base/Command-59.puml | git:PMART_PUML/test/Command-59.puml
+Composite-128.puml,Composite,train,P-MARt,g027,30e69d79bc7d9a8f,backup:PMART_PUML/knowledge_base/Composite-128.puml | git:PMART_PUML/knowledge_base/Composite-128.puml
+Composite-129.puml,Composite,train,P-MARt,g028,cf2a6f83231bad38,backup:PMART_PUML/knowledge_base/Composite-129.puml | git:PMART_PUML/knowledge_base/Composite-129.puml
+Composite-65.puml,Composite,train,P-MARt,g030,93c719fd568424ea,backup:PMART_PUML/knowledge_base/Composite-65.puml | git:PMART_PUML/knowledge_base/Composite-65.puml
+Composite-98.puml,Composite,train,P-MARt,g032,3560f0406acf23c0,backup:PMART_PUML/knowledge_base/Composite-98.puml | git:PMART_PUML/knowledge_base/Composite-98.puml
+Decorator-66.puml,Decorator,train,P-MARt,g033,11bf286f1ee5997b,backup:PMART_PUML/knowledge_base/Decorator-66.puml | git:PMART_PUML/knowledge_base/Decorator-66.puml
+Decorator-76.puml,Decorator,train,P-MARt,g034,8967572be01e6e9e,backup:PMART_PUML/knowledge_base/Decorator-76.puml | git:PMART_PUML/knowledge_base/Decorator-76.puml
+Factory Method-100.puml,Factory Method,train,P-MARt,g035,ca2851b4ae26182f,backup:PMART_PUML/knowledge_base/Factory Method-100.puml | backup:PMART_PUML/knowledge_base/Factory Method-100y.puml | git:PMART_PUML/knowledge_base/Factory Method-100.puml | git:PMART_PUML/knowledge_base/Factory Method-100y.puml
+Factory Method-130.puml,Factory Method,train,P-MARt,g036,61c8ec557b59a04c,backup:PMART_PUML/knowledge_base/Factory Method-130.puml | git:PMART_PUML/knowledge_base/Factory Method-130.puml
+Factory Method-130y.puml,Factory Method,train,P-MARt,g036,4e7c94195b746e4c,backup:PMART_PUML/knowledge_base/Factory Method-130y.puml | git:PMART_PUML/knowledge_base/Factory Method-130y.puml
+Factory Method-131.puml,Factory Method,train,P-MARt,g037,c058695c55e6f239,backup:PMART_PUML/knowledge_base/Factory Method-131.puml | backup:PMART_PUML/knowledge_base/Factory Method-131y.puml | git:PMART_PUML/knowledge_base/Factory Method-131.puml | git:PMART_PUML/knowledge_base/Factory Method-131y.puml
+Factory Method-132.puml,Factory Method,train,P-MARt,g037,69a59cbff1b02bcd,backup:PMART_PUML/knowledge_base/Factory Method-132.puml | backup:PMART_PUML/knowledge_base/Factory Method-132y.puml | git:PMART_PUML/knowledge_base/Factory Method-132.puml | git:PMART_PUML/knowledge_base/Factory Method-132y.puml
+Factory Method-2020.puml,Factory Method,train,P-MARt,g084,4624f64dfc82ea81,backup:PMART_PUML/test/Factory Method-2020.puml | git:PMART_PUML/test/Factory Method-2020.puml
+Factory Method-418.puml,Factory Method,train,P-MARt,g085,2faef25d1dd82773,backup:PMART_PUML/test/Factory Method-418.puml | git:PMART_PUML/test/Factory Method-418.puml
+Factory Method-jdt10.puml,Factory Method,train,dpd_jdt,g035,5adf9a945f6d8d28,disk:PMART_PUML/puml_test/factorymethod/factorymethod_10.puml
+Factory Method-jdt11.puml,Factory Method,train,dpd_jdt,g035,baa5ccf508e60303,disk:PMART_PUML/puml_test/factorymethod/factorymethod_11.puml
+Factory Method-jdt2.puml,Factory Method,train,dpd_jdt,g035,0807ab172afa8233,disk:PMART_PUML/puml_test/factorymethod/factorymethod_2.puml
+Factory Method-jdt3.puml,Factory Method,train,dpd_jdt,g035,8e159ee00b857fe7,disk:PMART_PUML/puml_test/factorymethod/factorymethod_3.puml
+Factory Method-jdt4.puml,Factory Method,train,dpd_jdt,g037,5f497886ffb61c71,disk:PMART_PUML/puml_test/factorymethod/factorymethod_4.puml
+Factory Method-jdt5.puml,Factory Method,train,dpd_jdt,g035,91974da9b6e68496,disk:PMART_PUML/puml_test/factorymethod/factorymethod_5.puml
+Factory Method-jdt6.puml,Factory Method,train,dpd_jdt,g116,0e196c6a851244af,disk:PMART_PUML/puml_test/factorymethod/factorymethod_6.puml
+Factory Method-jdt8.puml,Factory Method,train,dpd_jdt,g035,b75d1dfffe6608b0,disk:PMART_PUML/puml_test/factorymethod/factorymethod_8.puml
+Factory Method-jdt9.puml,Factory Method,train,dpd_jdt,g035,3d94cbfe99f1788c,disk:PMART_PUML/puml_test/factorymethod/factorymethod_9.puml
+Iterator-133.puml,Iterator,train,P-MARt,g040,d80c7243ba6a18ed,backup:PMART_PUML/knowledge_base/Iterator-133.puml | git:PMART_PUML/knowledge_base/Iterator-133.puml
+Iterator-401.puml,Iterator,train,P-MARt,g086,32b2f8c8ec17aa7e,backup:PMART_PUML/test/Iterator-401.puml | git:PMART_PUML/test/Iterator-401.puml
+Iterator-429.puml,Iterator,train,P-MARt,g086,c0d811c2aac980f3,backup:PMART_PUML/test/Iterator-429.puml | git:PMART_PUML/test/Iterator-429.puml
+Iterator-60.puml,Iterator,train,P-MARt,g041,5c22b74a147170e5,backup:PMART_PUML/knowledge_base/Iterator-60.puml | backup:PMART_PUML/test/Iterator-60.puml | git:PMART_PUML/knowledge_base/Iterator-60.puml | git:PMART_PUML/test/Iterator-60.puml
+Iterator-64.puml,Iterator,train,P-MARt,g043,9dbe23fecb9470a0,backup:PMART_PUML/knowledge_base/Iterator-64.puml | backup:PMART_PUML/test/Iterator-64.puml | git:PMART_PUML/knowledge_base/Iterator-64.puml | git:PMART_PUML/test/Iterator-64.puml
+Iterator-67.puml,Iterator,train,P-MARt,g044,a54f38f1f731c7b5,backup:PMART_PUML/knowledge_base/Iterator-67.puml | git:PMART_PUML/knowledge_base/Iterator-67.puml
+Observer-10.puml,Observer,train,P-MARt,g045,2d7cf7f87c2356c3,backup:PMART_PUML/knowledge_base/Observer-10.puml | git:PMART_PUML/knowledge_base/Observer-10.puml
+Observer-101.puml,Observer,train,P-MARt,g045,bf74f4e5abaf4c33,backup:PMART_PUML/knowledge_base/Observer-101.puml | git:PMART_PUML/knowledge_base/Observer-101.puml
+Observer-137.puml,Observer,train,P-MARt,g047,134d4015c4bfaa2b,backup:PMART_PUML/knowledge_base/Observer-137.puml | git:PMART_PUML/knowledge_base/Observer-137.puml
+Observer-137_2.puml,Observer,train,P-MARt,g047,3449dc9259f4e26b,git:data/Observer-137.puml
+Observer-6.puml,Observer,train,P-MARt,g048,ceca907f4623b8aa,backup:PMART_PUML/knowledge_base/Observer-6.puml | git:PMART_PUML/knowledge_base/Observer-6.puml
+Observer-69.puml,Observer,train,P-MARt,g045,ca8ab0b262cd1935,backup:PMART_PUML/knowledge_base/Observer-69.puml | git:PMART_PUML/knowledge_base/Observer-69.puml
+Observer-6_2.puml,Observer,train,P-MARt,g048,39cbd2863de4a7aa,git:data/Observer-6.puml
+Observer-70.puml,Observer,train,P-MARt,g045,6782aba6a8261f45,backup:PMART_PUML/knowledge_base/Observer-70.puml | git:PMART_PUML/knowledge_base/Observer-70.puml
+Observer-81.puml,Observer,train,P-MARt,g050,54f0496113589d7e,backup:PMART_PUML/knowledge_base/Observer-81.puml | git:PMART_PUML/knowledge_base/Observer-81.puml
+Observer-81_2.puml,Observer,train,P-MARt,g050,2b78c86a5a709de7,git:data/Observer-81.puml
+Observer-82.puml,Observer,train,P-MARt,g050,2a357680b9350739,backup:PMART_PUML/knowledge_base/Observer-82.puml | git:PMART_PUML/knowledge_base/Observer-82.puml
+Observer-82b.puml,Observer,train,P-MARt,g050,85eb695c5ebf22fa,backup:PMART_PUML/knowledge_base/Observer-82b.puml | git:PMART_PUML/knowledge_base/Observer-82b.puml
+Observer-9.puml,Observer,train,P-MARt,g045,42d8f7256bfcf267,backup:PMART_PUML/knowledge_base/Observer-9.puml | git:PMART_PUML/knowledge_base/Observer-9.puml
+Observer-9_2.puml,Observer,train,P-MARt,g045,252eaef2b4432a46,git:data/Observer-9.puml
+Prototype-jdt10.puml,Prototype,train,dpd_jdt,g118,b4b0058ebb80ef1c,disk:PMART_PUML/puml_test/prototype/prototype_10.puml
+Prototype-jdt18.puml,Prototype,train,dpd_jdt,g119,8e8f67be6af13058,disk:PMART_PUML/puml_test/prototype/prototype_18.puml
+Prototype-jdt22.puml,Prototype,train,dpd_jdt,g122,202b6d446e619a53,disk:PMART_PUML/puml_test/prototype/prototype_22.puml
+Prototype-jdt29.puml,Prototype,train,dpd_jdt,g123,d3a2962b538877c2,disk:PMART_PUML/puml_test/prototype/prototype_29.puml
+Prototype-jdt5.puml,Prototype,train,dpd_jdt,g124,2c7573b56f1d0c06,disk:PMART_PUML/puml_test/prototype/prototype_5.puml
+Prototype-jdt7.puml,Prototype,train,dpd_jdt,g125,f9f501d3fbccf514,disk:PMART_PUML/puml_test/prototype/prototype_7.puml
+Proxy-134.puml,Proxy,train,P-MARt,g052,05e4283a436b533b,backup:PMART_PUML/knowledge_base/Proxy-134.puml | git:PMART_PUML/knowledge_base/Proxy-134.puml
+Proxy-2040.puml,Proxy,train,P-MARt,g087,cd19aa46be320287,backup:PMART_PUML/test/Proxy-2040.puml | git:PMART_PUML/test/Proxy-2040.puml
+Proxy-400.puml,Proxy,train,P-MARt,g087,e32e950dd84c3840,backup:PMART_PUML/test/Proxy-400.puml | git:PMART_PUML/test/Proxy-400.puml
+Proxy-424.puml,Proxy,train,P-MARt,g087,dcdccac0289167aa,backup:PMART_PUML/test/Proxy-424.puml | git:PMART_PUML/test/Proxy-424.puml
+Singleton-102y.puml,Singleton,train,P-MARt,g053,89c5d044e0d3c0a1,backup:PMART_PUML/knowledge_base/Singleton-102y.puml | git:PMART_PUML/knowledge_base/Singleton-102y.puml
+Singleton-102y_2.puml,Singleton,train,P-MARt,g053,f9f8cda582bf9790,git:data/Singleton-102y.puml
+Singleton-103y.puml,Singleton,train,P-MARt,g054,6e2a35b3a7a7ee2e,backup:PMART_PUML/knowledge_base/Singleton-103y.puml | git:PMART_PUML/knowledge_base/Singleton-103y.puml
+Singleton-103y_2.puml,Singleton,train,P-MARt,g054,df403083d7c5cf4e,git:data/Singleton-103y.puml
+Singleton-104y.puml,Singleton,train,P-MARt,g055,9294980024bc5111,backup:PMART_PUML/knowledge_base/Singleton-104y.puml | git:PMART_PUML/knowledge_base/Singleton-104y.puml
+Singleton-110y.puml,Singleton,train,P-MARt,g056,c2ba1d4979db794c,backup:PMART_PUML/knowledge_base/Singleton-110y.puml | git:PMART_PUML/knowledge_base/Singleton-110y.puml | git:data/Singleton-110y.puml
+Singleton-11y.puml,Singleton,train,P-MARt,g057,0761c34503a76392,backup:PMART_PUML/knowledge_base/Singleton-11y.puml | git:PMART_PUML/knowledge_base/Singleton-11y.puml
+Singleton-11y_2.puml,Singleton,train,P-MARt,g057,ef5f92cd20e6ce73,git:data/Singleton-11y.puml
+Singleton-12y.puml,Singleton,train,P-MARt,g058,3401d1de1ef22eb0,backup:PMART_PUML/knowledge_base/Singleton-12y.puml | git:PMART_PUML/knowledge_base/Singleton-12y.puml
+Singleton-404.puml,Singleton,train,P-MARt,g088,27b52093412b91a4,backup:PMART_PUML/test/Singleton-404.puml | git:PMART_PUML/test/Singleton-404.puml
+Singleton-405.puml,Singleton,train,P-MARt,g089,38727cd4984cf8d2,backup:PMART_PUML/test/Singleton-405.puml | git:PMART_PUML/test/Singleton-405.puml
+Singleton-406.puml,Singleton,train,P-MARt,g090,49e85a80acdf05f2,backup:PMART_PUML/test/Singleton-406.puml | git:PMART_PUML/test/Singleton-406.puml
+Singleton-407.puml,Singleton,train,P-MARt,g091,81b8e74d6b255754,backup:PMART_PUML/test/Singleton-407.puml | git:PMART_PUML/test/Singleton-407.puml
+Singleton-408.puml,Singleton,train,P-MARt,g092,a74b6f1146a03c3d,backup:PMART_PUML/test/Singleton-408.puml | git:PMART_PUML/test/Singleton-408.puml
+Singleton-423.puml,Singleton,train,P-MARt,g095,b41697a6ec161383,backup:PMART_PUML/test/Singleton-423.puml | git:PMART_PUML/test/Singleton-423.puml
+Singleton-433.puml,Singleton,train,P-MARt,g088,4c155e234789d805,backup:PMART_PUML/test/Singleton-433.puml | git:PMART_PUML/test/Singleton-433.puml
+Singleton-434.puml,Singleton,train,P-MARt,g089,6841620166b368ae,backup:PMART_PUML/test/Singleton-434.puml | git:PMART_PUML/test/Singleton-434.puml
+Singleton-435.puml,Singleton,train,P-MARt,g090,d71fec426a9d0b34,backup:PMART_PUML/test/Singleton-435.puml | git:PMART_PUML/test/Singleton-435.puml
+Singleton-436.puml,Singleton,train,P-MARt,g091,a7164f1398229d89,backup:PMART_PUML/test/Singleton-436.puml | git:PMART_PUML/test/Singleton-436.puml
+Singleton-437.puml,Singleton,train,P-MARt,g092,0dfa7b6842e4479d,backup:PMART_PUML/test/Singleton-437.puml | git:PMART_PUML/test/Singleton-437.puml
+Singleton-72y.puml,Singleton,train,P-MARt,g061,0beb7f55539e792d,backup:PMART_PUML/knowledge_base/Singleton-72y.puml | git:PMART_PUML/knowledge_base/Singleton-72y.puml
+Singleton-85y.puml,Singleton,train,P-MARt,g063,bc74b839fb444607,backup:PMART_PUML/knowledge_base/Singleton-85y.puml | git:PMART_PUML/knowledge_base/Singleton-85y.puml | git:data/Singleton-85y.puml
+Singleton-jdt1.puml,Singleton,train,dpd_jdt,g058,5b3bde6d1e95a8a9,disk:PMART_PUML/puml_test/singleton/singleton_1.puml
+Singleton-jdt10.puml,Singleton,train,dpd_jdt,g126,348be7ee60fced22,disk:PMART_PUML/puml_test/singleton/singleton_10.puml
+Singleton-jdt10_2.puml,Singleton,train,dpd_jdt,g126,92444592c0728078,git:data/Singleton.name/singleton_10.puml
+Singleton-jdt11.puml,Singleton,train,dpd_jdt,g127,938bb1ffbe07a203,disk:PMART_PUML/puml_test/singleton/singleton_11.puml
+Singleton-jdt11_2.puml,Singleton,train,dpd_jdt,g127,386fd8abefd249ae,git:data/Singleton.name/singleton_11.puml
+Singleton-jdt12.puml,Singleton,train,dpd_jdt,g057,2434c731ef393a1a,disk:PMART_PUML/puml_test/singleton/singleton_12.puml
+Singleton-jdt12_2.puml,Singleton,train,dpd_jdt,g057,eeddf36d326867c6,git:data/Singleton.name/singleton_12.puml
+Singleton-jdt13.puml,Singleton,train,dpd_jdt,g128,b07cf09970855fde,disk:PMART_PUML/puml_test/singleton/singleton_13.puml
+Singleton-jdt14.puml,Singleton,train,dpd_jdt,g129,d93e2fcaf054dffa,disk:PMART_PUML/puml_test/singleton/singleton_14.puml
+Singleton-jdt14_2.puml,Singleton,train,dpd_jdt,g129,edf7004eee478268,git:data/Singleton.name/singleton_14.puml
+Singleton-jdt15.puml,Singleton,train,dpd_jdt,g130,dc7d7121b5693895,disk:PMART_PUML/puml_test/singleton/singleton_15.puml
+Singleton-jdt15_2.puml,Singleton,train,dpd_jdt,g130,fcba9d44d61ebcbc,git:data/Singleton.name/singleton_15.puml
+Singleton-jdt18.puml,Singleton,train,dpd_jdt,g133,6e0cf446bdc874f7,disk:PMART_PUML/puml_test/singleton/singleton_18.puml
+Singleton-jdt18_2.puml,Singleton,train,dpd_jdt,g133,f1e1ac7f70258da2,git:data/Singleton.name/singleton_18.puml
+Singleton-jdt19.puml,Singleton,train,dpd_jdt,g061,8a6151251c630d71,disk:PMART_PUML/puml_test/singleton/singleton_19.puml
+Singleton-jdt19_2.puml,Singleton,train,dpd_jdt,g061,8ceb73f573695c2d,git:data/Singleton.name/singleton_19.puml
+Singleton-jdt1_2.puml,Singleton,train,dpd_jdt,g058,a6d411708a2812d2,git:data/Singleton.name/singleton_1.puml
+Singleton-jdt20.puml,Singleton,train,dpd_jdt,g135,4e1ea25ee63bd1f3,disk:PMART_PUML/puml_test/singleton/singleton_20.puml
+Singleton-jdt20_2.puml,Singleton,train,dpd_jdt,g135,fa0f55700175858d,git:data/Singleton.name/singleton_20.puml
+Singleton-jdt22.puml,Singleton,train,dpd_jdt,g063,0eca1ff2b0280048,disk:PMART_PUML/puml_test/singleton/singleton_22.puml
+Singleton-jdt22_2.puml,Singleton,train,dpd_jdt,g063,881643ad84a48362,git:data/Singleton.name/singleton_22.puml
+Singleton-jdt23.puml,Singleton,train,dpd_jdt,g055,1b074c739a31635e,disk:PMART_PUML/puml_test/singleton/singleton_23.puml
+Singleton-jdt23_2.puml,Singleton,train,dpd_jdt,g055,2eee6d492ce49b74,git:data/Singleton.name/singleton_23.puml
+Singleton-jdt25.puml,Singleton,train,dpd_jdt,g053,e9d5fbff3f28c99c,disk:PMART_PUML/puml_test/singleton/singleton_25.puml
+Singleton-jdt25_2.puml,Singleton,train,dpd_jdt,g053,d42a9bcd48ef195c,git:data/Singleton.name/singleton_25.puml
+Singleton-jdt3.puml,Singleton,train,dpd_jdt,g054,c0c889cd5aa02b83,disk:PMART_PUML/puml_test/singleton/singleton_3.puml
+Singleton-jdt3_2.puml,Singleton,train,dpd_jdt,g054,b7ef3f8dbd757a38,git:data/Singleton.name/singleton_3.puml
+Singleton-jdt6.puml,Singleton,train,dpd_jdt,g137,7026e63a417ff5be,disk:PMART_PUML/puml_test/singleton/singleton_6.puml
+Singleton-jdt6_2.puml,Singleton,train,dpd_jdt,g137,f04a8446979b9cf5,git:data/Singleton.name/singleton_6.puml
+Singleton-jdt7.puml,Singleton,train,dpd_jdt,g056,2f801c7851e2090c,disk:PMART_PUML/puml_test/singleton/singleton_7.puml
+Singleton-jdt7_2.puml,Singleton,train,dpd_jdt,g056,11a07b2d31f911f1,git:data/Singleton.name/singleton_7.puml
+Singleton-jdt8.puml,Singleton,train,dpd_jdt,g138,daee5cfc4b8cf83d,disk:PMART_PUML/puml_test/singleton/singleton_8.puml
+Singleton-jdt8_2.puml,Singleton,train,dpd_jdt,g138,4b6017ade6b6f982,git:data/Singleton.name/singleton_8.puml
+Singleton-jdt9.puml,Singleton,train,dpd_jdt,g139,8e30305b508fbd08,disk:PMART_PUML/puml_test/singleton/singleton_9.puml
+Singleton-jdt9_2.puml,Singleton,train,dpd_jdt,g139,858867ae16554d06,git:data/Singleton.name/singleton_9.puml
+Singleton-jdtLabelSizeComputation.puml,Singleton,train,dpd_jdt,g137,7d2d2ccd97792793,git:data/Singleton/LabelSizeComputation.puml
+Singleton-jdtPackageListFilter.puml,Singleton,train,dpd_jdt,g138,03fb3c51287d0c2f,git:data/Singleton/PackageListFilter.puml
+Singleton-jdtPackageSelectorPanel.puml,Singleton,train,dpd_jdt,g139,61b2e7adae7659ad,git:data/Singleton/PackageSelectorPanel.puml
+Singleton-jdtRefactoringFactory.puml,Singleton,train,dpd_jdt,g126,103db5076154c14f,git:data/Singleton/RefactoringFactory.puml
+Singleton-jdtRefactoryNodeViewerFactory.puml,Singleton,train,dpd_jdt,g127,05f65f86505de4ae,git:data/Singleton/RefactoryNodeViewerFactory.puml
+Singleton-jdtRequiredTags.puml,Singleton,train,dpd_jdt,g129,274bc3cf69c5b83b,git:data/Singleton/RequiredTags.puml
+Singleton-jdtSourceBrowser.puml,Singleton,train,dpd_jdt,g130,3172552537e40b7d,git:data/Singleton/SourceBrowser.puml
+Singleton-jdtUndoStack.puml,Singleton,train,dpd_jdt,g133,165e94ff4ef15a9b,git:data/Singleton/UndoStack.puml
+Singleton-jdtVersionControlCache.puml,Singleton,train,dpd_jdt,g135,1beaa9111d527196,git:data/Singleton/VersionControlCache.puml
+State-2079.puml,State,train,P-MARt,g097,1eead1c3429a54c9,backup:PMART_PUML/test/State-2079.puml | git:PMART_PUML/test/State-2079.puml
+State-2085.puml,State,train,P-MARt,g098,2148764653d86123,backup:PMART_PUML/test/State-2085.puml | git:PMART_PUML/test/State-2085.puml
+State-36.puml,State,train,P-MARt,g066,e877c452a9ac9258,backup:PMART_PUML/knowledge_base/State-36.puml | git:PMART_PUML/knowledge_base/State-36.puml
+State-87.puml,State,train,P-MARt,g067,53a8a78fde7e7a8e,backup:PMART_PUML/knowledge_base/State-87.puml | git:PMART_PUML/knowledge_base/State-87.puml
+State-88.puml,State,train,P-MARt,g067,8e95c7fbc1f2db3d,backup:PMART_PUML/knowledge_base/State-88.puml | git:PMART_PUML/knowledge_base/State-88.puml
+State-88b.puml,State,train,P-MARt,g067,9ad45c655c89c464,backup:PMART_PUML/knowledge_base/State-88b.puml | git:PMART_PUML/knowledge_base/State-88b.puml
+Strategy-122.puml,Strategy,train,P-MARt,g069,51be2347935ced2a,backup:PMART_PUML/knowledge_base/Strategy-122.puml | git:PMART_PUML/knowledge_base/Strategy-122.puml
+Strategy-123.puml,Strategy,train,P-MARt,g070,01abe08c30b3ea75,backup:PMART_PUML/knowledge_base/Strategy-123.puml | git:PMART_PUML/knowledge_base/Strategy-123.puml
+Strategy-2070.puml,Strategy,train,P-MARt,g099,09eb1805dd116a86,backup:PMART_PUML/test/Strategy-2070.puml | git:PMART_PUML/test/Strategy-2070.puml
+Strategy-2071.puml,Strategy,train,P-MARt,g100,0d9d6b417774c9a0,backup:PMART_PUML/test/Strategy-2071.puml | git:PMART_PUML/test/Strategy-2071.puml
+Strategy-414.puml,Strategy,train,P-MARt,g101,efc4d9abc1f2a3ef,backup:PMART_PUML/test/Strategy-414.puml | git:PMART_PUML/test/Strategy-414.puml
+Strategy-427.puml,Strategy,train,P-MARt,g101,72b73bf6b784bff0,backup:PMART_PUML/test/Strategy-427.puml | git:PMART_PUML/test/Strategy-427.puml
+Strategy-90.puml,Strategy,train,P-MARt,g072,e26e4d1e678d7341,backup:PMART_PUML/knowledge_base/Strategy-90.puml | git:PMART_PUML/knowledge_base/Strategy-90.puml
+Strategy-92.puml,Strategy,train,P-MARt,g072,1b56988f559b3781,backup:PMART_PUML/knowledge_base/Strategy-92.puml | git:PMART_PUML/knowledge_base/Strategy-92.puml
+Template Method-106.puml,Template Method,train,P-MARt,g073,0ce82c030288ebcd,backup:PMART_PUML/knowledge_base/Template Method-106.puml | backup:PMART_PUML/knowledge_base/Template Method-106y.puml | git:PMART_PUML/knowledge_base/Template Method-106.puml | git:PMART_PUML/knowledge_base/Template Method-106y.puml
+Template Method-107.puml,Template Method,train,P-MARt,g073,d88aff8b5ae73cea,backup:PMART_PUML/knowledge_base/Template Method-107.puml | backup:PMART_PUML/knowledge_base/Template Method-107y.puml | git:PMART_PUML/knowledge_base/Template Method-107.puml | git:PMART_PUML/knowledge_base/Template Method-107y.puml
+Template Method-108.puml,Template Method,train,P-MARt,g073,e9eb6d40e493860d,backup:PMART_PUML/knowledge_base/Template Method-108.puml | backup:PMART_PUML/knowledge_base/Template Method-108y.puml | git:PMART_PUML/knowledge_base/Template Method-108.puml | git:PMART_PUML/knowledge_base/Template Method-108y.puml
+Template Method-109.puml,Template Method,train,P-MARt,g074,ae57b7b3a9b93572,backup:PMART_PUML/knowledge_base/Template Method-109.puml | backup:PMART_PUML/knowledge_base/Template Method-109y.puml | git:PMART_PUML/knowledge_base/Template Method-109.puml | git:PMART_PUML/knowledge_base/Template Method-109y.puml
+Template Method-2080.puml,Template Method,train,P-MARt,g102,6a90cbd5eed26cd0,backup:PMART_PUML/test/Template Method-2080.puml | git:PMART_PUML/test/Template Method-2080.puml
+Template Method-2090.puml,Template Method,train,P-MARt,g103,e2004717ccb1ed70,backup:PMART_PUML/test/Template Method-2090.puml | git:PMART_PUML/test/Template Method-2090.puml
+Template Method-2100.puml,Template Method,train,P-MARt,g104,c781c367da11b49e,backup:PMART_PUML/test/Template Method-2100.puml | git:PMART_PUML/test/Template Method-2100.puml
+Template Method-2224.puml,Template Method,train,P-MARt,g107,078aba24909d4124,backup:PMART_PUML/test/Template Method-2224.puml | git:PMART_PUML/test/Template Method-2224.puml
+Template Method-2226.puml,Template Method,train,P-MARt,g109,4e6699934908b103,backup:PMART_PUML/test/Template Method-2226.puml | git:PMART_PUML/test/Template Method-2226.puml
+Template Method-93.puml,Template Method,train,P-MARt,g076,ea229ded832be2f5,backup:PMART_PUML/knowledge_base/Template Method-93.puml | git:PMART_PUML/knowledge_base/Template Method-93.puml
+Template Method-93y.puml,Template Method,train,P-MARt,g076,247fbe51b9777a5f,backup:PMART_PUML/knowledge_base/Template Method-93y.puml | git:PMART_PUML/knowledge_base/Template Method-93y.puml
+Template Method-94.puml,Template Method,train,P-MARt,g076,dfe3d67325f1e381,backup:PMART_PUML/knowledge_base/Template Method-94.puml | git:PMART_PUML/knowledge_base/Template Method-94.puml
+Template Method-94y.puml,Template Method,train,P-MARt,g076,9f1d3f81e395c6bd,backup:PMART_PUML/knowledge_base/Template Method-94y.puml | git:PMART_PUML/knowledge_base/Template Method-94y.puml
+Visitor-37.puml,Visitor,train,P-MARt,g077,17103d74ebf0f463,backup:PMART_PUML/knowledge_base/Visitor-37.puml | backup:PMART_PUML/test/Visitor-37.puml | git:PMART_PUML/knowledge_base/Visitor-37.puml | git:PMART_PUML/test/Visitor-37.puml
+Visitor-38.puml,Visitor,train,P-MARt,g078,8e4cff6fdbac09bc,backup:PMART_PUML/knowledge_base/Visitor-38.puml | backup:PMART_PUML/test/Visitor-38.puml | git:PMART_PUML/knowledge_base/Visitor-38.puml | git:PMART_PUML/test/Visitor-38.puml

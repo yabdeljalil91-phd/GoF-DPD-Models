@@ -1,0 +1,49 @@
+@startuml
+'Design pattern Factory Method
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: creator
+				abstract class TimesheetApplication {
+					#current: TimesheetHandler
+					<<Create>> TimesheetApplication()
+					#newTimesheetHandler(): TimesheetHandler
+					importTimesheet(id : SynthHR_v4.2.java.lang.String)
+				}
+				'DP role: product
+				interface TimesheetHandler {
+					apply()
+					close()
+				}
+				'DP role: concreteCreator
+				class SimpleTimesheetApplication {
+					<<Create>> SimpleTimesheetApplication()
+					#newTimesheetHandler(): TimesheetHandler
+				}
+				'DP role: concreteProduct
+				class SimpleTimesheetHandler {
+					sync()
+					close()
+					setName(name : SynthHR_v4.2.java.lang.String)
+				}
+				'DP role: concreteCreator
+				class CompactTimesheetApplication {
+					<<Create>> CompactTimesheetApplication()
+					#newTimesheetHandler(): TimesheetHandler
+				}
+				'DP role: concreteProduct
+				class CompactTimesheetHandler {
+					check()
+					close()
+				}
+				TimesheetApplication <|-- SimpleTimesheetApplication
+				TimesheetHandler <|.. SimpleTimesheetHandler
+				TimesheetApplication <|-- CompactTimesheetApplication
+				TimesheetHandler <|.. CompactTimesheetHandler
+				TimesheetHandler "current" <-- TimesheetApplication
+			}
+		}
+	}
+}
+@enduml

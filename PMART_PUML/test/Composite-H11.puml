@@ -1,0 +1,41 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				abstract class ForecastComponent {
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthWeather_v0.3.java.lang.String
+				}
+				class RadarEntry {
+					-value: JavaPrimitiveTypes.int
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthWeather_v0.3.java.lang.String
+				}
+				class SatelliteLeaf {
+					-value: JavaPrimitiveTypes.int
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthWeather_v0.3.java.lang.String
+				}
+				class ForecastComposite {
+					-children: SynthWeather_v0.3.java.util.ArrayList
+					add(c : ForecastComponent)
+					remove(c : ForecastComponent)
+					getChild(i : JavaPrimitiveTypes.int): ForecastComponent
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthWeather_v0.3.java.lang.String
+				}
+				ForecastComponent <|-- RadarEntry
+				ForecastComponent <|-- SatelliteLeaf
+				ForecastComponent <|-- ForecastComposite
+				JavaPrimitiveTypes.int "value" <-- RadarEntry
+				JavaPrimitiveTypes.int "value" <-- SatelliteLeaf
+				SynthWeather_v0.3.java.util.ArrayList "children" <-- ForecastComposite
+				RadarEntry "radarEntry" <-- WindPanel
+				BulletinDao "bulletinDao" <-- SatelliteLeaf
+				StationConfig "stationConfig" <-- SatelliteLeaf
+			}
+		}
+	}
+}
+@enduml

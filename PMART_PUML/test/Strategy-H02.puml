@@ -1,0 +1,31 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				class EffectRanker {
+					-strategy: EffectAlgorithm
+					<<Create>> EffectRanker(s : EffectAlgorithm)
+					setAlgorithm(s : EffectAlgorithm)
+					importEffect(input : SynthStudio_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				abstract class EffectAlgorithm {
+					compute(input : SynthStudio_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class CachedEffectAlgorithm {
+					compute(input : SynthStudio_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class AdvancedEffectAlgorithm {
+					compute(input : SynthStudio_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				EffectAlgorithm <|-- CachedEffectAlgorithm
+				EffectAlgorithm <|-- AdvancedEffectAlgorithm
+				EffectAlgorithm "strategy" <-- EffectRanker
+				EffectRanker "effectRanker" <-- LoopHelper
+				StemConfig "stemConfig" <-- AdvancedEffectAlgorithm
+				CachedEffectAlgorithm "cachedEffectAlgorithm" <-- StemUtil
+			}
+		}
+	}
+}
+@enduml

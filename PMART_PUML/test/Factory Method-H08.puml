@@ -1,0 +1,55 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				abstract class DiagnosisApplication {
+					#current: DiagnosisConnection
+					<<Create>> DiagnosisApplication()
+					#buildDiagnosisConnection(): DiagnosisConnection
+					resolveDiagnosis(id : SynthHealth_v2.2.java.lang.String)
+					setName(name : SynthHealth_v2.2.java.lang.String)
+				}
+				abstract class DiagnosisConnection {
+					save()
+					close()
+				}
+				class CompactDiagnosisApplication {
+					<<Create>> CompactDiagnosisApplication()
+					#buildDiagnosisConnection(): DiagnosisConnection
+				}
+				class CompactDiagnosisConnection {
+					export()
+					close()
+					toString(): SynthHealth_v2.2.java.lang.String
+				}
+				class SimpleDiagnosisApplication {
+					<<Create>> SimpleDiagnosisApplication()
+					#buildDiagnosisConnection(): DiagnosisConnection
+				}
+				class SimpleDiagnosisConnection {
+					update()
+					close()
+				}
+				class AsyncDiagnosisApplication {
+					<<Create>> AsyncDiagnosisApplication()
+					#buildDiagnosisConnection(): DiagnosisConnection
+				}
+				class AsyncDiagnosisConnection {
+					refresh()
+					close()
+				}
+				DiagnosisApplication <|-- CompactDiagnosisApplication
+				DiagnosisConnection <|-- CompactDiagnosisConnection
+				DiagnosisApplication <|-- SimpleDiagnosisApplication
+				DiagnosisConnection <|-- SimpleDiagnosisConnection
+				DiagnosisApplication <|-- AsyncDiagnosisApplication
+				DiagnosisConnection <|-- AsyncDiagnosisConnection
+				DiagnosisConnection "current" <-- DiagnosisApplication
+				CompactDiagnosisApplication "compactDiagnosisApplication" <-- ChartDao
+				VaccineRegistry "INSTANCE" <-- VaccineRegistry
+			}
+		}
+	}
+}
+@enduml

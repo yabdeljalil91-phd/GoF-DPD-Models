@@ -1,0 +1,33 @@
+@startuml
+'Design pattern Strategy
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: context
+				class ParcelRanker {
+					-strategy: ParcelScheme
+					<<Create>> ParcelRanker(s : ParcelScheme)
+					setScheme(s : ParcelScheme)
+					renderParcel(input : SynthLogistics_v2.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: strategy
+				abstract class ParcelScheme {
+					route(input : SynthLogistics_v2.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class CompactParcelScheme {
+					route(input : SynthLogistics_v2.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class CachedParcelScheme {
+					route(input : SynthLogistics_v2.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				ParcelScheme <|-- CompactParcelScheme
+				ParcelScheme <|-- CachedParcelScheme
+				ParcelScheme "strategy" <-- ParcelRanker
+			}
+		}
+	}
+}
+@enduml

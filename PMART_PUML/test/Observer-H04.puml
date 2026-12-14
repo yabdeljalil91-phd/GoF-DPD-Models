@@ -1,0 +1,38 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				interface TempoObserver {
+					onChange(source : SynthStudio_v1.0.java.lang.Object)
+				}
+				abstract class TempoMonitor {
+					-observers: SynthStudio_v1.0.java.util.ArrayList
+					attach(o : TempoObserver)
+					detach(o : TempoObserver)
+					#notifyObservers()
+				}
+				class BatchTempoMonitor {
+					-state: SynthStudio_v1.0.java.lang.Object
+					setTempo(v : SynthStudio_v1.0.java.lang.Object)
+				}
+				class TempoBadge {
+					onChange(source : SynthStudio_v1.0.java.lang.Object)
+					-logEvent(msg : SynthStudio_v1.0.java.lang.String)
+				}
+				class TempoLog {
+					onChange(source : SynthStudio_v1.0.java.lang.Object)
+				}
+				TempoMonitor <|-- BatchTempoMonitor
+				TempoObserver <|.. TempoBadge
+				TempoObserver <|.. TempoLog
+				SynthStudio_v1.0.java.util.ArrayList "observers" <-- TempoMonitor
+				SynthStudio_v1.0.java.lang.Object "state" <-- BatchTempoMonitor
+				TempoMonitor "tempoMonitor" <-- TakePanel
+				TempoObserver "tempoObserver" <-- SamplerConfig
+				ConsoleRegistry "INSTANCE" <-- ConsoleRegistry
+			}
+		}
+	}
+}
+@enduml

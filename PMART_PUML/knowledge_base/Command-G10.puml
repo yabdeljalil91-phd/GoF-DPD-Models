@@ -1,0 +1,64 @@
+@startuml
+'Design pattern Command
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: command
+				abstract class ReactionCommand {
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class RemoveReactionCommand {
+					-receiver: ReactionBuffer
+					<<Create>> RemoveReactionCommand(r : ReactionBuffer)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class RenameReactionCommand {
+					-receiver: ReactionBuffer
+					<<Create>> RenameReactionCommand(r : ReactionBuffer)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class MergeReactionCommand {
+					-receiver: ReactionBuffer
+					<<Create>> MergeReactionCommand(r : ReactionBuffer)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class AddReactionCommand {
+					-receiver: ReactionBuffer
+					<<Create>> AddReactionCommand(r : ReactionBuffer)
+					execute()
+					undo()
+				}
+				'DP role: receiver
+				class ReactionBuffer {
+					checkReaction(id : SynthChat_v0.7.java.lang.String)
+					compute()
+				}
+				'DP role: invoker
+				class ReactionHistory {
+					-history: SynthChat_v0.7.java.util.Stack
+					run(c : ReactionCommand)
+					undoLast()
+				}
+				ReactionCommand <|-- RemoveReactionCommand
+				ReactionCommand <|-- RenameReactionCommand
+				ReactionCommand <|-- MergeReactionCommand
+				ReactionCommand <|-- AddReactionCommand
+				ReactionBuffer "receiver" <-- RemoveReactionCommand
+				ReactionBuffer "receiver" <-- RenameReactionCommand
+				ReactionBuffer "receiver" <-- MergeReactionCommand
+				ReactionBuffer "receiver" <-- AddReactionCommand
+				SynthChat_v0.7.java.util.Stack "history" <-- ReactionHistory
+			}
+		}
+	}
+}
+@enduml

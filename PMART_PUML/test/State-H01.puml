@@ -1,0 +1,38 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				class RadarSession {
+					-current: RadarStatus
+					setStatus(s : RadarStatus)
+					close()
+					start()
+				}
+				abstract class RadarStatus {
+					close(ctx : RadarSession)
+					start(ctx : RadarSession)
+				}
+				class ActiveStatus {
+					close(ctx : RadarSession)
+					start(ctx : RadarSession)
+				}
+				class IdleStatus {
+					close(ctx : RadarSession)
+					start(ctx : RadarSession)
+				}
+				class PausedStatus {
+					close(ctx : RadarSession)
+					start(ctx : RadarSession)
+				}
+				RadarStatus <|-- ActiveStatus
+				RadarStatus <|-- IdleStatus
+				RadarStatus <|-- PausedStatus
+				RadarStatus "current" <-- RadarSession
+				HumidityConfig <|-- LegacyHumidityConfig
+				IdleStatus "idleStatus" <-- BulletinUtil
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+'Design pattern Strategy
+package "SynthShop v1.0" as SynthShop_v1.0 {
+	package com {
+		package synthshop {
+			package store {
+				'DP role: context
+				class CartPlanner {
+					-strategy: CartStrategy
+					<<Create>> CartPlanner(s : CartStrategy)
+					setStrategy(s : CartStrategy)
+					resolveCart(input : SynthShop_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+					isEnabled(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: strategy
+				abstract class CartStrategy {
+					route(input : SynthShop_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class PortableCartStrategy {
+					route(input : SynthShop_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class SimpleCartStrategy {
+					route(input : SynthShop_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class WeightedCartStrategy {
+					route(input : SynthShop_v1.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				CartStrategy <|-- PortableCartStrategy
+				CartStrategy <|-- SimpleCartStrategy
+				CartStrategy <|-- WeightedCartStrategy
+				CartStrategy "strategy" <-- CartPlanner
+			}
+		}
+	}
+}
+@enduml

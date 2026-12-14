@@ -1,0 +1,44 @@
+@startuml
+'Design pattern Strategy
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: context
+				class RevisionService {
+					-strategy: RevisionStrategy
+					<<Create>> RevisionService(s : RevisionStrategy)
+					setStrategy(s : RevisionStrategy)
+					syncRevision(input : SynthDocs_v0.9.java.lang.Object): JavaPrimitiveTypes.double
+					isEnabled(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: strategy
+				abstract class RevisionStrategy {
+					sort(input : SynthDocs_v0.9.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class DailyRevisionStrategy {
+					sort(input : SynthDocs_v0.9.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class AdvancedRevisionStrategy {
+					sort(input : SynthDocs_v0.9.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class DefaultRevisionStrategy {
+					sort(input : SynthDocs_v0.9.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class RemoteRevisionStrategy {
+					sort(input : SynthDocs_v0.9.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				RevisionStrategy <|-- DailyRevisionStrategy
+				RevisionStrategy <|-- AdvancedRevisionStrategy
+				RevisionStrategy <|-- DefaultRevisionStrategy
+				RevisionStrategy <|-- RemoteRevisionStrategy
+				RevisionStrategy "strategy" <-- RevisionService
+			}
+		}
+	}
+}
+@enduml

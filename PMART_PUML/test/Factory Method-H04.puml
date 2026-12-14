@@ -1,0 +1,45 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				abstract class MixApplication {
+					#current: MixHandler
+					<<Create>> MixApplication()
+					#buildMixHandler(): MixHandler
+					processMix(id : SynthStudio_v1.0.java.lang.String)
+				}
+				abstract class MixHandler {
+					apply()
+					close()
+				}
+				class AsyncMixApplication {
+					<<Create>> AsyncMixApplication()
+					#buildMixHandler(): MixHandler
+				}
+				class AsyncMixHandler {
+					apply()
+					close()
+				}
+				class LinearMixApplication {
+					<<Create>> LinearMixApplication()
+					#buildMixHandler(): MixHandler
+				}
+				class LinearMixHandler {
+					submit()
+					close()
+				}
+				MixApplication <|-- AsyncMixApplication
+				MixHandler <|-- AsyncMixHandler
+				MixApplication <|-- LinearMixApplication
+				MixHandler <|-- LinearMixHandler
+				MixHandler "current" <-- MixApplication
+				ConsoleListener <|-- AdvancedConsoleListener
+				LinearMixHandler "linearMixHandler" <-- EffectLogger
+				LinearMixApplication "linearMixApplication" <-- InstrumentHelper
+				InstrumentLogger <|-- ManualInstrumentLogger
+			}
+		}
+	}
+}
+@enduml

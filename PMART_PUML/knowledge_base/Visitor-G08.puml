@@ -1,0 +1,76 @@
+@startuml
+'Design pattern Visitor
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: visitor
+				interface ArtworkVisitor {
+					visitClipNode(e : ClipNode)
+					visitLibraryNode(e : LibraryNode)
+					visitSubtitleNode(e : SubtitleNode)
+					visitPodcastNode(e : PodcastNode)
+				}
+				'DP role: element
+				interface ArtworkNode {
+					accept(v : ArtworkVisitor)
+				}
+				'DP role: concreteVisitor
+				class PrintArtworkVisitor {
+					-result: SynthMedia_v2.1.java.lang.String
+					visitClipNode(e : ClipNode)
+					visitLibraryNode(e : LibraryNode)
+					visitSubtitleNode(e : SubtitleNode)
+					visitPodcastNode(e : PodcastNode)
+				}
+				'DP role: concreteVisitor
+				class ExportArtworkVisitor {
+					-result: SynthMedia_v2.1.java.lang.String
+					visitClipNode(e : ClipNode)
+					visitLibraryNode(e : LibraryNode)
+					visitSubtitleNode(e : SubtitleNode)
+					visitPodcastNode(e : PodcastNode)
+				}
+				'DP role: concreteVisitor
+				class CountArtworkVisitor {
+					-result: SynthMedia_v2.1.java.lang.String
+					visitClipNode(e : ClipNode)
+					visitLibraryNode(e : LibraryNode)
+					visitSubtitleNode(e : SubtitleNode)
+					visitPodcastNode(e : PodcastNode)
+				}
+				'DP role: concreteElement
+				class ClipNode {
+					accept(v : ArtworkVisitor)
+					getStream(): SynthMedia_v2.1.java.lang.Object
+				}
+				'DP role: concreteElement
+				class LibraryNode {
+					accept(v : ArtworkVisitor)
+					getPodcast(): SynthMedia_v2.1.java.lang.Object
+				}
+				'DP role: concreteElement
+				class SubtitleNode {
+					accept(v : ArtworkVisitor)
+					getLibrary(): SynthMedia_v2.1.java.lang.Object
+				}
+				'DP role: concreteElement
+				class PodcastNode {
+					accept(v : ArtworkVisitor)
+					getTrack(): SynthMedia_v2.1.java.lang.Object
+				}
+				ArtworkVisitor <|.. PrintArtworkVisitor
+				ArtworkVisitor <|.. ExportArtworkVisitor
+				ArtworkVisitor <|.. CountArtworkVisitor
+				ArtworkNode <|.. ClipNode
+				ArtworkNode <|.. LibraryNode
+				ArtworkNode <|.. SubtitleNode
+				ArtworkNode <|.. PodcastNode
+				SynthMedia_v2.1.java.lang.String "result" <-- PrintArtworkVisitor
+				SynthMedia_v2.1.java.lang.String "result" <-- ExportArtworkVisitor
+				SynthMedia_v2.1.java.lang.String "result" <-- CountArtworkVisitor
+			}
+		}
+	}
+}
+@enduml

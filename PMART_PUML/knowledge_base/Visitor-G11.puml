@@ -1,0 +1,57 @@
+@startuml
+'Design pattern Visitor
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: visitor
+				interface PayrollVisitor {
+					visitTeamNode(e : TeamNode)
+					visitEmployeeNode(e : EmployeeNode)
+					visitAppraisalNode(e : AppraisalNode)
+				}
+				'DP role: element
+				abstract class PayrollNode {
+					accept(v : PayrollVisitor)
+				}
+				'DP role: concreteVisitor
+				class ExportPayrollVisitor {
+					-result: SynthHR_v4.2.java.lang.String
+					visitTeamNode(e : TeamNode)
+					visitEmployeeNode(e : EmployeeNode)
+					visitAppraisalNode(e : AppraisalNode)
+				}
+				'DP role: concreteVisitor
+				class PrintPayrollVisitor {
+					-result: SynthHR_v4.2.java.lang.String
+					visitTeamNode(e : TeamNode)
+					visitEmployeeNode(e : EmployeeNode)
+					visitAppraisalNode(e : AppraisalNode)
+				}
+				'DP role: concreteElement
+				class TeamNode {
+					accept(v : PayrollVisitor)
+					getSalary(): SynthHR_v4.2.java.lang.Object
+				}
+				'DP role: concreteElement
+				class EmployeeNode {
+					accept(v : PayrollVisitor)
+					getBadge(): SynthHR_v4.2.java.lang.Object
+				}
+				'DP role: concreteElement
+				class AppraisalNode {
+					accept(v : PayrollVisitor)
+					getEmployee(): SynthHR_v4.2.java.lang.Object
+				}
+				PayrollVisitor <|.. ExportPayrollVisitor
+				PayrollVisitor <|.. PrintPayrollVisitor
+				PayrollNode <|-- TeamNode
+				PayrollNode <|-- EmployeeNode
+				PayrollNode <|-- AppraisalNode
+				SynthHR_v4.2.java.lang.String "result" <-- ExportPayrollVisitor
+				SynthHR_v4.2.java.lang.String "result" <-- PrintPayrollVisitor
+			}
+		}
+	}
+}
+@enduml

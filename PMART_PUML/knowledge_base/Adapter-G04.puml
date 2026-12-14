@@ -1,0 +1,37 @@
+@startuml
+'Design pattern Adapter
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: client
+				class EmojiMonitor {
+					-listeners: SynthChat_v0.7.java.util.Vector
+					addEmojiListener(l : EmojiListener)
+					removeEmojiListener(l : EmojiListener)
+					#fireChanged()
+					-logEvent(msg : SynthChat_v0.7.java.lang.String)
+				}
+				'DP role: target
+				interface EmojiListener {
+					emojiChanged(e : EmojiEvent)
+					emojiOpened(e : EmojiEvent)
+					emojiMoved(e : EmojiEvent)
+					emojiRemoved(e : EmojiEvent)
+				}
+				'DP role: adapter
+				class EmojiAdapter {
+					<<Create>> EmojiAdapter()
+					emojiChanged(e : EmojiEvent)
+					emojiOpened(e : EmojiEvent)
+					emojiMoved(e : EmojiEvent)
+					emojiRemoved(e : EmojiEvent)
+				}
+				SynthChat_v0.7.java.util.EventListener <|-- EmojiListener
+				EmojiListener <|.. EmojiAdapter
+				SynthChat_v0.7.java.util.Vector "listeners" <-- EmojiMonitor
+			}
+		}
+	}
+}
+@enduml

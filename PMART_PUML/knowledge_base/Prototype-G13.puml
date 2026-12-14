@@ -1,0 +1,52 @@
+@startuml
+'Design pattern Prototype
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: prototype
+				interface PeerShape {
+					clone(): SynthNet_v1.3.java.lang.Object
+					refresh()
+				}
+				'DP role: concretePrototype
+				class FastPeerShape {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> FastPeerShape(other : FastPeerShape)
+					clone(): SynthNet_v1.3.java.lang.Object
+					validate()
+				}
+				'DP role: concretePrototype
+				class RemotePeerShape {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> RemotePeerShape(other : RemotePeerShape)
+					clone(): SynthNet_v1.3.java.lang.Object
+					update()
+				}
+				'DP role: concretePrototype
+				class SimplePeerShape {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> SimplePeerShape(other : SimplePeerShape)
+					clone(): SynthNet_v1.3.java.lang.Object
+					resolve()
+				}
+				'DP role: client
+				class PeerSpawner {
+					-prototypes: SynthNet_v1.3.java.util.HashMap
+					register(key : SynthNet_v1.3.java.lang.String, p : PeerShape)
+					create(key : SynthNet_v1.3.java.lang.String): PeerShape
+				}
+				SynthNet_v1.3.java.lang.Cloneable <|-- PeerShape
+				PeerShape <|.. FastPeerShape
+				PeerShape <|.. RemotePeerShape
+				PeerShape <|.. SimplePeerShape
+				JavaPrimitiveTypes.int "weight" <-- FastPeerShape
+				JavaPrimitiveTypes.int "color" <-- RemotePeerShape
+				JavaPrimitiveTypes.int "color" <-- SimplePeerShape
+				SynthNet_v1.3.java.util.HashMap "prototypes" <-- PeerSpawner
+				PeerShape "defaultPrototype" <-- PeerSpawner
+			}
+		}
+	}
+}
+@enduml

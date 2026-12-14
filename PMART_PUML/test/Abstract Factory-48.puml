@@ -6,6 +6,10 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 				package db {
 					package explorer {
 						package dlg {
+							'/** 
+							' * xxx
+							' * @author Slavek Psenicka
+							' */
 							class AddTableColumnDialog {
 								checkcheckbox: Netbeans_v1.0.x.javax.swing.JCheckBox
 								checkfield: Netbeans_v1.0.x.javax.swing.JTextArea
@@ -30,6 +34,10 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 								run(): JavaPrimitiveTypes.boolean
 								-validate(): JavaPrimitiveTypes.boolean
 							}
+							'/** 
+							' * xxx
+							' * @author Slavek Psenicka
+							' */
 							class CreateTableDialog {
 								addbtn: Netbeans_v1.0.x.javax.swing.JButton
 								dbnamefield: Netbeans_v1.0.x.javax.swing.JTextField

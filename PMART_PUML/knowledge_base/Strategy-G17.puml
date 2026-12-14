@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Strategy
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: context
+				class ReactionCalculator {
+					-strategy: ReactionScheme
+					<<Create>> ReactionCalculator(s : ReactionScheme)
+					setScheme(s : ReactionScheme)
+					mergeReaction(input : SynthChat_v0.7.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: strategy
+				abstract class ReactionScheme {
+					score(input : SynthChat_v0.7.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class CompactReactionScheme {
+					score(input : SynthChat_v0.7.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class LocalReactionScheme {
+					score(input : SynthChat_v0.7.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class DailyReactionScheme {
+					score(input : SynthChat_v0.7.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class SmartReactionScheme {
+					score(input : SynthChat_v0.7.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				ReactionScheme <|-- CompactReactionScheme
+				ReactionScheme <|-- LocalReactionScheme
+				ReactionScheme <|-- DailyReactionScheme
+				ReactionScheme <|-- SmartReactionScheme
+				ReactionScheme "strategy" <-- ReactionCalculator
+			}
+		}
+	}
+}
+@enduml

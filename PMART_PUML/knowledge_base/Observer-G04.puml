@@ -1,0 +1,40 @@
+@startuml
+'Design pattern Observer
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: observer
+				interface ArtworkSubscriber {
+					notify(source : SynthMedia_v2.1.java.lang.Object)
+				}
+				'DP role: subject
+				abstract class ArtworkFeed {
+					-observers: SynthMedia_v2.1.java.util.ArrayList
+					attach(o : ArtworkSubscriber)
+					detach(o : ArtworkSubscriber)
+					#notifyObservers()
+				}
+				'DP role: concreteSubject
+				class BatchArtworkFeed {
+					-state: SynthMedia_v2.1.java.lang.Object
+					setArtwork(v : SynthMedia_v2.1.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class ArtworkCounter {
+					notify(source : SynthMedia_v2.1.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class ArtworkBadge {
+					notify(source : SynthMedia_v2.1.java.lang.Object)
+				}
+				ArtworkFeed <|-- BatchArtworkFeed
+				ArtworkSubscriber <|.. ArtworkCounter
+				ArtworkSubscriber <|.. ArtworkBadge
+				SynthMedia_v2.1.java.util.ArrayList "observers" <-- ArtworkFeed
+				SynthMedia_v2.1.java.lang.Object "state" <-- BatchArtworkFeed
+			}
+		}
+	}
+}
+@enduml

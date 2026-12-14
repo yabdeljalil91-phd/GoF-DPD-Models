@@ -1,0 +1,51 @@
+@startuml
+'Design pattern Composite
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: component
+				interface ClipElement {
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthMedia_v2.1.java.lang.String
+				}
+				'DP role: leaf
+				class PodcastLeaf {
+					-value: JavaPrimitiveTypes.int
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthMedia_v2.1.java.lang.String
+				}
+				'DP role: leaf
+				class Library {
+					-value: JavaPrimitiveTypes.int
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthMedia_v2.1.java.lang.String
+				}
+				'DP role: leaf
+				class SubtitleLeaf {
+					-value: JavaPrimitiveTypes.int
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthMedia_v2.1.java.lang.String
+				}
+				'DP role: composite
+				class ClipComposite {
+					-children: SynthMedia_v2.1.java.util.ArrayList
+					add(c : ClipElement)
+					remove(c : ClipElement)
+					getChild(i : JavaPrimitiveTypes.int): ClipElement
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthMedia_v2.1.java.lang.String
+				}
+				ClipElement <|.. PodcastLeaf
+				ClipElement <|.. Library
+				ClipElement <|.. SubtitleLeaf
+				ClipElement <|.. ClipComposite
+				JavaPrimitiveTypes.int "value" <-- PodcastLeaf
+				JavaPrimitiveTypes.int "value" <-- Library
+				JavaPrimitiveTypes.int "value" <-- SubtitleLeaf
+				SynthMedia_v2.1.java.util.ArrayList "children" <-- ClipComposite
+			}
+		}
+	}
+}
+@enduml

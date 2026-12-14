@@ -1,0 +1,51 @@
+@startuml
+'Design pattern Composite
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: component
+				abstract class DocumentNode {
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthDocs_v0.9.java.lang.String
+				}
+				'DP role: leaf
+				class CommentItem {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthDocs_v0.9.java.lang.String
+				}
+				'DP role: leaf
+				class SectionEntry {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthDocs_v0.9.java.lang.String
+				}
+				'DP role: leaf
+				class PageEntry {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthDocs_v0.9.java.lang.String
+				}
+				'DP role: composite
+				class DocumentComposite {
+					-children: SynthDocs_v0.9.java.util.ArrayList
+					add(c : DocumentNode)
+					remove(c : DocumentNode)
+					getChild(i : JavaPrimitiveTypes.int): DocumentNode
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthDocs_v0.9.java.lang.String
+				}
+				DocumentNode <|-- CommentItem
+				DocumentNode <|-- SectionEntry
+				DocumentNode <|-- PageEntry
+				DocumentNode <|-- DocumentComposite
+				JavaPrimitiveTypes.int "value" <-- CommentItem
+				JavaPrimitiveTypes.int "value" <-- SectionEntry
+				JavaPrimitiveTypes.int "value" <-- PageEntry
+				SynthDocs_v0.9.java.util.ArrayList "children" <-- DocumentComposite
+			}
+		}
+	}
+}
+@enduml

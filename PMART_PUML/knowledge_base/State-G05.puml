@@ -1,0 +1,42 @@
+@startuml
+'Design pattern State
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: context
+				class HotelMachine {
+					-current: HotelState
+					setState(s : HotelState)
+					resume()
+					start()
+				}
+				'DP role: state
+				interface HotelState {
+					resume(ctx : HotelMachine)
+					start(ctx : HotelMachine)
+				}
+				'DP role: concreteState
+				class ClosedState {
+					resume(ctx : HotelMachine)
+					start(ctx : HotelMachine)
+				}
+				'DP role: concreteState
+				class RunningState {
+					resume(ctx : HotelMachine)
+					start(ctx : HotelMachine)
+				}
+				'DP role: concreteState
+				class ApprovedState {
+					resume(ctx : HotelMachine)
+					start(ctx : HotelMachine)
+				}
+				HotelState <|.. ClosedState
+				HotelState <|.. RunningState
+				HotelState <|.. ApprovedState
+				HotelState "current" <-- HotelMachine
+			}
+		}
+	}
+}
+@enduml

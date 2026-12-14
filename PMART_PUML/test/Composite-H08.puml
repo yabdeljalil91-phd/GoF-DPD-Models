@@ -1,0 +1,43 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				interface BreakpointPart {
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthIDE_v1.1.java.lang.String
+				}
+				class BuildItem {
+					-value: JavaPrimitiveTypes.int
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthIDE_v1.1.java.lang.String
+				}
+				class Marker {
+					-value: JavaPrimitiveTypes.int
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthIDE_v1.1.java.lang.String
+				}
+				class BreakpointComposite {
+					-children: SynthIDE_v1.1.java.util.ArrayList
+					add(c : BreakpointPart)
+					remove(c : BreakpointPart)
+					getChild(i : JavaPrimitiveTypes.int): BreakpointPart
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthIDE_v1.1.java.lang.String
+				}
+				BreakpointPart <|.. BuildItem
+				BreakpointPart <|.. Marker
+				BreakpointPart <|.. BreakpointComposite
+				JavaPrimitiveTypes.int "value" <-- BuildItem
+				JavaPrimitiveTypes.int "value" <-- Marker
+				SynthIDE_v1.1.java.util.ArrayList "children" <-- BreakpointComposite
+				SymbolHelper <|-- LegacySymbolHelper
+				SymbolConfig <|-- DailySymbolConfig
+				BreakpointComposite "breakpointComposite" <-- RefactoringUtil
+				BreakpointPart "breakpointPart" <-- BufferPanel
+				MarkerManager "INSTANCE" <-- MarkerManager
+			}
+		}
+	}
+}
+@enduml

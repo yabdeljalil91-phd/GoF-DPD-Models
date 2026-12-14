@@ -1,0 +1,42 @@
+@startuml
+'Design pattern Proxy
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: subject
+				interface LaneImage {
+					getLane(id : SynthLogistics_v2.0.java.lang.String): SynthLogistics_v2.0.java.lang.Object
+					compute()
+				}
+				'DP role: realSubject
+				class DiskLaneImage {
+					<<Create>> DiskLaneImage()
+					getLane(id : SynthLogistics_v2.0.java.lang.String): SynthLogistics_v2.0.java.lang.Object
+					compute()
+					setName(name : SynthLogistics_v2.0.java.lang.String)
+				}
+				'DP role: proxy
+				class RemoteLaneImageProxy {
+					-real: LaneImage
+					-host: SynthLogistics_v2.0.java.lang.String
+					-port: JavaPrimitiveTypes.int
+					getLane(id : SynthLogistics_v2.0.java.lang.String): SynthLogistics_v2.0.java.lang.Object
+					compute()
+				}
+				'DP role: client
+				class LaneViewer {
+					-service: LaneImage
+					show()
+				}
+				LaneImage <|.. DiskLaneImage
+				LaneImage <|.. RemoteLaneImageProxy
+				LaneImage "real" <-- RemoteLaneImageProxy
+				SynthLogistics_v2.0.java.lang.String "host" <-- RemoteLaneImageProxy
+				JavaPrimitiveTypes.int "port" <-- RemoteLaneImageProxy
+				LaneImage "service" <-- LaneViewer
+			}
+		}
+	}
+}
+@enduml

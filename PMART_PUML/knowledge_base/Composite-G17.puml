@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Composite
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: component
+				abstract class VisaPart {
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthTravel_v2.4.java.lang.String
+				}
+				'DP role: leaf
+				class HotelLeaf {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthTravel_v2.4.java.lang.String
+				}
+				'DP role: leaf
+				class Flight {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthTravel_v2.4.java.lang.String
+				}
+				'DP role: composite
+				class VisaComposite {
+					-children: SynthTravel_v2.4.java.util.ArrayList
+					add(c : VisaPart)
+					remove(c : VisaPart)
+					getChild(i : JavaPrimitiveTypes.int): VisaPart
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthTravel_v2.4.java.lang.String
+				}
+				VisaPart <|-- HotelLeaf
+				VisaPart <|-- Flight
+				VisaPart <|-- VisaComposite
+				JavaPrimitiveTypes.int "value" <-- HotelLeaf
+				JavaPrimitiveTypes.int "value" <-- Flight
+				SynthTravel_v2.4.java.util.ArrayList "children" <-- VisaComposite
+			}
+		}
+	}
+}
+@enduml

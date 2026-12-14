@@ -1,0 +1,51 @@
+@startuml
+'Design pattern Composite
+package "SynthShop v1.0" as SynthShop_v1.0 {
+	package com {
+		package synthshop {
+			package store {
+				'DP role: component
+				abstract class OrderItem {
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthShop_v1.0.java.lang.String
+				}
+				'DP role: leaf
+				class CouponItem {
+					-value: JavaPrimitiveTypes.int
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthShop_v1.0.java.lang.String
+				}
+				'DP role: leaf
+				class ReviewItem {
+					-value: JavaPrimitiveTypes.int
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthShop_v1.0.java.lang.String
+				}
+				'DP role: leaf
+				class Catalog {
+					-value: JavaPrimitiveTypes.int
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthShop_v1.0.java.lang.String
+				}
+				'DP role: composite
+				class OrderContainer {
+					-children: SynthShop_v1.0.java.util.ArrayList
+					add(c : OrderItem)
+					remove(c : OrderItem)
+					getChild(i : JavaPrimitiveTypes.int): OrderItem
+					evaluate(): JavaPrimitiveTypes.int
+					getName(): SynthShop_v1.0.java.lang.String
+				}
+				OrderItem <|-- CouponItem
+				OrderItem <|-- ReviewItem
+				OrderItem <|-- Catalog
+				OrderItem <|-- OrderContainer
+				JavaPrimitiveTypes.int "value" <-- CouponItem
+				JavaPrimitiveTypes.int "value" <-- ReviewItem
+				JavaPrimitiveTypes.int "value" <-- Catalog
+				SynthShop_v1.0.java.util.ArrayList "children" <-- OrderContainer
+			}
+		}
+	}
+}
+@enduml

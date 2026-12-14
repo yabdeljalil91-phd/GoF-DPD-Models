@@ -1,0 +1,32 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				class SpriteCalculator {
+					-strategy: SpriteStrategy
+					<<Create>> SpriteCalculator(s : SpriteStrategy)
+					setStrategy(s : SpriteStrategy)
+					prepareSprite(input : SynthGame_v0.5.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				interface SpriteStrategy {
+					sort(input : SynthGame_v0.5.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class AdvancedSpriteStrategy {
+					sort(input : SynthGame_v0.5.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class PortableSpriteStrategy {
+					sort(input : SynthGame_v0.5.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				SpriteStrategy <|.. AdvancedSpriteStrategy
+				SpriteStrategy <|.. PortableSpriteStrategy
+				SpriteStrategy "strategy" <-- SpriteCalculator
+				WeaponDao "weaponDao" <-- SpriteStrategy
+				PortableSpriteStrategy "portableSpriteStrategy" <-- PlayerHelper
+				SpriteConfig <|-- BatchSpriteConfig
+				WeaponManager "INSTANCE" <-- WeaponManager
+			}
+		}
+	}
+}
+@enduml

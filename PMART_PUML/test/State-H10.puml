@@ -1,0 +1,37 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				class FuelCardWorkflow {
+					-current: FuelCardState
+					setState(s : FuelCardState)
+					approve()
+					submit()
+					start()
+				}
+				abstract class FuelCardState {
+					approve(ctx : FuelCardWorkflow)
+					submit(ctx : FuelCardWorkflow)
+					start(ctx : FuelCardWorkflow)
+				}
+				class PendingState {
+					approve(ctx : FuelCardWorkflow)
+					submit(ctx : FuelCardWorkflow)
+					start(ctx : FuelCardWorkflow)
+				}
+				class RejectedState {
+					approve(ctx : FuelCardWorkflow)
+					submit(ctx : FuelCardWorkflow)
+					start(ctx : FuelCardWorkflow)
+				}
+				FuelCardState <|-- PendingState
+				FuelCardState <|-- RejectedState
+				FuelCardState "current" <-- FuelCardWorkflow
+				FuelCardWorkflow "fuelCardWorkflow" <-- FuelCardEvent
+				RejectedState "rejectedState" <-- GarageHelper
+			}
+		}
+	}
+}
+@enduml

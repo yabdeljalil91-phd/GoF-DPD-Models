@@ -1,0 +1,49 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				abstract class BreakpointCommand {
+					execute()
+					undo()
+				}
+				class AddBreakpointCommand {
+					-receiver: BreakpointBuffer
+					<<Create>> AddBreakpointCommand(r : BreakpointBuffer)
+					execute()
+					undo()
+				}
+				class MoveBreakpointCommand {
+					-receiver: BreakpointBuffer
+					<<Create>> MoveBreakpointCommand(r : BreakpointBuffer)
+					execute()
+					undo()
+				}
+				class RenameBreakpointCommand {
+					-receiver: BreakpointBuffer
+					<<Create>> RenameBreakpointCommand(r : BreakpointBuffer)
+					execute()
+					undo()
+				}
+				class BreakpointBuffer {
+					checkBreakpoint(id : SynthIDE_v1.1.java.lang.String)
+					validate()
+				}
+				class BreakpointScheduler {
+					-history: SynthIDE_v1.1.java.util.Stack
+					run(c : BreakpointCommand)
+					undoLast()
+				}
+				BreakpointCommand <|-- AddBreakpointCommand
+				BreakpointCommand <|-- MoveBreakpointCommand
+				BreakpointCommand <|-- RenameBreakpointCommand
+				BreakpointBuffer "receiver" <-- AddBreakpointCommand
+				BreakpointBuffer "receiver" <-- MoveBreakpointCommand
+				BreakpointBuffer "receiver" <-- RenameBreakpointCommand
+				SynthIDE_v1.1.java.util.Stack "history" <-- BreakpointScheduler
+				BreakpointScheduler "breakpointScheduler" <-- WorkspaceDao
+			}
+		}
+	}
+}
+@enduml

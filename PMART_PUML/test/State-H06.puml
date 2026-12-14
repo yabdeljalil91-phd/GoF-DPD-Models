@@ -1,0 +1,51 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				class BuildConnection {
+					-current: BuildState
+					setState(s : BuildState)
+					start()
+					approve()
+					reject()
+				}
+				interface BuildState {
+					start(ctx : BuildConnection)
+					approve(ctx : BuildConnection)
+					reject(ctx : BuildConnection)
+				}
+				class ApprovedState {
+					start(ctx : BuildConnection)
+					approve(ctx : BuildConnection)
+					reject(ctx : BuildConnection)
+				}
+				class ClosedState {
+					start(ctx : BuildConnection)
+					approve(ctx : BuildConnection)
+					reject(ctx : BuildConnection)
+				}
+				class PausedState {
+					start(ctx : BuildConnection)
+					approve(ctx : BuildConnection)
+					reject(ctx : BuildConnection)
+				}
+				class RejectedState {
+					start(ctx : BuildConnection)
+					approve(ctx : BuildConnection)
+					reject(ctx : BuildConnection)
+				}
+				BuildState <|.. ApprovedState
+				BuildState <|.. ClosedState
+				BuildState <|.. PausedState
+				BuildState <|.. RejectedState
+				BuildState "current" <-- BuildConnection
+				SymbolConfig <|-- DefaultSymbolConfig
+				ApprovedState "approvedState" <-- ProjectDao
+				PluginListener <|-- PremiumPluginListener
+				BufferPanel "bufferPanel" <-- ApprovedState
+			}
+		}
+	}
+}
+@enduml

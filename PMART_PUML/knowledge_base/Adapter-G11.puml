@@ -1,0 +1,38 @@
+@startuml
+'Design pattern Adapter
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: client
+				class SocketPanel {
+					-listeners: SynthNet_v1.3.java.util.Vector
+					addSocketListener(l : SocketListener)
+					removeSocketListener(l : SocketListener)
+					#fireChanged()
+					getHeaderCount(): JavaPrimitiveTypes.int
+					isEnabled(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: target
+				interface SocketListener {
+					socketChanged(e : SocketEvent)
+					socketClosed(e : SocketEvent)
+					socketOpened(e : SocketEvent)
+					socketMoved(e : SocketEvent)
+				}
+				'DP role: adapter
+				class SocketAdapter {
+					<<Create>> SocketAdapter()
+					socketChanged(e : SocketEvent)
+					socketClosed(e : SocketEvent)
+					socketOpened(e : SocketEvent)
+					socketMoved(e : SocketEvent)
+				}
+				SynthNet_v1.3.java.util.EventListener <|-- SocketListener
+				SocketListener <|.. SocketAdapter
+				SynthNet_v1.3.java.util.Vector "listeners" <-- SocketPanel
+			}
+		}
+	}
+}
+@enduml

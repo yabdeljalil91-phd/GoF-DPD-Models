@@ -1,0 +1,41 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				interface StormIterator {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Storm
+				}
+				interface StormCollection {
+					createIterator(): StormIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				class ManualStormCollection {
+					-items: Storm [*]
+					-count: JavaPrimitiveTypes.int
+					createIterator(): StormIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				class ManualStormCollectionIterator {
+					-source: ManualStormCollection
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Storm
+					reset()
+				}
+				StormIterator <|.. ManualStormCollectionIterator
+				StormCollection <|.. ManualStormCollection
+				Storm "items 0..*" <-- ManualStormCollection
+				JavaPrimitiveTypes.int "count" <-- ManualStormCollection
+				ManualStormCollection "source" <-- ManualStormCollectionIterator
+				JavaPrimitiveTypes.int "position" <-- ManualStormCollectionIterator
+				StormIterator "stormIterator" <-- RegionLogger
+				ManualStormCollectionIterator "manualStormCollectionIterator" <-- BulletinDao
+				ForecastEvent <|-- BasicForecastEvent
+				WindListener <|-- LocalWindListener
+			}
+		}
+	}
+}
+@enduml

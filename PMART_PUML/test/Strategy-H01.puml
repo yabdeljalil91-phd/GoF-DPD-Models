@@ -1,0 +1,34 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				class OdometerEngine {
+					-strategy: OdometerStrategy
+					<<Create>> OdometerEngine(s : OdometerStrategy)
+					setStrategy(s : OdometerStrategy)
+					syncOdometer(input : SynthFleet_v5.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				abstract class OdometerStrategy {
+					sort(input : SynthFleet_v5.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class LocalOdometerStrategy {
+					sort(input : SynthFleet_v5.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class DailyOdometerStrategy {
+					sort(input : SynthFleet_v5.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class PortableOdometerStrategy {
+					sort(input : SynthFleet_v5.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				OdometerStrategy <|-- LocalOdometerStrategy
+				OdometerStrategy <|-- DailyOdometerStrategy
+				OdometerStrategy <|-- PortableOdometerStrategy
+				OdometerStrategy "strategy" <-- OdometerEngine
+				LocalOdometerStrategy "localOdometerStrategy" <-- GarageEvent
+				TripHelper <|-- LocalTripHelper
+			}
+		}
+	}
+}
+@enduml

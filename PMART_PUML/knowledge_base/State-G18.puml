@@ -1,0 +1,40 @@
+@startuml
+'Design pattern State
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: context
+				class CommentConnection {
+					-current: CommentMode
+					setMode(s : CommentMode)
+					pause()
+					start()
+					approve()
+				}
+				'DP role: state
+				abstract class CommentMode {
+					pause(ctx : CommentConnection)
+					start(ctx : CommentConnection)
+					approve(ctx : CommentConnection)
+				}
+				'DP role: concreteState
+				class IdleMode {
+					pause(ctx : CommentConnection)
+					start(ctx : CommentConnection)
+					approve(ctx : CommentConnection)
+				}
+				'DP role: concreteState
+				class ApprovedMode {
+					pause(ctx : CommentConnection)
+					start(ctx : CommentConnection)
+					approve(ctx : CommentConnection)
+				}
+				CommentMode <|-- IdleMode
+				CommentMode <|-- ApprovedMode
+				CommentMode "current" <-- CommentConnection
+			}
+		}
+	}
+}
+@enduml

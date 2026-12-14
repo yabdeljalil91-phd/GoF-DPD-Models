@@ -1,0 +1,39 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				class AgencyMachine {
+					-current: AgencyState
+					setState(s : AgencyState)
+					resume()
+					close()
+				}
+				abstract class AgencyState {
+					resume(ctx : AgencyMachine)
+					close(ctx : AgencyMachine)
+				}
+				class ClosedState {
+					resume(ctx : AgencyMachine)
+					close(ctx : AgencyMachine)
+				}
+				class ApprovedState {
+					resume(ctx : AgencyMachine)
+					close(ctx : AgencyMachine)
+				}
+				class RejectedState {
+					resume(ctx : AgencyMachine)
+					close(ctx : AgencyMachine)
+				}
+				AgencyState <|-- ClosedState
+				AgencyState <|-- ApprovedState
+				AgencyState <|-- RejectedState
+				AgencyState "current" <-- AgencyMachine
+				ApprovedState "approvedState" <-- CardUtil
+				StatementUtil "statementUtil" <-- AgencyMachine
+				CardPanel <|-- LocalCardPanel
+			}
+		}
+	}
+}
+@enduml

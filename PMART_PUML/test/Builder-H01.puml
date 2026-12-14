@@ -1,0 +1,49 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				interface RefactoringBundleBuilder {
+					buildAttachments()
+					buildBody()
+					getRefactoringBundle(): RefactoringBundle
+				}
+				class LocalRefactoringBundleBuilder {
+					-buffer: SynthIDE_v1.1.java.lang.String
+					<<Create>> LocalRefactoringBundleBuilder()
+					buildAttachments()
+					buildBody()
+					getRefactoringBundle(): RefactoringBundle
+				}
+				class WeightedRefactoringBundleBuilder {
+					-buffer: SynthIDE_v1.1.java.lang.String
+					<<Create>> WeightedRefactoringBundleBuilder()
+					buildAttachments()
+					buildBody()
+					getRefactoringBundle(): RefactoringBundle
+				}
+				class RefactoringBundle {
+					-content: SynthIDE_v1.1.java.lang.String
+					<<Create>> RefactoringBundle(content : SynthIDE_v1.1.java.lang.String)
+					getContent(): SynthIDE_v1.1.java.lang.String
+				}
+				class RefactoringBundleCoordinator {
+					-builder: RefactoringBundleBuilder
+					<<Create>> RefactoringBundleCoordinator(builder : RefactoringBundleBuilder)
+					construct(): RefactoringBundle
+				}
+				RefactoringBundleBuilder <|.. LocalRefactoringBundleBuilder
+				RefactoringBundleBuilder <|.. WeightedRefactoringBundleBuilder
+				SynthIDE_v1.1.java.lang.String "buffer" <-- LocalRefactoringBundleBuilder
+				SynthIDE_v1.1.java.lang.String "buffer" <-- WeightedRefactoringBundleBuilder
+				SynthIDE_v1.1.java.lang.String "content" <-- RefactoringBundle
+				RefactoringBundleBuilder "builder" <-- RefactoringBundleCoordinator
+				RefactoringBundleCoordinator "refactoringBundleCoordinator" <-- PluginHelper
+				SymbolEvent <|-- LocalSymbolEvent
+				ProjectUtil "projectUtil" <-- RefactoringBundle
+				ProjectHelper "projectHelper" <-- RefactoringBundleBuilder
+			}
+		}
+	}
+}
+@enduml

@@ -3,6 +3,11 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 	package org {
 		package netbeans {
 			package editor {
+				'/** 
+				' * Various internal tests
+				' * @author Miloslav Metelka
+				' * @version 0.10
+				' */
 				class EditorDebug {
 					-<<Create>> EditorDebug()
 					{static} checkSettings(kitClass : Netbeans_v1.0.x.java.lang.Class)
@@ -11,10 +16,16 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					{static} debugBlocks(doc : BaseDocument, blocks : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.lang.String
 					{static} debugChars(seg : Netbeans_v1.0.x.javax.swing.text.Segment): Netbeans_v1.0.x.java.lang.String
 					{static} debugChars(chars : JavaPrimitiveTypes.char): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Replace '\n', '\r' and '\t' in the char array so they are identifiable. 
+					' */
 					{static} debugChars(chars : JavaPrimitiveTypes.char, offset : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.lang.String
 					{static} debugIterator(i : Netbeans_v1.0.x.java.util.Iterator): Netbeans_v1.0.x.java.lang.String
 					{static} debugList(l : Netbeans_v1.0.x.java.util.List): Netbeans_v1.0.x.java.lang.String
 					{static} debugPairs(pairs : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Replace '\n', '\r' and '\t' in the string so they are identifiable. 
+					' */
 					{static} debugString(s : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.java.lang.String
 					{static} dumpPlanes(component : Netbeans_v1.0.x.javax.swing.text.JTextComponent)
 					{static} dumpSyntaxMarks(component : Netbeans_v1.0.x.javax.swing.text.JTextComponent)

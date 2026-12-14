@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Prototype
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: prototype
+				interface LeavePrototype {
+					clone(): SynthHR_v4.2.java.lang.Object
+					publish()
+				}
+				'DP role: concretePrototype
+				class LocalLeavePrototype {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> LocalLeavePrototype(other : LocalLeavePrototype)
+					clone(): SynthHR_v4.2.java.lang.Object
+					update()
+				}
+				'DP role: concretePrototype
+				class DailyLeavePrototype {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> DailyLeavePrototype(other : DailyLeavePrototype)
+					clone(): SynthHR_v4.2.java.lang.Object
+					save()
+				}
+				'DP role: client
+				class LeaveRegistry {
+					-prototypes: SynthHR_v4.2.java.util.HashMap
+					register(key : SynthHR_v4.2.java.lang.String, p : LeavePrototype)
+					create(key : SynthHR_v4.2.java.lang.String): LeavePrototype
+				}
+				SynthHR_v4.2.java.lang.Cloneable <|-- LeavePrototype
+				LeavePrototype <|.. LocalLeavePrototype
+				LeavePrototype <|.. DailyLeavePrototype
+				JavaPrimitiveTypes.int "weight" <-- LocalLeavePrototype
+				JavaPrimitiveTypes.int "weight" <-- DailyLeavePrototype
+				SynthHR_v4.2.java.util.HashMap "prototypes" <-- LeaveRegistry
+				LeavePrototype "defaultPrototype" <-- LeaveRegistry
+			}
+		}
+	}
+}
+@enduml

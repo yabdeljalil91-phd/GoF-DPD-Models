@@ -1,0 +1,76 @@
+@startuml
+'Design pattern Visitor
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: visitor
+				abstract class ThreadVisitor {
+					visitPostNode(e : PostNode)
+					visitPresenceNode(e : PresenceNode)
+					visitRoomNode(e : RoomNode)
+					visitTopicNode(e : TopicNode)
+				}
+				'DP role: element
+				interface ThreadNode {
+					accept(v : ThreadVisitor)
+				}
+				'DP role: concreteVisitor
+				class PrintThreadVisitor {
+					-result: SynthChat_v0.7.java.lang.String
+					visitPostNode(e : PostNode)
+					visitPresenceNode(e : PresenceNode)
+					visitRoomNode(e : RoomNode)
+					visitTopicNode(e : TopicNode)
+				}
+				'DP role: concreteVisitor
+				class CountThreadVisitor {
+					-result: SynthChat_v0.7.java.lang.String
+					visitPostNode(e : PostNode)
+					visitPresenceNode(e : PresenceNode)
+					visitRoomNode(e : RoomNode)
+					visitTopicNode(e : TopicNode)
+				}
+				'DP role: concreteVisitor
+				class IndexThreadVisitor {
+					-result: SynthChat_v0.7.java.lang.String
+					visitPostNode(e : PostNode)
+					visitPresenceNode(e : PresenceNode)
+					visitRoomNode(e : RoomNode)
+					visitTopicNode(e : TopicNode)
+				}
+				'DP role: concreteElement
+				class PostNode {
+					accept(v : ThreadVisitor)
+					getPresence(): SynthChat_v0.7.java.lang.Object
+				}
+				'DP role: concreteElement
+				class PresenceNode {
+					accept(v : ThreadVisitor)
+					getBot(): SynthChat_v0.7.java.lang.Object
+				}
+				'DP role: concreteElement
+				class RoomNode {
+					accept(v : ThreadVisitor)
+					getMention(): SynthChat_v0.7.java.lang.Object
+				}
+				'DP role: concreteElement
+				class TopicNode {
+					accept(v : ThreadVisitor)
+					getPresence(): SynthChat_v0.7.java.lang.Object
+				}
+				ThreadVisitor <|-- PrintThreadVisitor
+				ThreadVisitor <|-- CountThreadVisitor
+				ThreadVisitor <|-- IndexThreadVisitor
+				ThreadNode <|.. PostNode
+				ThreadNode <|.. PresenceNode
+				ThreadNode <|.. RoomNode
+				ThreadNode <|.. TopicNode
+				SynthChat_v0.7.java.lang.String "result" <-- PrintThreadVisitor
+				SynthChat_v0.7.java.lang.String "result" <-- CountThreadVisitor
+				SynthChat_v0.7.java.lang.String "result" <-- IndexThreadVisitor
+			}
+		}
+	}
+}
+@enduml

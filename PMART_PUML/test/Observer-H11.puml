@@ -1,0 +1,41 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				interface DispatchObserver {
+					notify(source : SynthFleet_v5.0.java.lang.Object)
+				}
+				abstract class DispatchFeed {
+					-observers: SynthFleet_v5.0.java.util.ArrayList
+					attach(o : DispatchObserver)
+					detach(o : DispatchObserver)
+					#notifyObservers()
+				}
+				class SecureDispatchFeed {
+					-state: SynthFleet_v5.0.java.lang.Object
+					setDispatch(v : SynthFleet_v5.0.java.lang.Object)
+				}
+				class DispatchChart {
+					notify(source : SynthFleet_v5.0.java.lang.Object)
+				}
+				class DispatchDashboard {
+					notify(source : SynthFleet_v5.0.java.lang.Object)
+				}
+				class DispatchBadge {
+					notify(source : SynthFleet_v5.0.java.lang.Object)
+					isValid(): JavaPrimitiveTypes.boolean
+				}
+				DispatchFeed <|-- SecureDispatchFeed
+				DispatchObserver <|.. DispatchChart
+				DispatchObserver <|.. DispatchDashboard
+				DispatchObserver <|.. DispatchBadge
+				SynthFleet_v5.0.java.util.ArrayList "observers" <-- DispatchFeed
+				SynthFleet_v5.0.java.lang.Object "state" <-- SecureDispatchFeed
+				OdometerDao "odometerDao" <-- DispatchObserver
+				DriverEvent <|-- WeightedDriverEvent
+			}
+		}
+	}
+}
+@enduml

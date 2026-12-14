@@ -1,0 +1,44 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				abstract class DriverWorkflow {
+					#current: DriverParser
+					<<Create>> DriverWorkflow()
+					#buildDriverParser(): DriverParser
+					publishDriver(id : SynthFleet_v5.0.java.lang.String)
+				}
+				abstract class DriverParser {
+					check()
+					close()
+				}
+				class WeightedDriverWorkflow {
+					<<Create>> WeightedDriverWorkflow()
+					#buildDriverParser(): DriverParser
+				}
+				class WeightedDriverParser {
+					resolve()
+					close()
+				}
+				class ScheduledDriverWorkflow {
+					<<Create>> ScheduledDriverWorkflow()
+					#buildDriverParser(): DriverParser
+				}
+				class ScheduledDriverParser {
+					export()
+					close()
+				}
+				DriverWorkflow <|-- WeightedDriverWorkflow
+				DriverParser <|-- WeightedDriverParser
+				DriverWorkflow <|-- ScheduledDriverWorkflow
+				DriverParser <|-- ScheduledDriverParser
+				DriverParser "current" <-- DriverWorkflow
+				ScheduledDriverParser "scheduledDriverParser" <-- DriverDao
+				PermitConfig "permitConfig" <-- ScheduledDriverWorkflow
+				OdometerManager "INSTANCE" <-- OdometerManager
+			}
+		}
+	}
+}
+@enduml

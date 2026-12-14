@@ -1,0 +1,52 @@
+@startuml
+'Design pattern Prototype
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: prototype
+				interface ClipTemplate {
+					clone(): SynthMedia_v2.1.java.lang.Object
+					load()
+				}
+				'DP role: concretePrototype
+				class LinearClipTemplate {
+					-size: JavaPrimitiveTypes.int
+					<<Create>> LinearClipTemplate(other : LinearClipTemplate)
+					clone(): SynthMedia_v2.1.java.lang.Object
+					resolve()
+				}
+				'DP role: concretePrototype
+				class SimpleClipTemplate {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> SimpleClipTemplate(other : SimpleClipTemplate)
+					clone(): SynthMedia_v2.1.java.lang.Object
+					schedule()
+				}
+				'DP role: concretePrototype
+				class BatchClipTemplate {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> BatchClipTemplate(other : BatchClipTemplate)
+					clone(): SynthMedia_v2.1.java.lang.Object
+					prepare()
+				}
+				'DP role: client
+				class ClipCatalog {
+					-prototypes: SynthMedia_v2.1.java.util.HashMap
+					register(key : SynthMedia_v2.1.java.lang.String, p : ClipTemplate)
+					create(key : SynthMedia_v2.1.java.lang.String): ClipTemplate
+				}
+				SynthMedia_v2.1.java.lang.Cloneable <|-- ClipTemplate
+				ClipTemplate <|.. LinearClipTemplate
+				ClipTemplate <|.. SimpleClipTemplate
+				ClipTemplate <|.. BatchClipTemplate
+				JavaPrimitiveTypes.int "size" <-- LinearClipTemplate
+				JavaPrimitiveTypes.int "level" <-- SimpleClipTemplate
+				JavaPrimitiveTypes.int "color" <-- BatchClipTemplate
+				SynthMedia_v2.1.java.util.HashMap "prototypes" <-- ClipCatalog
+				ClipTemplate "defaultPrototype" <-- ClipCatalog
+			}
+		}
+	}
+}
+@enduml

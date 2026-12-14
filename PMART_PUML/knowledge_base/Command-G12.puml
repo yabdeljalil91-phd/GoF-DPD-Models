@@ -1,0 +1,59 @@
+@startuml
+'Design pattern Command
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: command
+				interface ShelfCommand {
+					execute()
+				}
+				'DP role: concreteCommand
+				class ClearShelfCommand {
+					-receiver: ShelfRepository
+					<<Create>> ClearShelfCommand(r : ShelfRepository)
+					execute()
+				}
+				'DP role: concreteCommand
+				class MergeShelfCommand {
+					-receiver: ShelfRepository
+					<<Create>> MergeShelfCommand(r : ShelfRepository)
+					execute()
+				}
+				'DP role: concreteCommand
+				class SplitShelfCommand {
+					-receiver: ShelfRepository
+					<<Create>> SplitShelfCommand(r : ShelfRepository)
+					execute()
+				}
+				'DP role: concreteCommand
+				class RemoveShelfCommand {
+					-receiver: ShelfRepository
+					<<Create>> RemoveShelfCommand(r : ShelfRepository)
+					execute()
+				}
+				'DP role: receiver
+				class ShelfRepository {
+					importShelf(id : SynthLibrary_v3.1.java.lang.String)
+					refresh()
+					setName(name : SynthLibrary_v3.1.java.lang.String)
+				}
+				'DP role: invoker
+				class ShelfScheduler {
+					-pending: SynthLibrary_v3.1.java.util.ArrayList
+					run(c : ShelfCommand)
+				}
+				ShelfCommand <|.. ClearShelfCommand
+				ShelfCommand <|.. MergeShelfCommand
+				ShelfCommand <|.. SplitShelfCommand
+				ShelfCommand <|.. RemoveShelfCommand
+				ShelfRepository "receiver" <-- ClearShelfCommand
+				ShelfRepository "receiver" <-- MergeShelfCommand
+				ShelfRepository "receiver" <-- SplitShelfCommand
+				ShelfRepository "receiver" <-- RemoveShelfCommand
+				SynthLibrary_v3.1.java.util.ArrayList "pending" <-- ShelfScheduler
+			}
+		}
+	}
+}
+@enduml

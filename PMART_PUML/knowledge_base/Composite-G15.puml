@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Composite
+package "SynthSensor v1.5" as SynthSensor_v1.5 {
+	package iot {
+		package synthsensor {
+			package hub {
+				'DP role: component
+				abstract class FirmwareElement {
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthSensor_v1.5.java.lang.String
+				}
+				'DP role: leaf
+				class ThresholdEntry {
+					-value: JavaPrimitiveTypes.int
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthSensor_v1.5.java.lang.String
+				}
+				'DP role: leaf
+				class ProbeItem {
+					-value: JavaPrimitiveTypes.int
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthSensor_v1.5.java.lang.String
+				}
+				'DP role: composite
+				class FirmwareFolder {
+					-children: SynthSensor_v1.5.java.util.ArrayList
+					add(c : FirmwareElement)
+					remove(c : FirmwareElement)
+					getChild(i : JavaPrimitiveTypes.int): FirmwareElement
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthSensor_v1.5.java.lang.String
+				}
+				FirmwareElement <|-- ThresholdEntry
+				FirmwareElement <|-- ProbeItem
+				FirmwareElement <|-- FirmwareFolder
+				JavaPrimitiveTypes.int "value" <-- ThresholdEntry
+				JavaPrimitiveTypes.int "value" <-- ProbeItem
+				SynthSensor_v1.5.java.util.ArrayList "children" <-- FirmwareFolder
+			}
+		}
+	}
+}
+@enduml

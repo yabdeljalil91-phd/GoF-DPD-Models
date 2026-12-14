@@ -1,0 +1,35 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				abstract class BusExporter {
+					<<Create>> BusExporter()
+					process(input : SynthStudio_v1.0.java.lang.Object): JavaPrimitiveTypes.boolean
+					#validate(input : SynthStudio_v1.0.java.lang.Object)
+					#write(input : SynthStudio_v1.0.java.lang.Object)
+					#transform(input : SynthStudio_v1.0.java.lang.Object)
+				}
+				class CachedBusExporter {
+					#write(input : SynthStudio_v1.0.java.lang.Object)
+					#transform(input : SynthStudio_v1.0.java.lang.Object)
+					#validate(input : SynthStudio_v1.0.java.lang.Object)
+					getId(): JavaPrimitiveTypes.long
+				}
+				class RemoteBusExporter {
+					#transform(input : SynthStudio_v1.0.java.lang.Object)
+					#validate(input : SynthStudio_v1.0.java.lang.Object)
+					-logEvent(msg : SynthStudio_v1.0.java.lang.String)
+				}
+				BusExporter <|-- CachedBusExporter
+				BusExporter <|-- RemoteBusExporter
+				MixDao <|-- DefaultMixDao
+				LoopConfig "loopConfig" <-- RemoteBusExporter
+				MixEvent <|-- LinearMixEvent
+				CachedBusExporter "cachedBusExporter" <-- StemHelper
+				EffectManager "INSTANCE" <-- EffectManager
+			}
+		}
+	}
+}
+@enduml

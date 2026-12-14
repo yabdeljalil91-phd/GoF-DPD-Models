@@ -1,0 +1,57 @@
+@startuml
+'Design pattern Visitor
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: visitor
+				interface EmojiAnalyzer {
+					visitTopicPart(e : TopicPart)
+					visitRoomPart(e : RoomPart)
+					visitBotPart(e : BotPart)
+				}
+				'DP role: element
+				abstract class EmojiPart {
+					accept(v : EmojiAnalyzer)
+				}
+				'DP role: concreteVisitor
+				class ExportEmojiAnalyzer {
+					-result: SynthChat_v0.7.java.lang.String
+					visitTopicPart(e : TopicPart)
+					visitRoomPart(e : RoomPart)
+					visitBotPart(e : BotPart)
+				}
+				'DP role: concreteVisitor
+				class PriceEmojiAnalyzer {
+					-result: SynthChat_v0.7.java.lang.String
+					visitTopicPart(e : TopicPart)
+					visitRoomPart(e : RoomPart)
+					visitBotPart(e : BotPart)
+				}
+				'DP role: concreteElement
+				class TopicPart {
+					accept(v : EmojiAnalyzer)
+					getAttachment(): SynthChat_v0.7.java.lang.Object
+				}
+				'DP role: concreteElement
+				class RoomPart {
+					accept(v : EmojiAnalyzer)
+					getAttachment(): SynthChat_v0.7.java.lang.Object
+				}
+				'DP role: concreteElement
+				class BotPart {
+					accept(v : EmojiAnalyzer)
+					getPost(): SynthChat_v0.7.java.lang.Object
+				}
+				EmojiAnalyzer <|.. ExportEmojiAnalyzer
+				EmojiAnalyzer <|.. PriceEmojiAnalyzer
+				EmojiPart <|-- TopicPart
+				EmojiPart <|-- RoomPart
+				EmojiPart <|-- BotPart
+				SynthChat_v0.7.java.lang.String "result" <-- ExportEmojiAnalyzer
+				SynthChat_v0.7.java.lang.String "result" <-- PriceEmojiAnalyzer
+			}
+		}
+	}
+}
+@enduml

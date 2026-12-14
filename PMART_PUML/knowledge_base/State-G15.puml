@@ -1,0 +1,36 @@
+@startuml
+'Design pattern State
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: context
+				class ItineraryOrder {
+					-current: ItineraryMode
+					setMode(s : ItineraryMode)
+					close()
+					approve()
+				}
+				'DP role: state
+				interface ItineraryMode {
+					close(ctx : ItineraryOrder)
+					approve(ctx : ItineraryOrder)
+				}
+				'DP role: concreteState
+				class ClosedMode {
+					close(ctx : ItineraryOrder)
+					approve(ctx : ItineraryOrder)
+				}
+				'DP role: concreteState
+				class PendingMode {
+					close(ctx : ItineraryOrder)
+					approve(ctx : ItineraryOrder)
+				}
+				ItineraryMode <|.. ClosedMode
+				ItineraryMode <|.. PendingMode
+				ItineraryMode "current" <-- ItineraryOrder
+			}
+		}
+	}
+}
+@enduml

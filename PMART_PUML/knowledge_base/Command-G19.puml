@@ -1,0 +1,42 @@
+@startuml
+'Design pattern Command
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: command
+				abstract class LaneTask {
+					execute()
+				}
+				'DP role: concreteCommand
+				class RenameLaneTask {
+					-receiver: LaneStore
+					<<Create>> RenameLaneTask(r : LaneStore)
+					execute()
+				}
+				'DP role: concreteCommand
+				class ClearLaneTask {
+					-receiver: LaneStore
+					<<Create>> ClearLaneTask(r : LaneStore)
+					execute()
+				}
+				'DP role: receiver
+				class LaneStore {
+					submitLane(id : SynthLogistics_v2.0.java.lang.String)
+					import()
+				}
+				'DP role: invoker
+				class LaneMenu {
+					-pending: SynthLogistics_v2.0.java.util.ArrayList
+					run(c : LaneTask)
+				}
+				LaneTask <|-- RenameLaneTask
+				LaneTask <|-- ClearLaneTask
+				LaneStore "receiver" <-- RenameLaneTask
+				LaneStore "receiver" <-- ClearLaneTask
+				SynthLogistics_v2.0.java.util.ArrayList "pending" <-- LaneMenu
+			}
+		}
+	}
+}
+@enduml

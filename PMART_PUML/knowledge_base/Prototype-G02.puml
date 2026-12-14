@@ -1,0 +1,52 @@
+@startuml
+'Design pattern Prototype
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: prototype
+				interface RevisionPrototype {
+					clone(): SynthDocs_v0.9.java.lang.Object
+					archive()
+				}
+				'DP role: concretePrototype
+				class CompactRevisionPrototype {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> CompactRevisionPrototype(other : CompactRevisionPrototype)
+					clone(): SynthDocs_v0.9.java.lang.Object
+					save()
+				}
+				'DP role: concretePrototype
+				class FastRevisionPrototype {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> FastRevisionPrototype(other : FastRevisionPrototype)
+					clone(): SynthDocs_v0.9.java.lang.Object
+					export()
+				}
+				'DP role: concretePrototype
+				class DefaultRevisionPrototype {
+					-weight: JavaPrimitiveTypes.int
+					<<Create>> DefaultRevisionPrototype(other : DefaultRevisionPrototype)
+					clone(): SynthDocs_v0.9.java.lang.Object
+					render()
+				}
+				'DP role: client
+				class RevisionSpawner {
+					-prototypes: SynthDocs_v0.9.java.util.HashMap
+					register(key : SynthDocs_v0.9.java.lang.String, p : RevisionPrototype)
+					create(key : SynthDocs_v0.9.java.lang.String): RevisionPrototype
+				}
+				SynthDocs_v0.9.java.lang.Cloneable <|-- RevisionPrototype
+				RevisionPrototype <|.. CompactRevisionPrototype
+				RevisionPrototype <|.. FastRevisionPrototype
+				RevisionPrototype <|.. DefaultRevisionPrototype
+				JavaPrimitiveTypes.int "weight" <-- CompactRevisionPrototype
+				JavaPrimitiveTypes.int "color" <-- FastRevisionPrototype
+				JavaPrimitiveTypes.int "weight" <-- DefaultRevisionPrototype
+				SynthDocs_v0.9.java.util.HashMap "prototypes" <-- RevisionSpawner
+				RevisionPrototype "defaultPrototype" <-- RevisionSpawner
+			}
+		}
+	}
+}
+@enduml

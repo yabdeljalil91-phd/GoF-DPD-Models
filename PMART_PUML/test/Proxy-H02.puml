@@ -1,0 +1,32 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				interface MortgageImage {
+					getMortgage(id : SynthBank_v3.0.java.lang.String): SynthBank_v3.0.java.lang.Object
+					publish()
+				}
+				class RemoteMortgageImage {
+					<<Create>> RemoteMortgageImage()
+					getMortgage(id : SynthBank_v3.0.java.lang.String): SynthBank_v3.0.java.lang.Object
+					publish()
+					isDirty(): JavaPrimitiveTypes.boolean
+				}
+				class CachingMortgageImageProxy {
+					-real: MortgageImage
+					-cache: SynthBank_v3.0.java.util.HashMap
+					getMortgage(id : SynthBank_v3.0.java.lang.String): SynthBank_v3.0.java.lang.Object
+					publish()
+				}
+				MortgageImage <|.. RemoteMortgageImage
+				MortgageImage <|.. CachingMortgageImageProxy
+				MortgageImage "real" <-- CachingMortgageImageProxy
+				SynthBank_v3.0.java.util.HashMap "cache" <-- CachingMortgageImageProxy
+				MortgageImage "mortgageImage" <-- MortgageListener
+				TellerPanel "tellerPanel" <-- MortgageImage
+			}
+		}
+	}
+}
+@enduml

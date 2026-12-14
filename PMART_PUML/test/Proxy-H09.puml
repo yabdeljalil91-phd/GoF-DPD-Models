@@ -1,0 +1,36 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				interface InstrumentRepository {
+					getInstrument(id : SynthStudio_v1.0.java.lang.String): SynthStudio_v1.0.java.lang.Object
+					sync()
+				}
+				class RealInstrumentRepository {
+					<<Create>> RealInstrumentRepository()
+					getInstrument(id : SynthStudio_v1.0.java.lang.String): SynthStudio_v1.0.java.lang.Object
+					sync()
+					-logError(msg : SynthStudio_v1.0.java.lang.String)
+				}
+				class LazyInstrumentRepositoryProxy {
+					-real: InstrumentRepository
+					-loaded: JavaPrimitiveTypes.boolean
+					getInstrument(id : SynthStudio_v1.0.java.lang.String): SynthStudio_v1.0.java.lang.Object
+					sync()
+				}
+				class InstrumentClient {
+					-service: InstrumentRepository
+					show()
+				}
+				InstrumentRepository <|.. RealInstrumentRepository
+				InstrumentRepository <|.. LazyInstrumentRepositoryProxy
+				InstrumentRepository "real" <-- LazyInstrumentRepositoryProxy
+				JavaPrimitiveTypes.boolean "loaded" <-- LazyInstrumentRepositoryProxy
+				InstrumentRepository "service" <-- InstrumentClient
+				EffectUtil <|-- LinearEffectUtil
+			}
+		}
+	}
+}
+@enduml

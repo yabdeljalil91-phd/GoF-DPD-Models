@@ -1,0 +1,51 @@
+@startuml
+'Design pattern Composite
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: component
+				interface ManifestComponent {
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthLogistics_v2.0.java.lang.String
+				}
+				'DP role: leaf
+				class Warehouse {
+					-value: JavaPrimitiveTypes.int
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthLogistics_v2.0.java.lang.String
+				}
+				'DP role: leaf
+				class LaneItem {
+					-value: JavaPrimitiveTypes.int
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthLogistics_v2.0.java.lang.String
+				}
+				'DP role: leaf
+				class DockItem {
+					-value: JavaPrimitiveTypes.int
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthLogistics_v2.0.java.lang.String
+				}
+				'DP role: composite
+				class ManifestComposite {
+					-children: SynthLogistics_v2.0.java.util.ArrayList
+					add(c : ManifestComponent)
+					remove(c : ManifestComponent)
+					getChild(i : JavaPrimitiveTypes.int): ManifestComponent
+					render(): JavaPrimitiveTypes.int
+					getName(): SynthLogistics_v2.0.java.lang.String
+				}
+				ManifestComponent <|.. Warehouse
+				ManifestComponent <|.. LaneItem
+				ManifestComponent <|.. DockItem
+				ManifestComponent <|.. ManifestComposite
+				JavaPrimitiveTypes.int "value" <-- Warehouse
+				JavaPrimitiveTypes.int "value" <-- LaneItem
+				JavaPrimitiveTypes.int "value" <-- DockItem
+				SynthLogistics_v2.0.java.util.ArrayList "children" <-- ManifestComposite
+			}
+		}
+	}
+}
+@enduml

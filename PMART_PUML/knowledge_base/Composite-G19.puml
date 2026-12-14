@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Composite
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: component
+				abstract class StreamNode {
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthMedia_v2.1.java.lang.String
+				}
+				'DP role: leaf
+				class Podcast {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthMedia_v2.1.java.lang.String
+				}
+				'DP role: leaf
+				class ClipEntry {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthMedia_v2.1.java.lang.String
+				}
+				'DP role: composite
+				class StreamComposite {
+					-children: SynthMedia_v2.1.java.util.ArrayList
+					add(c : StreamNode)
+					remove(c : StreamNode)
+					getChild(i : JavaPrimitiveTypes.int): StreamNode
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthMedia_v2.1.java.lang.String
+				}
+				StreamNode <|-- Podcast
+				StreamNode <|-- ClipEntry
+				StreamNode <|-- StreamComposite
+				JavaPrimitiveTypes.int "value" <-- Podcast
+				JavaPrimitiveTypes.int "value" <-- ClipEntry
+				SynthMedia_v2.1.java.util.ArrayList "children" <-- StreamComposite
+			}
+		}
+	}
+}
+@enduml

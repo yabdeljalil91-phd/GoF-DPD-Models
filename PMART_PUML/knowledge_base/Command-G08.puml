@@ -1,0 +1,50 @@
+@startuml
+'Design pattern Command
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: command
+				abstract class ContractCommand {
+					execute()
+				}
+				'DP role: concreteCommand
+				class MergeContractCommand {
+					-receiver: ContractRepository
+					<<Create>> MergeContractCommand(r : ContractRepository)
+					execute()
+				}
+				'DP role: concreteCommand
+				class AddContractCommand {
+					-receiver: ContractRepository
+					<<Create>> AddContractCommand(r : ContractRepository)
+					execute()
+				}
+				'DP role: concreteCommand
+				class ClearContractCommand {
+					-receiver: ContractRepository
+					<<Create>> ClearContractCommand(r : ContractRepository)
+					execute()
+				}
+				'DP role: receiver
+				class ContractRepository {
+					applyContract(id : SynthHR_v4.2.java.lang.String)
+					refresh()
+				}
+				'DP role: invoker
+				class ContractQueue {
+					-pending: SynthHR_v4.2.java.util.ArrayList
+					run(c : ContractCommand)
+				}
+				ContractCommand <|-- MergeContractCommand
+				ContractCommand <|-- AddContractCommand
+				ContractCommand <|-- ClearContractCommand
+				ContractRepository "receiver" <-- MergeContractCommand
+				ContractRepository "receiver" <-- AddContractCommand
+				ContractRepository "receiver" <-- ClearContractCommand
+				SynthHR_v4.2.java.util.ArrayList "pending" <-- ContractQueue
+			}
+		}
+	}
+}
+@enduml

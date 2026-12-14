@@ -1,0 +1,35 @@
+@startuml
+'Design pattern Iterator
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: concreteAggregate
+				class PostBook {
+					-entries: SynthChat_v0.7.java.lang.Object [*]
+					-size: JavaPrimitiveTypes.int
+					add(e : Post)
+					elements(): SynthChat_v0.7.java.util.Iterator
+				}
+				'DP role: concreteIterator
+				class PostBookIterator {
+					-owner: PostBook
+					-index: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): SynthChat_v0.7.java.lang.Object
+					remove()
+				}
+				'DP role: client
+				class PostPrinter {
+					print(a : PostBook)
+				}
+				SynthChat_v0.7.java.util.Iterator <|.. PostBookIterator
+				SynthChat_v0.7.java.lang.Object "entries 0..*" <-- PostBook
+				JavaPrimitiveTypes.int "size" <-- PostBook
+				PostBook "owner" <-- PostBookIterator
+				JavaPrimitiveTypes.int "index" <-- PostBookIterator
+			}
+		}
+	}
+}
+@enduml

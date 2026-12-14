@@ -1,0 +1,52 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				interface StudentAnalyzer {
+					visitExamElement(e : ExamElement)
+					visitClassroomElement(e : ClassroomElement)
+					visitSemesterElement(e : SemesterElement)
+				}
+				abstract class StudentElement {
+					accept(v : StudentAnalyzer)
+				}
+				class ValidateStudentAnalyzer {
+					-result: SynthSchool_v1.8.java.lang.String
+					visitExamElement(e : ExamElement)
+					visitClassroomElement(e : ClassroomElement)
+					visitSemesterElement(e : SemesterElement)
+				}
+				class PriceStudentAnalyzer {
+					-result: SynthSchool_v1.8.java.lang.String
+					visitExamElement(e : ExamElement)
+					visitClassroomElement(e : ClassroomElement)
+					visitSemesterElement(e : SemesterElement)
+				}
+				class ExamElement {
+					accept(v : StudentAnalyzer)
+					getStudent(): SynthSchool_v1.8.java.lang.Object
+				}
+				class ClassroomElement {
+					accept(v : StudentAnalyzer)
+					getTeacher(): SynthSchool_v1.8.java.lang.Object
+				}
+				class SemesterElement {
+					accept(v : StudentAnalyzer)
+					getTranscript(): SynthSchool_v1.8.java.lang.Object
+				}
+				StudentAnalyzer <|.. ValidateStudentAnalyzer
+				StudentAnalyzer <|.. PriceStudentAnalyzer
+				StudentElement <|-- ExamElement
+				StudentElement <|-- ClassroomElement
+				StudentElement <|-- SemesterElement
+				SynthSchool_v1.8.java.lang.String "result" <-- ValidateStudentAnalyzer
+				SynthSchool_v1.8.java.lang.String "result" <-- PriceStudentAnalyzer
+				StudentElement "studentElement" <-- CourseConfig
+				CourseConfig2 <|-- ScheduledCourseConfig2
+				TranscriptHelper <|-- SimpleTranscriptHelper
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+'Design pattern Template Method
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: abstractClass
+				abstract class AbstractBranchExporter {
+					<<Create>> AbstractBranchExporter()
+					process(input : SynthLibrary_v3.1.java.lang.Object): JavaPrimitiveTypes.boolean
+					#transform(input : SynthLibrary_v3.1.java.lang.Object)
+					#read(input : SynthLibrary_v3.1.java.lang.Object)
+					#cleanup(input : SynthLibrary_v3.1.java.lang.Object)
+					#format(input : SynthLibrary_v3.1.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class NativeBranchExporter {
+					#format(input : SynthLibrary_v3.1.java.lang.Object)
+					#cleanup(input : SynthLibrary_v3.1.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class ScheduledBranchExporter {
+					#transform(input : SynthLibrary_v3.1.java.lang.Object)
+					#format(input : SynthLibrary_v3.1.java.lang.Object)
+					#cleanup(input : SynthLibrary_v3.1.java.lang.Object)
+				}
+				AbstractBranchExporter <|-- NativeBranchExporter
+				AbstractBranchExporter <|-- ScheduledBranchExporter
+			}
+		}
+	}
+}
+@enduml

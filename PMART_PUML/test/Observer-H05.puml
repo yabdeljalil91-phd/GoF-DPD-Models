@@ -1,0 +1,32 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				interface DepositWatcher {
+					notify(source : SynthBank_v3.0.java.lang.Object)
+				}
+				class DepositMonitor {
+					-observers: SynthBank_v3.0.java.util.Vector
+					attach(o : DepositWatcher)
+					detach(o : DepositWatcher)
+					#notifyObservers()
+					setDeposit(v : SynthBank_v3.0.java.lang.Object)
+				}
+				class DepositChart {
+					notify(source : SynthBank_v3.0.java.lang.Object)
+				}
+				class DepositBadge {
+					notify(source : SynthBank_v3.0.java.lang.Object)
+					setName(name : SynthBank_v3.0.java.lang.String)
+				}
+				DepositWatcher <|.. DepositChart
+				DepositWatcher <|.. DepositBadge
+				SynthBank_v3.0.java.util.Vector "observers" <-- DepositMonitor
+				DepositChart "depositChart" <-- LedgerLogger
+				CardLogger "cardLogger" <-- DepositBadge
+			}
+		}
+	}
+}
+@enduml

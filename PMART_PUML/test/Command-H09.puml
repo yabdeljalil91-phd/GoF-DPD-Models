@@ -1,0 +1,46 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				abstract class QuestCommand {
+					execute()
+				}
+				class MoveQuestCommand {
+					-receiver: QuestBuffer
+					<<Create>> MoveQuestCommand(r : QuestBuffer)
+					execute()
+				}
+				class ClearQuestCommand {
+					-receiver: QuestBuffer
+					<<Create>> ClearQuestCommand(r : QuestBuffer)
+					execute()
+				}
+				class AddQuestCommand {
+					-receiver: QuestBuffer
+					<<Create>> AddQuestCommand(r : QuestBuffer)
+					execute()
+				}
+				class QuestBuffer {
+					submitQuest(id : SynthGame_v0.5.java.lang.String)
+					validate()
+				}
+				class QuestHistory {
+					-pending: SynthGame_v0.5.java.util.ArrayList
+					run(c : QuestCommand)
+				}
+				QuestCommand <|-- MoveQuestCommand
+				QuestCommand <|-- ClearQuestCommand
+				QuestCommand <|-- AddQuestCommand
+				QuestBuffer "receiver" <-- MoveQuestCommand
+				QuestBuffer "receiver" <-- ClearQuestCommand
+				QuestBuffer "receiver" <-- AddQuestCommand
+				SynthGame_v0.5.java.util.ArrayList "pending" <-- QuestHistory
+				InventoryPanel "inventoryPanel" <-- QuestCommand
+				QuestBuffer "questBuffer" <-- QuestPanel
+				ScoreUtil "scoreUtil" <-- AddQuestCommand
+			}
+		}
+	}
+}
+@enduml

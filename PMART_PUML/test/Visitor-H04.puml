@@ -1,0 +1,68 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				interface WeaponInspector {
+					visitScoreElement(e : ScoreElement)
+					visitLevelElement(e : LevelElement)
+					visitEnemyElement(e : EnemyElement)
+					visitQuestElement(e : QuestElement)
+				}
+				interface WeaponElement {
+					accept(v : WeaponInspector)
+				}
+				class ExportWeaponInspector {
+					-result: SynthGame_v0.5.java.lang.String
+					visitScoreElement(e : ScoreElement)
+					visitLevelElement(e : LevelElement)
+					visitEnemyElement(e : EnemyElement)
+					visitQuestElement(e : QuestElement)
+				}
+				class ValidateWeaponInspector {
+					-result: SynthGame_v0.5.java.lang.String
+					visitScoreElement(e : ScoreElement)
+					visitLevelElement(e : LevelElement)
+					visitEnemyElement(e : EnemyElement)
+					visitQuestElement(e : QuestElement)
+				}
+				class IndexWeaponInspector {
+					-result: SynthGame_v0.5.java.lang.String
+					visitScoreElement(e : ScoreElement)
+					visitLevelElement(e : LevelElement)
+					visitEnemyElement(e : EnemyElement)
+					visitQuestElement(e : QuestElement)
+				}
+				class ScoreElement {
+					accept(v : WeaponInspector)
+					getInventory(): SynthGame_v0.5.java.lang.Object
+				}
+				class LevelElement {
+					accept(v : WeaponInspector)
+					getSpell(): SynthGame_v0.5.java.lang.Object
+				}
+				class EnemyElement {
+					accept(v : WeaponInspector)
+					getEnemy(): SynthGame_v0.5.java.lang.Object
+				}
+				class QuestElement {
+					accept(v : WeaponInspector)
+					getSpell(): SynthGame_v0.5.java.lang.Object
+				}
+				WeaponInspector <|.. ExportWeaponInspector
+				WeaponInspector <|.. ValidateWeaponInspector
+				WeaponInspector <|.. IndexWeaponInspector
+				WeaponElement <|.. ScoreElement
+				WeaponElement <|.. LevelElement
+				WeaponElement <|.. EnemyElement
+				WeaponElement <|.. QuestElement
+				SynthGame_v0.5.java.lang.String "result" <-- ExportWeaponInspector
+				SynthGame_v0.5.java.lang.String "result" <-- ValidateWeaponInspector
+				SynthGame_v0.5.java.lang.String "result" <-- IndexWeaponInspector
+				PlayerListener "playerListener" <-- QuestElement
+				SpriteRegistry "INSTANCE" <-- SpriteRegistry
+			}
+		}
+	}
+}
+@enduml

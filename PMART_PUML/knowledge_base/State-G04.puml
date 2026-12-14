@@ -1,0 +1,36 @@
+@startuml
+'Design pattern State
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: context
+				class AuthorSession {
+					-current: AuthorState
+					setState(s : AuthorState)
+					start()
+					cancel()
+				}
+				'DP role: state
+				interface AuthorState {
+					start(ctx : AuthorSession)
+					cancel(ctx : AuthorSession)
+				}
+				'DP role: concreteState
+				class RejectedState {
+					start(ctx : AuthorSession)
+					cancel(ctx : AuthorSession)
+				}
+				'DP role: concreteState
+				class ActiveState {
+					start(ctx : AuthorSession)
+					cancel(ctx : AuthorSession)
+				}
+				AuthorState <|.. RejectedState
+				AuthorState <|.. ActiveState
+				AuthorState "current" <-- AuthorSession
+			}
+		}
+	}
+}
+@enduml

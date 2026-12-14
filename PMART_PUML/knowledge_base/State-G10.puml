@@ -1,0 +1,48 @@
+@startuml
+'Design pattern State
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: context
+				class TimesheetOrder {
+					-current: TimesheetPhase
+					setPhase(s : TimesheetPhase)
+					start()
+					cancel()
+				}
+				'DP role: state
+				abstract class TimesheetPhase {
+					start(ctx : TimesheetOrder)
+					cancel(ctx : TimesheetOrder)
+				}
+				'DP role: concreteState
+				class RunningPhase {
+					start(ctx : TimesheetOrder)
+					cancel(ctx : TimesheetOrder)
+				}
+				'DP role: concreteState
+				class RejectedPhase {
+					start(ctx : TimesheetOrder)
+					cancel(ctx : TimesheetOrder)
+				}
+				'DP role: concreteState
+				class ActivePhase {
+					start(ctx : TimesheetOrder)
+					cancel(ctx : TimesheetOrder)
+				}
+				'DP role: concreteState
+				class PendingPhase {
+					start(ctx : TimesheetOrder)
+					cancel(ctx : TimesheetOrder)
+				}
+				TimesheetPhase <|-- RunningPhase
+				TimesheetPhase <|-- RejectedPhase
+				TimesheetPhase <|-- ActivePhase
+				TimesheetPhase <|-- PendingPhase
+				TimesheetPhase "current" <-- TimesheetOrder
+			}
+		}
+	}
+}
+@enduml

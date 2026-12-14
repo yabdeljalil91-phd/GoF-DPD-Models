@@ -1,0 +1,35 @@
+@startuml
+'Design pattern Proxy
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: subject
+				interface AlbumLoader {
+					getAlbum(id : SynthMedia_v2.1.java.lang.String): SynthMedia_v2.1.java.lang.Object
+					check()
+				}
+				'DP role: realSubject
+				class DefaultAlbumLoader {
+					<<Create>> DefaultAlbumLoader()
+					getAlbum(id : SynthMedia_v2.1.java.lang.String): SynthMedia_v2.1.java.lang.Object
+					check()
+					toString(): SynthMedia_v2.1.java.lang.String
+				}
+				'DP role: proxy
+				class ProtectedAlbumLoaderHandle {
+					-real: AlbumLoader
+					-user: SynthMedia_v2.1.java.lang.String
+					-checkAccess(): JavaPrimitiveTypes.boolean
+					getAlbum(id : SynthMedia_v2.1.java.lang.String): SynthMedia_v2.1.java.lang.Object
+					check()
+				}
+				AlbumLoader <|.. DefaultAlbumLoader
+				AlbumLoader <|.. ProtectedAlbumLoaderHandle
+				AlbumLoader "real" <-- ProtectedAlbumLoaderHandle
+				SynthMedia_v2.1.java.lang.String "user" <-- ProtectedAlbumLoaderHandle
+			}
+		}
+	}
+}
+@enduml

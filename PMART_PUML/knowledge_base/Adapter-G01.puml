@@ -1,0 +1,37 @@
+@startuml
+'Design pattern Adapter
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: client
+				class PacketPanel {
+					-listeners: SynthNet_v1.3.java.util.Vector
+					addPacketListener(l : PacketListener)
+					removePacketListener(l : PacketListener)
+					#fireClosed()
+					toString(): SynthNet_v1.3.java.lang.String
+				}
+				'DP role: target
+				interface PacketListener {
+					packetClosed(e : PacketEvent)
+					packetAdded(e : PacketEvent)
+					packetChanged(e : PacketEvent)
+					packetOpened(e : PacketEvent)
+				}
+				'DP role: adapter
+				class PacketAdapter {
+					<<Create>> PacketAdapter()
+					packetClosed(e : PacketEvent)
+					packetAdded(e : PacketEvent)
+					packetChanged(e : PacketEvent)
+					packetOpened(e : PacketEvent)
+				}
+				SynthNet_v1.3.java.util.EventListener <|-- PacketListener
+				PacketListener <|.. PacketAdapter
+				SynthNet_v1.3.java.util.Vector "listeners" <-- PacketPanel
+			}
+		}
+	}
+}
+@enduml

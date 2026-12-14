@@ -1,0 +1,35 @@
+@startuml
+'Design pattern Proxy
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: subject
+				interface OutlineLoader {
+					getOutline(id : SynthDocs_v0.9.java.lang.String): SynthDocs_v0.9.java.lang.Object
+					refresh()
+				}
+				'DP role: realSubject
+				class DatabaseOutlineLoader {
+					<<Create>> DatabaseOutlineLoader()
+					getOutline(id : SynthDocs_v0.9.java.lang.String): SynthDocs_v0.9.java.lang.Object
+					refresh()
+				}
+				'DP role: proxy
+				class RemoteOutlineLoader {
+					-real: DatabaseOutlineLoader
+					-host: SynthDocs_v0.9.java.lang.String
+					-port: JavaPrimitiveTypes.int
+					getOutline(id : SynthDocs_v0.9.java.lang.String): SynthDocs_v0.9.java.lang.Object
+					refresh()
+				}
+				OutlineLoader <|.. DatabaseOutlineLoader
+				OutlineLoader <|.. RemoteOutlineLoader
+				DatabaseOutlineLoader "real" <-- RemoteOutlineLoader
+				SynthDocs_v0.9.java.lang.String "host" <-- RemoteOutlineLoader
+				JavaPrimitiveTypes.int "port" <-- RemoteOutlineLoader
+			}
+		}
+	}
+}
+@enduml

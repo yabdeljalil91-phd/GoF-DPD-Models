@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Strategy
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: context
+				class HotelService {
+					-strategy: HotelStrategy
+					<<Create>> HotelService(s : HotelStrategy)
+					setStrategy(s : HotelStrategy)
+					prepareHotel(input : SynthTravel_v2.4.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: strategy
+				interface HotelStrategy {
+					score(input : SynthTravel_v2.4.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class SmartHotelStrategy {
+					score(input : SynthTravel_v2.4.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class BasicHotelStrategy {
+					score(input : SynthTravel_v2.4.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class ManualHotelStrategy {
+					score(input : SynthTravel_v2.4.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class WeightedHotelStrategy {
+					score(input : SynthTravel_v2.4.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				HotelStrategy <|.. SmartHotelStrategy
+				HotelStrategy <|.. BasicHotelStrategy
+				HotelStrategy <|.. ManualHotelStrategy
+				HotelStrategy <|.. WeightedHotelStrategy
+				HotelStrategy "strategy" <-- HotelService
+			}
+		}
+	}
+}
+@enduml

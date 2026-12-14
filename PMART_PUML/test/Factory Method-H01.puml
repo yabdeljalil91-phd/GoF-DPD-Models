@@ -1,0 +1,58 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				abstract class LessonTool {
+					#current: LessonParser
+					<<Create>> LessonTool()
+					#buildLessonParser(): LessonParser
+					validateLesson(id : SynthSchool_v1.8.java.lang.String)
+				}
+				abstract class LessonParser {
+					sync()
+					close()
+				}
+				class CachedLessonTool {
+					<<Create>> CachedLessonTool()
+					#buildLessonParser(): LessonParser
+				}
+				class CachedLessonParser {
+					import()
+					close()
+				}
+				class SimpleLessonTool {
+					<<Create>> SimpleLessonTool()
+					#buildLessonParser(): LessonParser
+				}
+				class SimpleLessonParser {
+					apply()
+					close()
+					getId(): JavaPrimitiveTypes.long
+				}
+				class AdvancedLessonTool {
+					<<Create>> AdvancedLessonTool()
+					#buildLessonParser(): LessonParser
+				}
+				class AdvancedLessonParser {
+					load()
+					close()
+					toString(): SynthSchool_v1.8.java.lang.String
+				}
+				LessonTool <|-- CachedLessonTool
+				LessonParser <|-- CachedLessonParser
+				LessonTool <|-- SimpleLessonTool
+				LessonParser <|-- SimpleLessonParser
+				LessonTool <|-- AdvancedLessonTool
+				LessonParser <|-- AdvancedLessonParser
+				LessonParser "current" <-- LessonTool
+				TeacherUtil <|-- AsyncTeacherUtil
+				ExamDao "examDao" <-- CachedLessonTool
+				SimpleLessonParser "simpleLessonParser" <-- GradeUtil
+				StudentPanel "studentPanel" <-- CachedLessonTool
+				ExamRegistry "INSTANCE" <-- ExamRegistry
+			}
+		}
+	}
+}
+@enduml

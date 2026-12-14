@@ -1,0 +1,40 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				class StatementPlanner {
+					-strategy: StatementStrategy
+					<<Create>> StatementPlanner(s : StatementStrategy)
+					setStrategy(s : StatementStrategy)
+					archiveStatement(input : SynthBank_v3.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				interface StatementStrategy {
+					score(input : SynthBank_v3.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class SecureStatementStrategy {
+					score(input : SynthBank_v3.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class DefaultStatementStrategy {
+					score(input : SynthBank_v3.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class CachedStatementStrategy {
+					score(input : SynthBank_v3.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class RemoteStatementStrategy {
+					score(input : SynthBank_v3.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				StatementStrategy <|.. SecureStatementStrategy
+				StatementStrategy <|.. DefaultStatementStrategy
+				StatementStrategy <|.. CachedStatementStrategy
+				StatementStrategy <|.. RemoteStatementStrategy
+				StatementStrategy "strategy" <-- StatementPlanner
+				RemoteStatementStrategy "remoteStatementStrategy" <-- TransferUtil
+				DepositPanel "depositPanel" <-- StatementPlanner
+				DepositHelper <|-- DailyDepositHelper
+				TellerUtil "tellerUtil" <-- StatementStrategy
+			}
+		}
+	}
+}
+@enduml

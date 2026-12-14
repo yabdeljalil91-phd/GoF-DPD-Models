@@ -1,0 +1,65 @@
+@startuml
+'Design pattern Builder
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: builder
+				interface ReactionSummaryAssembler {
+					buildAttachments()
+					buildBody()
+					buildTotals()
+					getResult(): ReactionSummary
+				}
+				'DP role: concreteBuilder
+				class PremiumReactionSummaryAssembler {
+					-buffer: SynthChat_v0.7.java.lang.String
+					<<Create>> PremiumReactionSummaryAssembler()
+					buildAttachments()
+					buildBody()
+					buildTotals()
+					getResult(): ReactionSummary
+				}
+				'DP role: concreteBuilder
+				class ScheduledReactionSummaryAssembler {
+					-buffer: SynthChat_v0.7.java.lang.String
+					<<Create>> ScheduledReactionSummaryAssembler()
+					buildAttachments()
+					buildBody()
+					buildTotals()
+					getResult(): ReactionSummary
+				}
+				'DP role: concreteBuilder
+				class RemoteReactionSummaryAssembler {
+					-buffer: SynthChat_v0.7.java.lang.String
+					<<Create>> RemoteReactionSummaryAssembler()
+					buildAttachments()
+					buildBody()
+					buildTotals()
+					getResult(): ReactionSummary
+				}
+				'DP role: product
+				class ReactionSummary {
+					-content: SynthChat_v0.7.java.lang.String
+					<<Create>> ReactionSummary(content : SynthChat_v0.7.java.lang.String)
+					getContent(): SynthChat_v0.7.java.lang.String
+				}
+				'DP role: director
+				class ReactionSummaryManager {
+					-builder: ReactionSummaryAssembler
+					<<Create>> ReactionSummaryManager(builder : ReactionSummaryAssembler)
+					construct(): ReactionSummary
+				}
+				ReactionSummaryAssembler <|.. PremiumReactionSummaryAssembler
+				ReactionSummaryAssembler <|.. ScheduledReactionSummaryAssembler
+				ReactionSummaryAssembler <|.. RemoteReactionSummaryAssembler
+				SynthChat_v0.7.java.lang.String "buffer" <-- PremiumReactionSummaryAssembler
+				SynthChat_v0.7.java.lang.String "buffer" <-- ScheduledReactionSummaryAssembler
+				SynthChat_v0.7.java.lang.String "buffer" <-- RemoteReactionSummaryAssembler
+				SynthChat_v0.7.java.lang.String "content" <-- ReactionSummary
+				ReactionSummaryAssembler "builder" <-- ReactionSummaryManager
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,64 @@
+@startuml
+'Design pattern Command
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: command
+				interface PageOperation {
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class RemovePageOperation {
+					-receiver: PageModel
+					<<Create>> RemovePageOperation(r : PageModel)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class ClearPageOperation {
+					-receiver: PageModel
+					<<Create>> ClearPageOperation(r : PageModel)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class RenamePageOperation {
+					-receiver: PageModel
+					<<Create>> RenamePageOperation(r : PageModel)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class CopyPageOperation {
+					-receiver: PageModel
+					<<Create>> CopyPageOperation(r : PageModel)
+					execute()
+					undo()
+				}
+				'DP role: receiver
+				class PageModel {
+					applyPage(id : SynthDocs_v0.9.java.lang.String)
+					apply()
+				}
+				'DP role: invoker
+				class PageToolbar {
+					-history: SynthDocs_v0.9.java.util.Stack
+					run(c : PageOperation)
+					undoLast()
+				}
+				PageOperation <|.. RemovePageOperation
+				PageOperation <|.. ClearPageOperation
+				PageOperation <|.. RenamePageOperation
+				PageOperation <|.. CopyPageOperation
+				PageModel "receiver" <-- RemovePageOperation
+				PageModel "receiver" <-- ClearPageOperation
+				PageModel "receiver" <-- RenamePageOperation
+				PageModel "receiver" <-- CopyPageOperation
+				SynthDocs_v0.9.java.util.Stack "history" <-- PageToolbar
+			}
+		}
+	}
+}
+@enduml

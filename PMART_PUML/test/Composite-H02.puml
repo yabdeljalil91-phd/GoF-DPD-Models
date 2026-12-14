@@ -1,0 +1,48 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				interface EnrollmentNode {
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthSchool_v1.8.java.lang.String
+				}
+				class Transcript {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthSchool_v1.8.java.lang.String
+				}
+				class GradeItem {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthSchool_v1.8.java.lang.String
+				}
+				class StudentItem {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthSchool_v1.8.java.lang.String
+				}
+				class EnrollmentComposite {
+					-children: SynthSchool_v1.8.java.util.ArrayList
+					add(c : EnrollmentNode)
+					remove(c : EnrollmentNode)
+					getChild(i : JavaPrimitiveTypes.int): EnrollmentNode
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthSchool_v1.8.java.lang.String
+				}
+				EnrollmentNode <|.. Transcript
+				EnrollmentNode <|.. GradeItem
+				EnrollmentNode <|.. StudentItem
+				EnrollmentNode <|.. EnrollmentComposite
+				JavaPrimitiveTypes.int "value" <-- Transcript
+				JavaPrimitiveTypes.int "value" <-- GradeItem
+				JavaPrimitiveTypes.int "value" <-- StudentItem
+				SynthSchool_v1.8.java.util.ArrayList "children" <-- EnrollmentComposite
+				EnrollmentHelper "enrollmentHelper" <-- EnrollmentNode
+				LessonDao "lessonDao" <-- GradeItem
+				GradeRegistry "INSTANCE" <-- GradeRegistry
+			}
+		}
+	}
+}
+@enduml

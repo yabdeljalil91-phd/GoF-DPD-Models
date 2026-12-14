@@ -1,0 +1,36 @@
+@startuml
+'Design pattern Proxy
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: subject
+				interface ArtworkLoader {
+					getArtwork(id : SynthMedia_v2.1.java.lang.String): SynthMedia_v2.1.java.lang.Object
+					merge()
+				}
+				'DP role: realSubject
+				class RealArtworkLoader {
+					<<Create>> RealArtworkLoader()
+					getArtwork(id : SynthMedia_v2.1.java.lang.String): SynthMedia_v2.1.java.lang.Object
+					merge()
+					getId(): JavaPrimitiveTypes.long
+				}
+				'DP role: proxy
+				class RemoteArtworkLoader {
+					-real: RealArtworkLoader
+					-host: SynthMedia_v2.1.java.lang.String
+					-port: JavaPrimitiveTypes.int
+					getArtwork(id : SynthMedia_v2.1.java.lang.String): SynthMedia_v2.1.java.lang.Object
+					merge()
+				}
+				ArtworkLoader <|.. RealArtworkLoader
+				ArtworkLoader <|.. RemoteArtworkLoader
+				RealArtworkLoader "real" <-- RemoteArtworkLoader
+				SynthMedia_v2.1.java.lang.String "host" <-- RemoteArtworkLoader
+				JavaPrimitiveTypes.int "port" <-- RemoteArtworkLoader
+			}
+		}
+	}
+}
+@enduml

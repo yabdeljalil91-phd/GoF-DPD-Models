@@ -1,0 +1,51 @@
+@startuml
+'Design pattern Composite
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: component
+				interface SalaryElement {
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthHR_v4.2.java.lang.String
+				}
+				'DP role: leaf
+				class TeamItem {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthHR_v4.2.java.lang.String
+				}
+				'DP role: leaf
+				class Timesheet {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthHR_v4.2.java.lang.String
+				}
+				'DP role: leaf
+				class PayrollEntry {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthHR_v4.2.java.lang.String
+				}
+				'DP role: composite
+				class SalaryContainer {
+					-children: SynthHR_v4.2.java.util.ArrayList
+					add(c : SalaryElement)
+					remove(c : SalaryElement)
+					getChild(i : JavaPrimitiveTypes.int): SalaryElement
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthHR_v4.2.java.lang.String
+				}
+				SalaryElement <|.. TeamItem
+				SalaryElement <|.. Timesheet
+				SalaryElement <|.. PayrollEntry
+				SalaryElement <|.. SalaryContainer
+				JavaPrimitiveTypes.int "value" <-- TeamItem
+				JavaPrimitiveTypes.int "value" <-- Timesheet
+				JavaPrimitiveTypes.int "value" <-- PayrollEntry
+				SynthHR_v4.2.java.util.ArrayList "children" <-- SalaryContainer
+			}
+		}
+	}
+}
+@enduml

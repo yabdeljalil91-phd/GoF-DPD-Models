@@ -1,0 +1,54 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				abstract class SpellService {
+					#current: SpellExporter
+					<<Create>> SpellService()
+					#buildSpellExporter(): SpellExporter
+					mergeSpell(id : SynthGame_v0.5.java.lang.String)
+				}
+				interface SpellExporter {
+					schedule()
+					close()
+				}
+				class LocalSpellService {
+					<<Create>> LocalSpellService()
+					#buildSpellExporter(): SpellExporter
+				}
+				class LocalSpellExporter {
+					render()
+					close()
+				}
+				class SecureSpellService {
+					<<Create>> SecureSpellService()
+					#buildSpellExporter(): SpellExporter
+				}
+				class SecureSpellExporter {
+					save()
+					close()
+				}
+				class FastSpellService {
+					<<Create>> FastSpellService()
+					#buildSpellExporter(): SpellExporter
+				}
+				class FastSpellExporter {
+					prepare()
+					close()
+					-logError(msg : SynthGame_v0.5.java.lang.String)
+				}
+				SpellService <|-- LocalSpellService
+				SpellExporter <|.. LocalSpellExporter
+				SpellService <|-- SecureSpellService
+				SpellExporter <|.. SecureSpellExporter
+				SpellService <|-- FastSpellService
+				SpellExporter <|.. FastSpellExporter
+				SpellExporter "current" <-- SpellService
+				LocalSpellService "localSpellService" <-- PlayerPanel
+				QuestManager "INSTANCE" <-- QuestManager
+			}
+		}
+	}
+}
+@enduml

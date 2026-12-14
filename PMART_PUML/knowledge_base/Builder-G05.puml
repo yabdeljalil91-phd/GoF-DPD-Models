@@ -1,0 +1,57 @@
+@startuml
+'Design pattern Builder
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: builder
+				abstract class CopyPackageBuilder {
+					buildHeader()
+					buildFooter()
+					buildSignature()
+					buildAttachments()
+					getResult(): CopyPackage
+				}
+				'DP role: concreteBuilder
+				class ScheduledCopyPackageBuilder {
+					-buffer: SynthLibrary_v3.1.java.lang.String
+					<<Create>> ScheduledCopyPackageBuilder()
+					buildHeader()
+					buildFooter()
+					buildSignature()
+					buildAttachments()
+					getResult(): CopyPackage
+				}
+				'DP role: concreteBuilder
+				class NativeCopyPackageBuilder {
+					-buffer: SynthLibrary_v3.1.java.lang.String
+					<<Create>> NativeCopyPackageBuilder()
+					buildHeader()
+					buildFooter()
+					buildSignature()
+					buildAttachments()
+					getResult(): CopyPackage
+				}
+				'DP role: product
+				class CopyPackage {
+					-content: SynthLibrary_v3.1.java.lang.String
+					<<Create>> CopyPackage(content : SynthLibrary_v3.1.java.lang.String)
+					getContent(): SynthLibrary_v3.1.java.lang.String
+				}
+				'DP role: director
+				class CopyPackageCoordinator {
+					-builder: CopyPackageBuilder
+					<<Create>> CopyPackageCoordinator(builder : CopyPackageBuilder)
+					construct(): CopyPackage
+				}
+				CopyPackageBuilder <|-- ScheduledCopyPackageBuilder
+				CopyPackageBuilder <|-- NativeCopyPackageBuilder
+				SynthLibrary_v3.1.java.lang.String "buffer" <-- ScheduledCopyPackageBuilder
+				SynthLibrary_v3.1.java.lang.String "buffer" <-- NativeCopyPackageBuilder
+				SynthLibrary_v3.1.java.lang.String "content" <-- CopyPackage
+				CopyPackageBuilder "builder" <-- CopyPackageCoordinator
+			}
+		}
+	}
+}
+@enduml

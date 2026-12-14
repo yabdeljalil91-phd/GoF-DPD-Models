@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Composite
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: component
+				interface ShelfItem {
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthLibrary_v3.1.java.lang.String
+				}
+				'DP role: leaf
+				class MemberEntry {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthLibrary_v3.1.java.lang.String
+				}
+				'DP role: leaf
+				class BranchEntry {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthLibrary_v3.1.java.lang.String
+				}
+				'DP role: composite
+				class ShelfComposite {
+					-children: SynthLibrary_v3.1.java.util.ArrayList
+					add(c : ShelfItem)
+					remove(c : ShelfItem)
+					getChild(i : JavaPrimitiveTypes.int): ShelfItem
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthLibrary_v3.1.java.lang.String
+				}
+				ShelfItem <|.. MemberEntry
+				ShelfItem <|.. BranchEntry
+				ShelfItem <|.. ShelfComposite
+				JavaPrimitiveTypes.int "value" <-- MemberEntry
+				JavaPrimitiveTypes.int "value" <-- BranchEntry
+				SynthLibrary_v3.1.java.util.ArrayList "children" <-- ShelfComposite
+			}
+		}
+	}
+}
+@enduml

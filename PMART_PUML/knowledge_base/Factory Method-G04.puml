@@ -1,0 +1,60 @@
+@startuml
+'Design pattern Factory Method
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: creator
+				abstract class FlightService {
+					#current: FlightParser
+					<<Create>> FlightService()
+					#makeFlightParser(): FlightParser
+					refreshFlight(id : SynthTravel_v2.4.java.lang.String)
+				}
+				'DP role: product
+				interface FlightParser {
+					render()
+					close()
+				}
+				'DP role: concreteCreator
+				class RemoteFlightService {
+					<<Create>> RemoteFlightService()
+					#makeFlightParser(): FlightParser
+				}
+				'DP role: concreteProduct
+				class RemoteFlightParser {
+					import()
+					close()
+				}
+				'DP role: concreteCreator
+				class DefaultFlightService {
+					<<Create>> DefaultFlightService()
+					#makeFlightParser(): FlightParser
+				}
+				'DP role: concreteProduct
+				class DefaultFlightParser {
+					refresh()
+					close()
+				}
+				'DP role: concreteCreator
+				class ManualFlightService {
+					<<Create>> ManualFlightService()
+					#makeFlightParser(): FlightParser
+				}
+				'DP role: concreteProduct
+				class ManualFlightParser {
+					schedule()
+					close()
+				}
+				FlightService <|-- RemoteFlightService
+				FlightParser <|.. RemoteFlightParser
+				FlightService <|-- DefaultFlightService
+				FlightParser <|.. DefaultFlightParser
+				FlightService <|-- ManualFlightService
+				FlightParser <|.. ManualFlightParser
+				FlightParser "current" <-- FlightService
+			}
+		}
+	}
+}
+@enduml

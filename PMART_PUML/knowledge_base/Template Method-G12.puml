@@ -1,0 +1,30 @@
+@startuml
+'Design pattern Template Method
+package "SynthHR v4.2" as SynthHR_v4.2 {
+	package com {
+		package synthhr {
+			package people {
+				'DP role: abstractClass
+				abstract class BaseTeamJob {
+					<<Create>> BaseTeamJob()
+					run(input : SynthHR_v4.2.java.lang.Object): JavaPrimitiveTypes.boolean
+					#read(input : SynthHR_v4.2.java.lang.Object)
+					#write(input : SynthHR_v4.2.java.lang.Object)
+					#format(input : SynthHR_v4.2.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class FastTeamJob {
+					#format(input : SynthHR_v4.2.java.lang.Object)
+					isEnabled(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: concreteClass
+				class BatchTeamJob {
+					#write(input : SynthHR_v4.2.java.lang.Object)
+				}
+				BaseTeamJob <|-- FastTeamJob
+				BaseTeamJob <|-- BatchTeamJob
+			}
+		}
+	}
+}
+@enduml

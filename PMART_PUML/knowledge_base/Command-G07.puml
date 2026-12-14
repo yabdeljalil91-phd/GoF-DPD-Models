@@ -1,0 +1,64 @@
+@startuml
+'Design pattern Command
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: command
+				interface RouteCommand {
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class RemoveRouteCommand {
+					-receiver: RouteRepository
+					<<Create>> RemoveRouteCommand(r : RouteRepository)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class CopyRouteCommand {
+					-receiver: RouteRepository
+					<<Create>> CopyRouteCommand(r : RouteRepository)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class RenameRouteCommand {
+					-receiver: RouteRepository
+					<<Create>> RenameRouteCommand(r : RouteRepository)
+					execute()
+					undo()
+				}
+				'DP role: concreteCommand
+				class MoveRouteCommand {
+					-receiver: RouteRepository
+					<<Create>> MoveRouteCommand(r : RouteRepository)
+					execute()
+					undo()
+				}
+				'DP role: receiver
+				class RouteRepository {
+					applyRoute(id : SynthNet_v1.3.java.lang.String)
+					refresh()
+				}
+				'DP role: invoker
+				class RouteHistory {
+					-history: SynthNet_v1.3.java.util.Stack
+					run(c : RouteCommand)
+					undoLast()
+				}
+				RouteCommand <|.. RemoveRouteCommand
+				RouteCommand <|.. CopyRouteCommand
+				RouteCommand <|.. RenameRouteCommand
+				RouteCommand <|.. MoveRouteCommand
+				RouteRepository "receiver" <-- RemoveRouteCommand
+				RouteRepository "receiver" <-- CopyRouteCommand
+				RouteRepository "receiver" <-- RenameRouteCommand
+				RouteRepository "receiver" <-- MoveRouteCommand
+				SynthNet_v1.3.java.util.Stack "history" <-- RouteHistory
+			}
+		}
+	}
+}
+@enduml

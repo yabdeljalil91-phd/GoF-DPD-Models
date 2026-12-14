@@ -1,0 +1,47 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				interface ProjectElement {
+					clone(): SynthIDE_v1.1.java.lang.Object
+					apply()
+				}
+				class SecureProjectElement {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> SecureProjectElement(other : SecureProjectElement)
+					clone(): SynthIDE_v1.1.java.lang.Object
+					import()
+				}
+				class CompactProjectElement {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> CompactProjectElement(other : CompactProjectElement)
+					clone(): SynthIDE_v1.1.java.lang.Object
+					update()
+				}
+				class CachedProjectElement {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> CachedProjectElement(other : CachedProjectElement)
+					clone(): SynthIDE_v1.1.java.lang.Object
+					validate()
+				}
+				class ProjectSpawner {
+					-prototypes: SynthIDE_v1.1.java.util.HashMap
+					register(key : SynthIDE_v1.1.java.lang.String, p : ProjectElement)
+					create(key : SynthIDE_v1.1.java.lang.String): ProjectElement
+				}
+				SynthIDE_v1.1.java.lang.Cloneable <|-- ProjectElement
+				ProjectElement <|.. SecureProjectElement
+				ProjectElement <|.. CompactProjectElement
+				ProjectElement <|.. CachedProjectElement
+				JavaPrimitiveTypes.int "level" <-- SecureProjectElement
+				JavaPrimitiveTypes.int "color" <-- CompactProjectElement
+				JavaPrimitiveTypes.int "level" <-- CachedProjectElement
+				SynthIDE_v1.1.java.util.HashMap "prototypes" <-- ProjectSpawner
+				ProjectElement "defaultPrototype" <-- ProjectSpawner
+				BuildEvent <|-- SmartBuildEvent
+			}
+		}
+	}
+}
+@enduml

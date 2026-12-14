@@ -1,0 +1,62 @@
+@startuml
+'Design pattern Factory Method
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: creator
+				abstract class OutlineTool {
+					#current: OutlineRenderer
+					<<Create>> OutlineTool()
+					#makeOutlineRenderer(): OutlineRenderer
+					syncOutline(id : SynthDocs_v0.9.java.lang.String)
+				}
+				'DP role: product
+				abstract class OutlineRenderer {
+					prepare()
+					close()
+				}
+				'DP role: concreteCreator
+				class LinearOutlineTool {
+					<<Create>> LinearOutlineTool()
+					#makeOutlineRenderer(): OutlineRenderer
+				}
+				'DP role: concreteProduct
+				class LinearOutlineRenderer {
+					validate()
+					close()
+					isReady(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: concreteCreator
+				class AsyncOutlineTool {
+					<<Create>> AsyncOutlineTool()
+					#makeOutlineRenderer(): OutlineRenderer
+				}
+				'DP role: concreteProduct
+				class AsyncOutlineRenderer {
+					submit()
+					close()
+				}
+				'DP role: concreteCreator
+				class NativeOutlineTool {
+					<<Create>> NativeOutlineTool()
+					#makeOutlineRenderer(): OutlineRenderer
+				}
+				'DP role: concreteProduct
+				class NativeOutlineRenderer {
+					update()
+					close()
+					getParagraphCount(): JavaPrimitiveTypes.int
+				}
+				OutlineTool <|-- LinearOutlineTool
+				OutlineRenderer <|-- LinearOutlineRenderer
+				OutlineTool <|-- AsyncOutlineTool
+				OutlineRenderer <|-- AsyncOutlineRenderer
+				OutlineTool <|-- NativeOutlineTool
+				OutlineRenderer <|-- NativeOutlineRenderer
+				OutlineRenderer "current" <-- OutlineTool
+			}
+		}
+	}
+}
+@enduml

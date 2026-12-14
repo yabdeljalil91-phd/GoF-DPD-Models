@@ -1,0 +1,63 @@
+@startuml
+'Design pattern Factory Method
+package "SynthShop v1.0" as SynthShop_v1.0 {
+	package com {
+		package synthshop {
+			package store {
+				'DP role: creator
+				abstract class CartWorkflow {
+					#current: CartRenderer
+					<<Create>> CartWorkflow()
+					#makeCartRenderer(): CartRenderer
+					renderCart(id : SynthShop_v1.0.java.lang.String)
+					setName(name : SynthShop_v1.0.java.lang.String)
+				}
+				'DP role: product
+				abstract class CartRenderer {
+					validate()
+					close()
+				}
+				'DP role: concreteCreator
+				class PremiumCartWorkflow {
+					<<Create>> PremiumCartWorkflow()
+					#makeCartRenderer(): CartRenderer
+				}
+				'DP role: concreteProduct
+				class PremiumCartRenderer {
+					validate()
+					close()
+					isEnabled(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: concreteCreator
+				class BasicCartWorkflow {
+					<<Create>> BasicCartWorkflow()
+					#makeCartRenderer(): CartRenderer
+				}
+				'DP role: concreteProduct
+				class BasicCartRenderer {
+					apply()
+					close()
+				}
+				'DP role: concreteCreator
+				class CompactCartWorkflow {
+					<<Create>> CompactCartWorkflow()
+					#makeCartRenderer(): CartRenderer
+				}
+				'DP role: concreteProduct
+				class CompactCartRenderer {
+					import()
+					close()
+					-logTrace(msg : SynthShop_v1.0.java.lang.String)
+				}
+				CartWorkflow <|-- PremiumCartWorkflow
+				CartRenderer <|-- PremiumCartRenderer
+				CartWorkflow <|-- BasicCartWorkflow
+				CartRenderer <|-- BasicCartRenderer
+				CartWorkflow <|-- CompactCartWorkflow
+				CartRenderer <|-- CompactCartRenderer
+				CartRenderer "current" <-- CartWorkflow
+			}
+		}
+	}
+}
+@enduml

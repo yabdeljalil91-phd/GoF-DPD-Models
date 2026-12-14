@@ -1,0 +1,51 @@
+@startuml
+'Design pattern Composite
+package "SynthDocs v0.9" as SynthDocs_v0.9 {
+	package net {
+		package synthdocs {
+			package editor {
+				'DP role: component
+				abstract class ParagraphElement {
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthDocs_v0.9.java.lang.String
+				}
+				'DP role: leaf
+				class OutlineItem {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthDocs_v0.9.java.lang.String
+				}
+				'DP role: leaf
+				class StyleEntry {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthDocs_v0.9.java.lang.String
+				}
+				'DP role: leaf
+				class CommentEntry {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthDocs_v0.9.java.lang.String
+				}
+				'DP role: composite
+				class ParagraphFolder {
+					-children: SynthDocs_v0.9.java.util.ArrayList
+					add(c : ParagraphElement)
+					remove(c : ParagraphElement)
+					getChild(i : JavaPrimitiveTypes.int): ParagraphElement
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthDocs_v0.9.java.lang.String
+				}
+				ParagraphElement <|-- OutlineItem
+				ParagraphElement <|-- StyleEntry
+				ParagraphElement <|-- CommentEntry
+				ParagraphElement <|-- ParagraphFolder
+				JavaPrimitiveTypes.int "value" <-- OutlineItem
+				JavaPrimitiveTypes.int "value" <-- StyleEntry
+				JavaPrimitiveTypes.int "value" <-- CommentEntry
+				SynthDocs_v0.9.java.util.ArrayList "children" <-- ParagraphFolder
+			}
+		}
+	}
+}
+@enduml

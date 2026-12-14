@@ -1,0 +1,36 @@
+@startuml
+'Design pattern Adapter
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: target
+				interface ClipStore {
+					exportClip(id : SynthMedia_v2.1.java.lang.String): SynthMedia_v2.1.java.lang.Object
+					update()
+				}
+				'DP role: adaptee
+				class OldClipClient {
+					invokeRaw(code : JavaPrimitiveTypes.int): SynthMedia_v2.1.java.lang.String
+					connect(host : SynthMedia_v2.1.java.lang.String)
+				}
+				'DP role: adapter
+				class DailyClipStore {
+					-adaptee: OldClipClient
+					<<Create>> DailyClipStore(a : OldClipClient)
+					exportClip(id : SynthMedia_v2.1.java.lang.String): SynthMedia_v2.1.java.lang.Object
+					update()
+				}
+				'DP role: client
+				class ClipController {
+					-target: ClipStore
+					run()
+				}
+				ClipStore <|.. DailyClipStore
+				OldClipClient "adaptee" <-- DailyClipStore
+				ClipStore "target" <-- ClipController
+			}
+		}
+	}
+}
+@enduml

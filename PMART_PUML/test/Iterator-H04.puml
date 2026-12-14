@@ -1,0 +1,33 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				class GarageCatalog {
+					-entries: SynthFleet_v5.0.java.lang.Object [*]
+					-size: JavaPrimitiveTypes.int
+					add(e : Garage)
+					iterator(): SynthFleet_v5.0.java.util.Iterator
+				}
+				class GarageCatalogIterator {
+					-owner: GarageCatalog
+					-index: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): SynthFleet_v5.0.java.lang.Object
+					remove()
+				}
+				class GaragePrinter {
+					print(a : GarageCatalog)
+				}
+				SynthFleet_v5.0.java.util.Iterator <|.. GarageCatalogIterator
+				SynthFleet_v5.0.java.lang.Object "entries 0..*" <-- GarageCatalog
+				JavaPrimitiveTypes.int "size" <-- GarageCatalog
+				GarageCatalog "owner" <-- GarageCatalogIterator
+				JavaPrimitiveTypes.int "index" <-- GarageCatalogIterator
+				GaragePrinter "garagePrinter" <-- DispatchHelper
+				DispatchLogger "dispatchLogger" <-- GarageCatalogIterator
+			}
+		}
+	}
+}
+@enduml

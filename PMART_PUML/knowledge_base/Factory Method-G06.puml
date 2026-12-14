@@ -1,0 +1,62 @@
+@startuml
+'Design pattern Factory Method
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: creator
+				abstract class AlbumTool {
+					#current: AlbumExporter
+					<<Create>> AlbumTool()
+					#buildAlbumExporter(): AlbumExporter
+					processAlbum(id : SynthMedia_v2.1.java.lang.String)
+					-logError(msg : SynthMedia_v2.1.java.lang.String)
+				}
+				'DP role: product
+				abstract class AlbumExporter {
+					update()
+					close()
+				}
+				'DP role: concreteCreator
+				class PortableAlbumTool {
+					<<Create>> PortableAlbumTool()
+					#buildAlbumExporter(): AlbumExporter
+				}
+				'DP role: concreteProduct
+				class PortableAlbumExporter {
+					prepare()
+					close()
+				}
+				'DP role: concreteCreator
+				class CompactAlbumTool {
+					<<Create>> CompactAlbumTool()
+					#buildAlbumExporter(): AlbumExporter
+				}
+				'DP role: concreteProduct
+				class CompactAlbumExporter {
+					schedule()
+					close()
+				}
+				'DP role: concreteCreator
+				class AdvancedAlbumTool {
+					<<Create>> AdvancedAlbumTool()
+					#buildAlbumExporter(): AlbumExporter
+				}
+				'DP role: concreteProduct
+				class AdvancedAlbumExporter {
+					schedule()
+					close()
+					-logError(msg : SynthMedia_v2.1.java.lang.String)
+				}
+				AlbumTool <|-- PortableAlbumTool
+				AlbumExporter <|-- PortableAlbumExporter
+				AlbumTool <|-- CompactAlbumTool
+				AlbumExporter <|-- CompactAlbumExporter
+				AlbumTool <|-- AdvancedAlbumTool
+				AlbumExporter <|-- AdvancedAlbumExporter
+				AlbumExporter "current" <-- AlbumTool
+			}
+		}
+	}
+}
+@enduml

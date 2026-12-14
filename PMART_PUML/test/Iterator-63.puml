@@ -3,6 +3,11 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 	package org {
 		package netbeans {
 			package editor {
+				'/** 
+				' * Document operations. This class enhances basic marks operations by interaction with the data of the document. All mark operations should go through this class. This class implements <tt>AbstractDocument.Content</tt> interface. BOL means Begin of Line position. EOL means End of Line position.
+				' * @author Miloslav Metelka
+				' * @version 1.00
+				' */
 				class DocOp {
 					-{const} CACHE_LEN: JavaPrimitiveTypes.int = 5
 					-{const} DOC_LEN: Netbeans_v1.0.x.java.lang.String = . Document length is 
@@ -30,63 +35,175 @@ package "Netbeans v1.0.x" as Netbeans_v1.0.x {
 					-suRenderer: SyntaxUpdateRenderer
 					-tmpLine: JavaPrimitiveTypes.int [*]
 					-visColPosFwdFinder: VisColPosFwdFinder
+					'/** 
+					' * Construct new document marks operations. Since this class uses both cache and marks both these classes must be already created in document.
+					' */
 					<<Create>> DocOp()
+					'/** 
+					' * If this position is at BOL leave it as it is if returnIfBOL is set. Otherwise get BOL of the next line or end of document.
+					' * @param returnIfBOL return immediately if the position is already on BOL
+					' */
 					-adjustNextBOL(pos : JavaPrimitiveTypes.int, returnIfBOL : JavaPrimitiveTypes.boolean): JavaPrimitiveTypes.int
+					'/** 
+					' * Load the line info into lineCache[0]. The line offset must be >= 0.
+					' * @return BOL of loaded line or -1 if line offset is too high
+					' */
 					-cacheLoadLine(line : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					-cacheLoadLineByPos(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Move the entry with some index to be the first in the array 
+					' */
 					-cacheMoveFirst(ind : JavaPrimitiveTypes.int)
+					'/** 
+					' * Dump the line cache 
+					' */
 					cacheToString(): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Update cache after document change. 
+					' */
 					-cacheUpdate(remove : JavaPrimitiveTypes.boolean, undoEdit : ModifyUndoEdit)
+					'/** 
+					' * Check if the EOL syntax mark is at the right place. If not, move it to the end of current line and update it with the right syntax information. It uses instance of syntax used in document.
+					' */
 					checkEOLMark(pos : JavaPrimitiveTypes.int)
 					createPosition(offset : JavaPrimitiveTypes.int): Netbeans_v1.0.x.javax.swing.text.Position
 					createPosition(offset : JavaPrimitiveTypes.int, bias : Netbeans_v1.0.x.javax.swing.text.Position.Bias): Netbeans_v1.0.x.javax.swing.text.Position
+					'/** 
+					' * Write directly to the cache-support. This method is used solely by <tt>Analyzer</tt> when document is read.
+					' */
 					directCacheWrite(pos : JavaPrimitiveTypes.int, cache : JavaPrimitiveTypes.char, offset : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int)
 					find(finder : Finder, startPos : JavaPrimitiveTypes.int, limitPos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get begin of line from position on that line
+					' * @param position where the search begins
+					' * @return position of begin of the same line
+					' */
 					getBOL(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the begining position of specified line
+					' * @param line line offset for which the BOL should be determined
+					' * @return position of the begining of line or -1 if line is invalid
+					' */
 					getBOLFromLine(line : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					-getBOLFromLineImpl(line : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					-getBOLImpl(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Advance given position n-lines forward/backward and return BOL. 
+					' */
 					getBOLRelLine(pos : JavaPrimitiveTypes.int, relLine : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					getChars(where : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int, txt : Netbeans_v1.0.x.javax.swing.text.Segment)
+					'/** 
+					' * Retrieve the characters from the document cache. 
+					' */
 					getChars(pos : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int): JavaPrimitiveTypes.char
+					'/** 
+					' * Get the characters into the given buffer. The buffer must contain enough space for the requested data.
+					' */
 					getChars(pos : JavaPrimitiveTypes.int, ret : JavaPrimitiveTypes.char, offset : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int)
+					'/** 
+					' * Get end of line position from position on that line. 
+					' */
 					getEOL(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get end of line position from specified line 
+					' */
 					getEOLFromLine(line : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					-getEOLImpl(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get end of line after the new-line position from position on that line. This is in fact the begining of the next line except the last line.
+					' */
 					getEOLNL(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Advance given position n-lines forward/backward and return BOL. 
+					' */
 					getEOLRelLine(pos : JavaPrimitiveTypes.int, relLine : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get the first syntax mark that is in the left direction from the desired position.
+					' */
 					getLeftSyntaxMark(pos : JavaPrimitiveTypes.int): SyntaxMark
+					'/** 
+					' * Get line from position. This is used for example when removal from document is made to find right line number for marks update.
+					' */
 					getLine(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					getLineCount(): JavaPrimitiveTypes.int
 					-getLineImpl(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
+					'/** 
+					' * Get position on line from visual column. This method can be used only for superfixed font i.e. all characters of all font styles have the same width.
+					' * @param visCol visual column
+					' * @param startLinePos position of line start
+					' * @return position on line for particular x-coord
+					' */
 					getOffsetFromVisCol(visCol : JavaPrimitiveTypes.int, startLinePos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					getOffsetMark(pos : JavaPrimitiveTypes.int, markClass : Netbeans_v1.0.x.java.lang.Class): Mark
 					getString(where : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Get visual column from position. This method can be used only for superfixed font i.e. all characters of all font styles have the same width.
+					' * @param pos position for which the visual column should be returnedthe function itself computes the begining of the line first
+					' */
 					getVisColFromPos(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					infoToString(): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Initialize the default fragment of the cache by the given data. This method is used solely by <tt>Analyzer</tt> when document is read.
+					' */
 					initCacheContent(initCache : JavaPrimitiveTypes.char, offset : JavaPrimitiveTypes.int, cacheLen : JavaPrimitiveTypes.int)
 					initialReadUpdate()
 					insert(offset : JavaPrimitiveTypes.int, chars : JavaPrimitiveTypes.char): Netbeans_v1.0.x.javax.swing.undo.UndoableEdit
 					insertEdit(undoEdit : ModifyUndoEdit)
+					'/** 
+					' * Insert new mark at specified position. This function finds the appropriate line number.
+					' */
 					insertMark(mark : Mark, pos : JavaPrimitiveTypes.int)
+					'/** 
+					' * Insert mark when knowing even the line offset. This method is used solely by <tt>Analyzer</tt> when document is read.
+					' */
 					insertMark(mark : Mark, pos : JavaPrimitiveTypes.int, line : JavaPrimitiveTypes.int)
+					'/** 
+					' * Insert new mark at specified position. The function finds appropriate line number.
+					' */
 					insertMark(pos : JavaPrimitiveTypes.int, insertAfter : JavaPrimitiveTypes.boolean): Mark
 					insertString(offset : JavaPrimitiveTypes.int, text : Netbeans_v1.0.x.java.lang.String): Netbeans_v1.0.x.javax.swing.undo.UndoableEdit
+					'/** 
+					' * This function is called after document insertion to update marks. Event parameter contains inserted chars and also how many lines was inserted.
+					' */
 					insertUpdate(undoEdit : ModifyUndoEdit)
 					-invalidateCache()
+					'/** 
+					' * Is the position at the begining of the line? 
+					' */
 					isBOL(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.boolean
+					'/** 
+					' * Is the position at the end of the line? 
+					' */
 					isEOL(pos : JavaPrimitiveTypes.int): JavaPrimitiveTypes.boolean
 					length(): JavaPrimitiveTypes.int
 					markPlanesToString(markClasses : Netbeans_v1.0.x.java.lang.Class, markChars : JavaPrimitiveTypes.char): Netbeans_v1.0.x.java.lang.String
+					'/** 
+					' * Moves the mark to different position 
+					' */
 					moveMark(mark : Mark, newPos : JavaPrimitiveTypes.int)
+					'/** 
+					' * Prepare syntax scanner so that it's ready to scan from requested position.
+					' * @param slot syntax segment slot to be used
+					' * @param syntax syntax scanner to be used
+					' * @param leftSyntaxMark first syntax mark in the left directionfrom the reqPos, can be obtained by getLeftSyntaxMark()
+					' * @param reqPos position to which the syntax should be prepared
+					' * @param reqLen length that will be scanned by the caller after the syntax is prepared. The prepareSyntax() automatically preloads this area into the syntax segment slot.
+					' * @return how many characters are in the preScan of the syntax beforethe reqPos
+					' */
 					prepareSyntax(slot : Slot, syntax : Syntax, leftSyntaxMark : SyntaxMark, reqPos : JavaPrimitiveTypes.int, reqLen : JavaPrimitiveTypes.int): JavaPrimitiveTypes.int
 					remove(offset : JavaPrimitiveTypes.int, len : JavaPrimitiveTypes.int): Netbeans_v1.0.x.javax.swing.undo.UndoableEdit
 					removeEdit(undoEdit : ModifyUndoEdit)
+					'/** 
+					' * This function is called after document removal to update marks. Event parameter contains removed chars and also how many lines was removed.
+					' */
 					removeUpdate(undoEdit : ModifyUndoEdit)
 					renderMarks(r : Renderer)
 					setDocument(doc : BaseDocument)
 					toString(): Netbeans_v1.0.x.java.lang.String
 					-update(remove : JavaPrimitiveTypes.boolean, undoEdit : ModifyUndoEdit)
+					'/** 
+					' * Update marks after insert/removal so that they are well evenly distributed. The method is not synchronized on mark renderer as all changes must be made under document being write-locked.
+					' */
 					-updateEvenly()
 				}
 				class SyntaxSeg {

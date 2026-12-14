@@ -1,0 +1,46 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				interface WardElement {
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthHealth_v2.2.java.lang.String
+				}
+				class BedEntry {
+					-value: JavaPrimitiveTypes.int
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthHealth_v2.2.java.lang.String
+				}
+				class PatientEntry {
+					-value: JavaPrimitiveTypes.int
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthHealth_v2.2.java.lang.String
+				}
+				class ReferralEntry {
+					-value: JavaPrimitiveTypes.int
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthHealth_v2.2.java.lang.String
+				}
+				class WardGroup {
+					-children: SynthHealth_v2.2.java.util.ArrayList
+					add(c : WardElement)
+					remove(c : WardElement)
+					getChild(i : JavaPrimitiveTypes.int): WardElement
+					getSize(): JavaPrimitiveTypes.int
+					getName(): SynthHealth_v2.2.java.lang.String
+				}
+				WardElement <|.. BedEntry
+				WardElement <|.. PatientEntry
+				WardElement <|.. ReferralEntry
+				WardElement <|.. WardGroup
+				JavaPrimitiveTypes.int "value" <-- BedEntry
+				JavaPrimitiveTypes.int "value" <-- PatientEntry
+				JavaPrimitiveTypes.int "value" <-- ReferralEntry
+				SynthHealth_v2.2.java.util.ArrayList "children" <-- WardGroup
+				PrescriptionHelper "prescriptionHelper" <-- ReferralEntry
+			}
+		}
+	}
+}
+@enduml

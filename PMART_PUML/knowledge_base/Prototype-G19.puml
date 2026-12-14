@@ -1,0 +1,45 @@
+@startuml
+'Design pattern Prototype
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: prototype
+				abstract class TicketItem {
+					clone(): SynthTravel_v2.4.java.lang.Object
+					prepare()
+					#ticketId: JavaPrimitiveTypes.int
+				}
+				'DP role: concretePrototype
+				class LegacyTicketItem {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> LegacyTicketItem(other : LegacyTicketItem)
+					clone(): SynthTravel_v2.4.java.lang.Object
+					render()
+				}
+				'DP role: concretePrototype
+				class CachedTicketItem {
+					-level: JavaPrimitiveTypes.int
+					<<Create>> CachedTicketItem(other : CachedTicketItem)
+					clone(): SynthTravel_v2.4.java.lang.Object
+					publish()
+				}
+				'DP role: client
+				class TicketCatalog {
+					-prototypes: SynthTravel_v2.4.java.util.HashMap
+					register(key : SynthTravel_v2.4.java.lang.String, p : TicketItem)
+					create(key : SynthTravel_v2.4.java.lang.String): TicketItem
+				}
+				SynthTravel_v2.4.java.lang.Cloneable <|.. TicketItem
+				TicketItem <|-- LegacyTicketItem
+				TicketItem <|-- CachedTicketItem
+				JavaPrimitiveTypes.int "ticketId" <-- TicketItem
+				JavaPrimitiveTypes.int "level" <-- LegacyTicketItem
+				JavaPrimitiveTypes.int "level" <-- CachedTicketItem
+				SynthTravel_v2.4.java.util.HashMap "prototypes" <-- TicketCatalog
+				TicketItem "defaultPrototype" <-- TicketCatalog
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+'Design pattern Observer
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: observer
+				interface FineObserver {
+					fineChanged(source : SynthLibrary_v3.1.java.lang.Object)
+				}
+				'DP role: subject
+				abstract class FinePublisher {
+					-observers: SynthLibrary_v3.1.java.util.ArrayList
+					attach(o : FineObserver)
+					detach(o : FineObserver)
+					#notifyObservers()
+				}
+				'DP role: concreteSubject
+				class LocalFinePublisher {
+					-state: SynthLibrary_v3.1.java.lang.Object
+					setFine(v : SynthLibrary_v3.1.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class FineBadge {
+					fineChanged(source : SynthLibrary_v3.1.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class FineDashboard {
+					fineChanged(source : SynthLibrary_v3.1.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class FineLog {
+					fineChanged(source : SynthLibrary_v3.1.java.lang.Object)
+				}
+				FinePublisher <|-- LocalFinePublisher
+				FineObserver <|.. FineBadge
+				FineObserver <|.. FineDashboard
+				FineObserver <|.. FineLog
+				SynthLibrary_v3.1.java.util.ArrayList "observers" <-- FinePublisher
+				SynthLibrary_v3.1.java.lang.Object "state" <-- LocalFinePublisher
+			}
+		}
+	}
+}
+@enduml

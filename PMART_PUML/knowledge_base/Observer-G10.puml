@@ -1,0 +1,40 @@
+@startuml
+'Design pattern Observer
+package "SynthSensor v1.5" as SynthSensor_v1.5 {
+	package iot {
+		package synthsensor {
+			package hub {
+				'DP role: observer
+				interface SensorObserver {
+					onChange(source : SynthSensor_v1.5.java.lang.Object)
+				}
+				'DP role: subject
+				class SensorPublisher {
+					-observers: SynthSensor_v1.5.java.util.ArrayList
+					attach(o : SensorObserver)
+					detach(o : SensorObserver)
+					#notifyObservers()
+					setSensor(v : SynthSensor_v1.5.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class SensorLog {
+					onChange(source : SynthSensor_v1.5.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class SensorChart {
+					onChange(source : SynthSensor_v1.5.java.lang.Object)
+					setName(name : SynthSensor_v1.5.java.lang.String)
+				}
+				'DP role: concreteObserver
+				class SensorExporter {
+					onChange(source : SynthSensor_v1.5.java.lang.Object)
+				}
+				SensorObserver <|.. SensorLog
+				SensorObserver <|.. SensorChart
+				SensorObserver <|.. SensorExporter
+				SynthSensor_v1.5.java.util.ArrayList "observers" <-- SensorPublisher
+			}
+		}
+	}
+}
+@enduml

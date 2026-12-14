@@ -1,0 +1,43 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				abstract class StormModule {
+					#current: StormHandler
+					<<Create>> StormModule()
+					#makeStormHandler(): StormHandler
+					resolveStorm(id : SynthWeather_v0.3.java.lang.String)
+					isReady(): JavaPrimitiveTypes.boolean
+				}
+				abstract class StormHandler {
+					sync()
+					close()
+				}
+				class RemoteStormModule {
+					<<Create>> RemoteStormModule()
+					#makeStormHandler(): StormHandler
+				}
+				class RemoteStormHandler {
+					resolve()
+					close()
+				}
+				class AdvancedStormModule {
+					<<Create>> AdvancedStormModule()
+					#makeStormHandler(): StormHandler
+				}
+				class AdvancedStormHandler {
+					sync()
+					close()
+				}
+				StormModule <|-- RemoteStormModule
+				StormHandler <|-- RemoteStormHandler
+				StormModule <|-- AdvancedStormModule
+				StormHandler <|-- AdvancedStormHandler
+				StormHandler "current" <-- StormModule
+				SatelliteHelper <|-- CachedSatelliteHelper
+			}
+		}
+	}
+}
+@enduml

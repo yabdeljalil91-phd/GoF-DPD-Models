@@ -1,0 +1,48 @@
+@startuml
+'Design pattern Factory Method
+package "SynthChat v0.7" as SynthChat_v0.7 {
+	package im {
+		package synthchat {
+			package server {
+				'DP role: creator
+				abstract class MentionModule {
+					#current: MentionRenderer
+					<<Create>> MentionModule()
+					#newMentionRenderer(): MentionRenderer
+					syncMention(id : SynthChat_v0.7.java.lang.String)
+				}
+				'DP role: product
+				abstract class MentionRenderer {
+					schedule()
+					close()
+				}
+				'DP role: concreteCreator
+				class LegacyMentionModule {
+					<<Create>> LegacyMentionModule()
+					#newMentionRenderer(): MentionRenderer
+				}
+				'DP role: concreteProduct
+				class LegacyMentionRenderer {
+					process()
+					close()
+				}
+				'DP role: concreteCreator
+				class DailyMentionModule {
+					<<Create>> DailyMentionModule()
+					#newMentionRenderer(): MentionRenderer
+				}
+				'DP role: concreteProduct
+				class DailyMentionRenderer {
+					publish()
+					close()
+				}
+				MentionModule <|-- LegacyMentionModule
+				MentionRenderer <|-- LegacyMentionRenderer
+				MentionModule <|-- DailyMentionModule
+				MentionRenderer <|-- DailyMentionRenderer
+				MentionRenderer "current" <-- MentionModule
+			}
+		}
+	}
+}
+@enduml

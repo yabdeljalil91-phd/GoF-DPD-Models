@@ -1,0 +1,58 @@
+@startuml
+'Design pattern Command
+package "SynthNet v1.3" as SynthNet_v1.3 {
+	package io {
+		package synthnet {
+			package transport {
+				'DP role: command
+				abstract class HeaderCommand {
+					execute()
+				}
+				'DP role: concreteCommand
+				class AddHeaderCommand {
+					-receiver: HeaderRepository
+					<<Create>> AddHeaderCommand(r : HeaderRepository)
+					execute()
+				}
+				'DP role: concreteCommand
+				class MoveHeaderCommand {
+					-receiver: HeaderRepository
+					<<Create>> MoveHeaderCommand(r : HeaderRepository)
+					execute()
+				}
+				'DP role: concreteCommand
+				class RenameHeaderCommand {
+					-receiver: HeaderRepository
+					<<Create>> RenameHeaderCommand(r : HeaderRepository)
+					execute()
+				}
+				'DP role: concreteCommand
+				class MergeHeaderCommand {
+					-receiver: HeaderRepository
+					<<Create>> MergeHeaderCommand(r : HeaderRepository)
+					execute()
+				}
+				'DP role: receiver
+				class HeaderRepository {
+					syncHeader(id : SynthNet_v1.3.java.lang.String)
+					compute()
+				}
+				'DP role: invoker
+				class HeaderScheduler {
+					-pending: SynthNet_v1.3.java.util.ArrayList
+					run(c : HeaderCommand)
+				}
+				HeaderCommand <|-- AddHeaderCommand
+				HeaderCommand <|-- MoveHeaderCommand
+				HeaderCommand <|-- RenameHeaderCommand
+				HeaderCommand <|-- MergeHeaderCommand
+				HeaderRepository "receiver" <-- AddHeaderCommand
+				HeaderRepository "receiver" <-- MoveHeaderCommand
+				HeaderRepository "receiver" <-- RenameHeaderCommand
+				HeaderRepository "receiver" <-- MergeHeaderCommand
+				SynthNet_v1.3.java.util.ArrayList "pending" <-- HeaderScheduler
+			}
+		}
+	}
+}
+@enduml

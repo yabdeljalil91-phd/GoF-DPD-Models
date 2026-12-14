@@ -1,0 +1,36 @@
+@startuml
+'Design pattern Adapter
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: client
+				class BranchMonitor {
+					-listeners: SynthLibrary_v3.1.java.util.Vector
+					addBranchListener(l : BranchListener)
+					removeBranchListener(l : BranchListener)
+					#fireChanged()
+				}
+				'DP role: target
+				interface BranchListener {
+					branchChanged(e : BranchEvent)
+					branchRemoved(e : BranchEvent)
+					branchAdded(e : BranchEvent)
+					branchOpened(e : BranchEvent)
+				}
+				'DP role: adapter
+				class BranchAdapter {
+					<<Create>> BranchAdapter()
+					branchChanged(e : BranchEvent)
+					branchRemoved(e : BranchEvent)
+					branchAdded(e : BranchEvent)
+					branchOpened(e : BranchEvent)
+				}
+				SynthLibrary_v3.1.java.util.EventListener <|-- BranchListener
+				BranchListener <|.. BranchAdapter
+				SynthLibrary_v3.1.java.util.Vector "listeners" <-- BranchMonitor
+			}
+		}
+	}
+}
+@enduml

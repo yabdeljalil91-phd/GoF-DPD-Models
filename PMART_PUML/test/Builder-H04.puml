@@ -1,0 +1,58 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				interface RegionDocumentAssembler {
+					buildIndex()
+					buildBody()
+					getResult(): RegionDocument
+				}
+				class BasicRegionDocumentAssembler {
+					-buffer: SynthWeather_v0.3.java.lang.String
+					<<Create>> BasicRegionDocumentAssembler()
+					buildIndex()
+					buildBody()
+					getResult(): RegionDocument
+				}
+				class CompactRegionDocumentAssembler {
+					-buffer: SynthWeather_v0.3.java.lang.String
+					<<Create>> CompactRegionDocumentAssembler()
+					buildIndex()
+					buildBody()
+					getResult(): RegionDocument
+				}
+				class SecureRegionDocumentAssembler {
+					-buffer: SynthWeather_v0.3.java.lang.String
+					<<Create>> SecureRegionDocumentAssembler()
+					buildIndex()
+					buildBody()
+					getResult(): RegionDocument
+				}
+				class RegionDocument {
+					-content: SynthWeather_v0.3.java.lang.String
+					<<Create>> RegionDocument(content : SynthWeather_v0.3.java.lang.String)
+					getContent(): SynthWeather_v0.3.java.lang.String
+				}
+				class RegionDocumentDirector {
+					-builder: RegionDocumentAssembler
+					<<Create>> RegionDocumentDirector(builder : RegionDocumentAssembler)
+					construct(): RegionDocument
+				}
+				RegionDocumentAssembler <|.. BasicRegionDocumentAssembler
+				RegionDocumentAssembler <|.. CompactRegionDocumentAssembler
+				RegionDocumentAssembler <|.. SecureRegionDocumentAssembler
+				SynthWeather_v0.3.java.lang.String "buffer" <-- BasicRegionDocumentAssembler
+				SynthWeather_v0.3.java.lang.String "buffer" <-- CompactRegionDocumentAssembler
+				SynthWeather_v0.3.java.lang.String "buffer" <-- SecureRegionDocumentAssembler
+				SynthWeather_v0.3.java.lang.String "content" <-- RegionDocument
+				RegionDocumentAssembler "builder" <-- RegionDocumentDirector
+				SatelliteLogger <|-- BasicSatelliteLogger
+				WindConfig <|-- DailyWindConfig
+				SampleConfig "sampleConfig" <-- RegionDocumentDirector
+				StormPanel "stormPanel" <-- SecureRegionDocumentAssembler
+			}
+		}
+	}
+}
+@enduml

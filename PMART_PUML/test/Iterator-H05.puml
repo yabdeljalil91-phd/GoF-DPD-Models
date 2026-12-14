@@ -1,0 +1,41 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				interface StemIterator {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Stem
+					reset()
+				}
+				interface StemSet {
+					createIterator(): StemIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				class BatchStemSet {
+					-items: Stem [*]
+					-count: JavaPrimitiveTypes.int
+					createIterator(): StemIterator
+					size(): JavaPrimitiveTypes.int
+				}
+				class BatchStemSetIterator {
+					-source: BatchStemSet
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Stem
+					reset()
+				}
+				StemIterator <|.. BatchStemSetIterator
+				StemSet <|.. BatchStemSet
+				Stem "items 0..*" <-- BatchStemSet
+				JavaPrimitiveTypes.int "count" <-- BatchStemSet
+				BatchStemSet "source" <-- BatchStemSetIterator
+				JavaPrimitiveTypes.int "position" <-- BatchStemSetIterator
+				InstrumentConfig <|-- DefaultInstrumentConfig
+				StemIterator "stemIterator" <-- EffectHelper
+				BusConfig "busConfig" <-- BatchStemSetIterator
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,56 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				abstract class CardWorkflow {
+					#current: CardExporter
+					<<Create>> CardWorkflow()
+					#buildCardExporter(): CardExporter
+					validateCard(id : SynthBank_v3.0.java.lang.String)
+				}
+				interface CardExporter {
+					import()
+					close()
+				}
+				class WeightedCardWorkflow {
+					<<Create>> WeightedCardWorkflow()
+					#buildCardExporter(): CardExporter
+				}
+				class WeightedCardExporter {
+					schedule()
+					close()
+					setName(name : SynthBank_v3.0.java.lang.String)
+				}
+				class RemoteCardWorkflow {
+					<<Create>> RemoteCardWorkflow()
+					#buildCardExporter(): CardExporter
+				}
+				class RemoteCardExporter {
+					update()
+					close()
+					getLedgerCount(): JavaPrimitiveTypes.int
+				}
+				class NativeCardWorkflow {
+					<<Create>> NativeCardWorkflow()
+					#buildCardExporter(): CardExporter
+				}
+				class NativeCardExporter {
+					import()
+					close()
+				}
+				CardWorkflow <|-- WeightedCardWorkflow
+				CardExporter <|.. WeightedCardExporter
+				CardWorkflow <|-- RemoteCardWorkflow
+				CardExporter <|.. RemoteCardExporter
+				CardWorkflow <|-- NativeCardWorkflow
+				CardExporter <|.. NativeCardExporter
+				CardExporter "current" <-- CardWorkflow
+				CardExporter "cardExporter" <-- MortgagePanel
+				NativeCardExporter "nativeCardExporter" <-- DepositListener
+				RateLogger <|-- SimpleRateLogger
+			}
+		}
+	}
+}
+@enduml

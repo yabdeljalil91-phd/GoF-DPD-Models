@@ -1,0 +1,38 @@
+@startuml
+'Design pattern Strategy
+package "SynthMedia v2.1" as SynthMedia_v2.1 {
+	package org {
+		package synthmedia {
+			package player {
+				'DP role: context
+				class LibraryPlanner {
+					-strategy: LibraryScheme
+					<<Create>> LibraryPlanner(s : LibraryScheme)
+					setScheme(s : LibraryScheme)
+					importLibrary(input : SynthMedia_v2.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: strategy
+				interface LibraryScheme {
+					score(input : SynthMedia_v2.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class ScheduledLibraryScheme {
+					score(input : SynthMedia_v2.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class AdvancedLibraryScheme {
+					score(input : SynthMedia_v2.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class CompactLibraryScheme {
+					score(input : SynthMedia_v2.1.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				LibraryScheme <|.. ScheduledLibraryScheme
+				LibraryScheme <|.. AdvancedLibraryScheme
+				LibraryScheme <|.. CompactLibraryScheme
+				LibraryScheme "strategy" <-- LibraryPlanner
+			}
+		}
+	}
+}
+@enduml

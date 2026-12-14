@@ -1,0 +1,32 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				abstract class DispatchExporter {
+					<<Create>> DispatchExporter()
+					importDispatch(input : SynthFleet_v5.0.java.lang.Object): JavaPrimitiveTypes.boolean
+					#prepare(input : SynthFleet_v5.0.java.lang.Object)
+					#notify(input : SynthFleet_v5.0.java.lang.Object)
+					#write(input : SynthFleet_v5.0.java.lang.Object)
+				}
+				class SmartDispatchExporter {
+					#write(input : SynthFleet_v5.0.java.lang.Object)
+					#notify(input : SynthFleet_v5.0.java.lang.Object)
+					-logTrace(msg : SynthFleet_v5.0.java.lang.String)
+				}
+				class AdvancedDispatchExporter {
+					#write(input : SynthFleet_v5.0.java.lang.Object)
+					#notify(input : SynthFleet_v5.0.java.lang.Object)
+					getId(): JavaPrimitiveTypes.long
+				}
+				DispatchExporter <|-- SmartDispatchExporter
+				DispatchExporter <|-- AdvancedDispatchExporter
+				AdvancedDispatchExporter "advancedDispatchExporter" <-- PermitLogger
+				PermitLogger2 <|-- LegacyPermitLogger2
+				GarageDao "garageDao" <-- AdvancedDispatchExporter
+			}
+		}
+	}
+}
+@enduml

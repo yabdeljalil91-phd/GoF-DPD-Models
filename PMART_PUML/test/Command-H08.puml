@@ -1,0 +1,52 @@
+@startuml
+package "SynthBank v3.0" as SynthBank_v3.0 {
+	package com {
+		package synthbank {
+			package core {
+				abstract class DepositJob {
+					execute()
+					undo()
+				}
+				class CopyDepositJob {
+					-receiver: DepositRepository
+					<<Create>> CopyDepositJob(r : DepositRepository)
+					execute()
+					undo()
+				}
+				class MoveDepositJob {
+					-receiver: DepositRepository
+					<<Create>> MoveDepositJob(r : DepositRepository)
+					execute()
+					undo()
+				}
+				class RenameDepositJob {
+					-receiver: DepositRepository
+					<<Create>> RenameDepositJob(r : DepositRepository)
+					execute()
+					undo()
+				}
+				class DepositRepository {
+					computeDeposit(id : SynthBank_v3.0.java.lang.String)
+					refresh()
+				}
+				class DepositMenu {
+					-history: SynthBank_v3.0.java.util.Stack
+					run(c : DepositJob)
+					undoLast()
+				}
+				DepositJob <|-- CopyDepositJob
+				DepositJob <|-- MoveDepositJob
+				DepositJob <|-- RenameDepositJob
+				DepositRepository "receiver" <-- CopyDepositJob
+				DepositRepository "receiver" <-- MoveDepositJob
+				DepositRepository "receiver" <-- RenameDepositJob
+				SynthBank_v3.0.java.util.Stack "history" <-- DepositMenu
+				LedgerUtil <|-- NativeLedgerUtil
+				LedgerEvent <|-- LegacyLedgerEvent
+				DepositMenu "depositMenu" <-- CardConfig
+				TransferUtil "transferUtil" <-- DepositJob
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				interface BuildWalker {
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Build
+					reset()
+				}
+				interface BuildArchive {
+					createWalker(): BuildWalker
+					size(): JavaPrimitiveTypes.int
+				}
+				class AsyncBuildArchive {
+					-items: Build [*]
+					-count: JavaPrimitiveTypes.int
+					createWalker(): BuildWalker
+					size(): JavaPrimitiveTypes.int
+				}
+				class AsyncBuildArchiveWalker {
+					-source: AsyncBuildArchive
+					-position: JavaPrimitiveTypes.int
+					hasNext(): JavaPrimitiveTypes.boolean
+					next(): Build
+					reset()
+				}
+				BuildWalker <|.. AsyncBuildArchiveWalker
+				BuildArchive <|.. AsyncBuildArchive
+				Build "items 0..*" <-- AsyncBuildArchive
+				JavaPrimitiveTypes.int "count" <-- AsyncBuildArchive
+				AsyncBuildArchive "source" <-- AsyncBuildArchiveWalker
+				JavaPrimitiveTypes.int "position" <-- AsyncBuildArchiveWalker
+				AsyncBuildArchiveWalker "asyncBuildArchiveWalker" <-- BufferPanel
+				AsyncBuildArchiveWalker "asyncBuildArchiveWalker" <-- BreakpointDao
+				SnippetListener <|-- LocalSnippetListener
+				SnippetLogger "snippetLogger" <-- AsyncBuildArchiveWalker
+			}
+		}
+	}
+}
+@enduml

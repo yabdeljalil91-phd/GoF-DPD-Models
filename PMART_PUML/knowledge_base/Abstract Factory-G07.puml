@@ -1,0 +1,76 @@
+@startuml
+'Design pattern Abstract Factory
+package "SynthLibrary v3.1" as SynthLibrary_v3.1 {
+	package org {
+		package synthlibrary {
+			package circulation {
+				'DP role: abstractFactory
+				interface VolumeFactory {
+					createBranch(): BranchView
+					createReservation(): ReservationView
+				}
+				'DP role: abstractProduct
+				interface BranchView {
+					check()
+					getBranch(): SynthLibrary_v3.1.java.lang.Object
+				}
+				'DP role: abstractProduct
+				interface ReservationView {
+					update()
+					getReservation(): SynthLibrary_v3.1.java.lang.Object
+				}
+				'DP role: concreteFactory
+				class RemoteVolumeFactory {
+					<<Create>> RemoteVolumeFactory()
+					createBranch(): BranchView
+					createReservation(): ReservationView
+				}
+				'DP role: product
+				class RemoteBranchView {
+					<<Create>> RemoteBranchView()
+					compute()
+					getBranch(): SynthLibrary_v3.1.java.lang.Object
+				}
+				'DP role: product
+				class RemoteReservationView {
+					<<Create>> RemoteReservationView()
+					process()
+					getReservation(): SynthLibrary_v3.1.java.lang.Object
+				}
+				'DP role: concreteFactory
+				class SmartVolumeFactory {
+					<<Create>> SmartVolumeFactory()
+					createBranch(): BranchView
+					createReservation(): ReservationView
+				}
+				'DP role: product
+				class SmartBranchView {
+					<<Create>> SmartBranchView()
+					sync()
+					getBranch(): SynthLibrary_v3.1.java.lang.Object
+				}
+				'DP role: product
+				class SmartReservationView {
+					<<Create>> SmartReservationView()
+					publish()
+					getReservation(): SynthLibrary_v3.1.java.lang.Object
+					getId(): JavaPrimitiveTypes.long
+				}
+				'DP role: client
+				class ReservationController {
+					-factory: VolumeFactory
+					<<Create>> ReservationController(factory : VolumeFactory)
+					build(): BranchView
+				}
+				VolumeFactory <|.. RemoteVolumeFactory
+				BranchView <|.. RemoteBranchView
+				ReservationView <|.. RemoteReservationView
+				VolumeFactory <|.. SmartVolumeFactory
+				BranchView <|.. SmartBranchView
+				ReservationView <|.. SmartReservationView
+				VolumeFactory "factory" <-- ReservationController
+			}
+		}
+	}
+}
+@enduml

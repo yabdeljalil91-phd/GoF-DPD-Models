@@ -1,0 +1,48 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				interface MarkerReportBuilder {
+					buildBody()
+					buildTotals()
+					getResult(): MarkerReport
+				}
+				class LocalMarkerReportBuilder {
+					-buffer: SynthIDE_v1.1.java.lang.String
+					<<Create>> LocalMarkerReportBuilder()
+					buildBody()
+					buildTotals()
+					getResult(): MarkerReport
+				}
+				class LinearMarkerReportBuilder {
+					-buffer: SynthIDE_v1.1.java.lang.String
+					<<Create>> LinearMarkerReportBuilder()
+					buildBody()
+					buildTotals()
+					getResult(): MarkerReport
+				}
+				class MarkerReport {
+					-content: SynthIDE_v1.1.java.lang.String
+					<<Create>> MarkerReport(content : SynthIDE_v1.1.java.lang.String)
+					getContent(): SynthIDE_v1.1.java.lang.String
+				}
+				class MarkerReportGenerator {
+					-builder: MarkerReportBuilder
+					<<Create>> MarkerReportGenerator(builder : MarkerReportBuilder)
+					construct(): MarkerReport
+				}
+				MarkerReportBuilder <|.. LocalMarkerReportBuilder
+				MarkerReportBuilder <|.. LinearMarkerReportBuilder
+				SynthIDE_v1.1.java.lang.String "buffer" <-- LocalMarkerReportBuilder
+				SynthIDE_v1.1.java.lang.String "buffer" <-- LinearMarkerReportBuilder
+				SynthIDE_v1.1.java.lang.String "content" <-- MarkerReport
+				MarkerReportBuilder "builder" <-- MarkerReportGenerator
+				LocalMarkerReportBuilder "localMarkerReportBuilder" <-- BuildUtil
+				MarkerReportBuilder "markerReportBuilder" <-- RefactoringEvent
+				LocalMarkerReportBuilder "localMarkerReportBuilder" <-- BufferListener
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,50 @@
+@startuml
+'Design pattern Command
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: command
+				abstract class HotelCommand {
+					execute()
+				}
+				'DP role: concreteCommand
+				class ClearHotelCommand {
+					-receiver: HotelEngine
+					<<Create>> ClearHotelCommand(r : HotelEngine)
+					execute()
+				}
+				'DP role: concreteCommand
+				class RenameHotelCommand {
+					-receiver: HotelEngine
+					<<Create>> RenameHotelCommand(r : HotelEngine)
+					execute()
+				}
+				'DP role: concreteCommand
+				class RemoveHotelCommand {
+					-receiver: HotelEngine
+					<<Create>> RemoveHotelCommand(r : HotelEngine)
+					execute()
+				}
+				'DP role: receiver
+				class HotelEngine {
+					saveHotel(id : SynthTravel_v2.4.java.lang.String)
+					import()
+				}
+				'DP role: invoker
+				class HotelToolbar {
+					-pending: SynthTravel_v2.4.java.util.ArrayList
+					run(c : HotelCommand)
+				}
+				HotelCommand <|-- ClearHotelCommand
+				HotelCommand <|-- RenameHotelCommand
+				HotelCommand <|-- RemoveHotelCommand
+				HotelEngine "receiver" <-- ClearHotelCommand
+				HotelEngine "receiver" <-- RenameHotelCommand
+				HotelEngine "receiver" <-- RemoveHotelCommand
+				SynthTravel_v2.4.java.util.ArrayList "pending" <-- HotelToolbar
+			}
+		}
+	}
+}
+@enduml

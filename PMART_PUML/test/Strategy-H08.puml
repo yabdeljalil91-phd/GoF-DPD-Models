@@ -1,0 +1,31 @@
+@startuml
+package "SynthWeather v0.3" as SynthWeather_v0.3 {
+	package net {
+		package synthweather {
+			package observ {
+				class SampleRanker {
+					-strategy: SampleAlgorithm
+					<<Create>> SampleRanker(s : SampleAlgorithm)
+					setAlgorithm(s : SampleAlgorithm)
+					checkSample(input : SynthWeather_v0.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				abstract class SampleAlgorithm {
+					calculate(input : SynthWeather_v0.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class ScheduledSampleAlgorithm {
+					calculate(input : SynthWeather_v0.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				class PremiumSampleAlgorithm {
+					calculate(input : SynthWeather_v0.3.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				SampleAlgorithm <|-- ScheduledSampleAlgorithm
+				SampleAlgorithm <|-- PremiumSampleAlgorithm
+				SampleAlgorithm "strategy" <-- SampleRanker
+				StationLogger <|-- DefaultStationLogger
+				SampleAlgorithm "sampleAlgorithm" <-- RegionListener
+				WindLogger <|-- LinearWindLogger
+			}
+		}
+	}
+}
+@enduml

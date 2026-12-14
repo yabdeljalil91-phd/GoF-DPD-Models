@@ -1,0 +1,42 @@
+@startuml
+'Design pattern Template Method
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: abstractClass
+				abstract class AbstractDeliveryImporter {
+					<<Create>> AbstractDeliveryImporter()
+					execute(input : SynthLogistics_v2.0.java.lang.Object): JavaPrimitiveTypes.boolean
+					#validate(input : SynthLogistics_v2.0.java.lang.Object)
+					#cleanup(input : SynthLogistics_v2.0.java.lang.Object)
+					#write(input : SynthLogistics_v2.0.java.lang.Object)
+					#notify(input : SynthLogistics_v2.0.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class AdvancedDeliveryImporter {
+					#validate(input : SynthLogistics_v2.0.java.lang.Object)
+					#cleanup(input : SynthLogistics_v2.0.java.lang.Object)
+				}
+				'DP role: concreteClass
+				class ScheduledDeliveryImporter {
+					#cleanup(input : SynthLogistics_v2.0.java.lang.Object)
+					#notify(input : SynthLogistics_v2.0.java.lang.Object)
+					setName(name : SynthLogistics_v2.0.java.lang.String)
+				}
+				'DP role: concreteClass
+				class DefaultDeliveryImporter {
+					#cleanup(input : SynthLogistics_v2.0.java.lang.Object)
+					#notify(input : SynthLogistics_v2.0.java.lang.Object)
+					#write(input : SynthLogistics_v2.0.java.lang.Object)
+					#validate(input : SynthLogistics_v2.0.java.lang.Object)
+					isValid(): JavaPrimitiveTypes.boolean
+				}
+				AbstractDeliveryImporter <|-- AdvancedDeliveryImporter
+				AbstractDeliveryImporter <|-- ScheduledDeliveryImporter
+				AbstractDeliveryImporter <|-- DefaultDeliveryImporter
+			}
+		}
+	}
+}
+@enduml

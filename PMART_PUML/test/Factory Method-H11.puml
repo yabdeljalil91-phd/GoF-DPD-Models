@@ -1,0 +1,44 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				abstract class TireWorkflow {
+					#current: TireParser
+					<<Create>> TireWorkflow()
+					#newTireParser(): TireParser
+					submitTire(id : SynthFleet_v5.0.java.lang.String)
+				}
+				interface TireParser {
+					schedule()
+					close()
+				}
+				class CompactTireWorkflow {
+					<<Create>> CompactTireWorkflow()
+					#newTireParser(): TireParser
+				}
+				class CompactTireParser {
+					refresh()
+					close()
+				}
+				class AdvancedTireWorkflow {
+					<<Create>> AdvancedTireWorkflow()
+					#newTireParser(): TireParser
+				}
+				class AdvancedTireParser {
+					merge()
+					close()
+				}
+				TireWorkflow <|-- CompactTireWorkflow
+				TireParser <|.. CompactTireParser
+				TireWorkflow <|-- AdvancedTireWorkflow
+				TireParser <|.. AdvancedTireParser
+				TireParser "current" <-- TireWorkflow
+				CompactTireWorkflow "compactTireWorkflow" <-- DriverUtil
+				TollLogger <|-- BatchTollLogger
+				TripLogger <|-- BasicTripLogger
+			}
+		}
+	}
+}
+@enduml

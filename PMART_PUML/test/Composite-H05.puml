@@ -1,0 +1,49 @@
+@startuml
+package "SynthStudio v1.0" as SynthStudio_v1.0 {
+	package audio {
+		package synthstudio {
+			package daw {
+				interface StemNode {
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthStudio_v1.0.java.lang.String
+				}
+				class SamplerItem {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthStudio_v1.0.java.lang.String
+				}
+				class BusLeaf {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthStudio_v1.0.java.lang.String
+				}
+				class ConsoleLeaf {
+					-value: JavaPrimitiveTypes.int
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthStudio_v1.0.java.lang.String
+				}
+				class StemComposite {
+					-children: SynthStudio_v1.0.java.util.ArrayList
+					add(c : StemNode)
+					remove(c : StemNode)
+					getChild(i : JavaPrimitiveTypes.int): StemNode
+					getTotal(): JavaPrimitiveTypes.int
+					getName(): SynthStudio_v1.0.java.lang.String
+				}
+				StemNode <|.. SamplerItem
+				StemNode <|.. BusLeaf
+				StemNode <|.. ConsoleLeaf
+				StemNode <|.. StemComposite
+				JavaPrimitiveTypes.int "value" <-- SamplerItem
+				JavaPrimitiveTypes.int "value" <-- BusLeaf
+				JavaPrimitiveTypes.int "value" <-- ConsoleLeaf
+				SynthStudio_v1.0.java.util.ArrayList "children" <-- StemComposite
+				ConsoleHelper <|-- DailyConsoleHelper
+				MixLogger "mixLogger" <-- BusLeaf
+				BusConfig "busConfig" <-- StemComposite
+				ConsoleListener <|-- RemoteConsoleListener
+			}
+		}
+	}
+}
+@enduml

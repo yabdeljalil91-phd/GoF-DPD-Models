@@ -1,0 +1,40 @@
+@startuml
+'Design pattern Observer
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: observer
+				interface ItineraryObserver {
+					onChange(source : SynthTravel_v2.4.java.lang.Object)
+				}
+				'DP role: subject
+				class ItineraryFeed {
+					-observers: SynthTravel_v2.4.java.util.Vector
+					attach(o : ItineraryObserver)
+					detach(o : ItineraryObserver)
+					#notifyObservers()
+					setItinerary(v : SynthTravel_v2.4.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class ItineraryCounter {
+					onChange(source : SynthTravel_v2.4.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class ItineraryChart {
+					onChange(source : SynthTravel_v2.4.java.lang.Object)
+				}
+				'DP role: concreteObserver
+				class ItineraryMailer {
+					onChange(source : SynthTravel_v2.4.java.lang.Object)
+					isEnabled(): JavaPrimitiveTypes.boolean
+				}
+				ItineraryObserver <|.. ItineraryCounter
+				ItineraryObserver <|.. ItineraryChart
+				ItineraryObserver <|.. ItineraryMailer
+				SynthTravel_v2.4.java.util.Vector "observers" <-- ItineraryFeed
+			}
+		}
+	}
+}
+@enduml

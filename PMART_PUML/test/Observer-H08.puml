@@ -1,0 +1,32 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				interface ReferralWatcher {
+					onChange(source : SynthHealth_v2.2.java.lang.Object)
+				}
+				class ReferralSubject {
+					-observers: SynthHealth_v2.2.java.util.ArrayList
+					attach(o : ReferralWatcher)
+					detach(o : ReferralWatcher)
+					#notifyObservers()
+					setReferral(v : SynthHealth_v2.2.java.lang.Object)
+				}
+				class ReferralLog {
+					onChange(source : SynthHealth_v2.2.java.lang.Object)
+				}
+				class ReferralMailer {
+					onChange(source : SynthHealth_v2.2.java.lang.Object)
+					getId(): JavaPrimitiveTypes.long
+				}
+				ReferralWatcher <|.. ReferralLog
+				ReferralWatcher <|.. ReferralMailer
+				SynthHealth_v2.2.java.util.ArrayList "observers" <-- ReferralSubject
+				ReferralMailer "referralMailer" <-- DiagnosisPanel
+				ReferralLog "referralLog" <-- AppointmentDao
+			}
+		}
+	}
+}
+@enduml

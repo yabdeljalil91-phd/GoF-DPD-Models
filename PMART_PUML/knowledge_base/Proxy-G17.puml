@@ -1,0 +1,34 @@
+@startuml
+'Design pattern Proxy
+package "SynthSensor v1.5" as SynthSensor_v1.5 {
+	package iot {
+		package synthsensor {
+			package hub {
+				'DP role: subject
+				interface SensorImage {
+					getSensor(id : SynthSensor_v1.5.java.lang.String): SynthSensor_v1.5.java.lang.Object
+					compute()
+				}
+				'DP role: realSubject
+				class RemoteSensorImage {
+					<<Create>> RemoteSensorImage()
+					getSensor(id : SynthSensor_v1.5.java.lang.String): SynthSensor_v1.5.java.lang.Object
+					compute()
+					isValid(): JavaPrimitiveTypes.boolean
+				}
+				'DP role: proxy
+				class LoggingSensorImageProxy {
+					-real: RemoteSensorImage
+					-log: SynthSensor_v1.5.java.util.ArrayList
+					getSensor(id : SynthSensor_v1.5.java.lang.String): SynthSensor_v1.5.java.lang.Object
+					compute()
+				}
+				SensorImage <|.. RemoteSensorImage
+				SensorImage <|.. LoggingSensorImageProxy
+				RemoteSensorImage "real" <-- LoggingSensorImageProxy
+				SynthSensor_v1.5.java.util.ArrayList "log" <-- LoggingSensorImageProxy
+			}
+		}
+	}
+}
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+package "SynthFleet v5.0" as SynthFleet_v5.0 {
+	package com {
+		package synthfleet {
+			package ops {
+				interface VehicleComponent {
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthFleet_v5.0.java.lang.String
+				}
+				class DriverEntry {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthFleet_v5.0.java.lang.String
+				}
+				class PermitLeaf {
+					-value: JavaPrimitiveTypes.int
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthFleet_v5.0.java.lang.String
+				}
+				class VehicleComposite {
+					-children: SynthFleet_v5.0.java.util.ArrayList
+					add(c : VehicleComponent)
+					remove(c : VehicleComponent)
+					getChild(i : JavaPrimitiveTypes.int): VehicleComponent
+					count(): JavaPrimitiveTypes.int
+					getName(): SynthFleet_v5.0.java.lang.String
+				}
+				VehicleComponent <|.. DriverEntry
+				VehicleComponent <|.. PermitLeaf
+				VehicleComponent <|.. VehicleComposite
+				JavaPrimitiveTypes.int "value" <-- DriverEntry
+				JavaPrimitiveTypes.int "value" <-- PermitLeaf
+				SynthFleet_v5.0.java.util.ArrayList "children" <-- VehicleComposite
+				VehicleComponent "vehicleComponent" <-- DispatchPanel
+			}
+		}
+	}
+}
+@enduml

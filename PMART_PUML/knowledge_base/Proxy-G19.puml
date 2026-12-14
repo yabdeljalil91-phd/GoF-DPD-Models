@@ -1,0 +1,39 @@
+@startuml
+'Design pattern Proxy
+package "SynthTravel v2.4" as SynthTravel_v2.4 {
+	package com {
+		package synthtravel {
+			package booking {
+				'DP role: subject
+				interface BookingLoader {
+					getBooking(id : SynthTravel_v2.4.java.lang.String): SynthTravel_v2.4.java.lang.Object
+					save()
+				}
+				'DP role: realSubject
+				class RealBookingLoader {
+					<<Create>> RealBookingLoader()
+					getBooking(id : SynthTravel_v2.4.java.lang.String): SynthTravel_v2.4.java.lang.Object
+					save()
+				}
+				'DP role: proxy
+				class LazyBookingLoaderStub {
+					-real: RealBookingLoader
+					-loaded: JavaPrimitiveTypes.boolean
+					getBooking(id : SynthTravel_v2.4.java.lang.String): SynthTravel_v2.4.java.lang.Object
+					save()
+				}
+				'DP role: client
+				class BookingViewer {
+					-service: BookingLoader
+					show()
+				}
+				BookingLoader <|.. RealBookingLoader
+				BookingLoader <|.. LazyBookingLoaderStub
+				RealBookingLoader "real" <-- LazyBookingLoaderStub
+				JavaPrimitiveTypes.boolean "loaded" <-- LazyBookingLoaderStub
+				BookingLoader "service" <-- BookingViewer
+			}
+		}
+	}
+}
+@enduml

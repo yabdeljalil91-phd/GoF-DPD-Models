@@ -1,0 +1,39 @@
+@startuml
+'Design pattern Proxy
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: subject
+				interface TruckLoader {
+					getTruck(id : SynthLogistics_v2.0.java.lang.String): SynthLogistics_v2.0.java.lang.Object
+					archive()
+				}
+				'DP role: realSubject
+				class RealTruckLoader {
+					<<Create>> RealTruckLoader()
+					getTruck(id : SynthLogistics_v2.0.java.lang.String): SynthLogistics_v2.0.java.lang.Object
+					archive()
+				}
+				'DP role: proxy
+				class CachingTruckLoader {
+					-real: RealTruckLoader
+					-cache: SynthLogistics_v2.0.java.util.HashMap
+					getTruck(id : SynthLogistics_v2.0.java.lang.String): SynthLogistics_v2.0.java.lang.Object
+					archive()
+				}
+				'DP role: client
+				class TruckClient {
+					-service: TruckLoader
+					show()
+				}
+				TruckLoader <|.. RealTruckLoader
+				TruckLoader <|.. CachingTruckLoader
+				RealTruckLoader "real" <-- CachingTruckLoader
+				SynthLogistics_v2.0.java.util.HashMap "cache" <-- CachingTruckLoader
+				TruckLoader "service" <-- TruckClient
+			}
+		}
+	}
+}
+@enduml

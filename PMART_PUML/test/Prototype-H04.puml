@@ -1,0 +1,49 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				interface ClassroomPrototype {
+					clone(): SynthSchool_v1.8.java.lang.Object
+					schedule()
+				}
+				class WeightedClassroomPrototype {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> WeightedClassroomPrototype(other : WeightedClassroomPrototype)
+					clone(): SynthSchool_v1.8.java.lang.Object
+					merge()
+				}
+				class CachedClassroomPrototype {
+					-size: JavaPrimitiveTypes.int
+					<<Create>> CachedClassroomPrototype(other : CachedClassroomPrototype)
+					clone(): SynthSchool_v1.8.java.lang.Object
+					prepare()
+				}
+				class BasicClassroomPrototype {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> BasicClassroomPrototype(other : BasicClassroomPrototype)
+					clone(): SynthSchool_v1.8.java.lang.Object
+					merge()
+				}
+				class ClassroomRegistry {
+					-prototypes: SynthSchool_v1.8.java.util.HashMap
+					register(key : SynthSchool_v1.8.java.lang.String, p : ClassroomPrototype)
+					create(key : SynthSchool_v1.8.java.lang.String): ClassroomPrototype
+				}
+				SynthSchool_v1.8.java.lang.Cloneable <|-- ClassroomPrototype
+				ClassroomPrototype <|.. WeightedClassroomPrototype
+				ClassroomPrototype <|.. CachedClassroomPrototype
+				ClassroomPrototype <|.. BasicClassroomPrototype
+				JavaPrimitiveTypes.int "color" <-- WeightedClassroomPrototype
+				JavaPrimitiveTypes.int "size" <-- CachedClassroomPrototype
+				JavaPrimitiveTypes.int "color" <-- BasicClassroomPrototype
+				SynthSchool_v1.8.java.util.HashMap "prototypes" <-- ClassroomRegistry
+				ClassroomRegistry "classroomRegistry" <-- SemesterLogger
+				SemesterConfig "semesterConfig" <-- ClassroomRegistry
+				ClassroomPrototype "classroomPrototype" <-- ClassroomHelper
+				SemesterRegistry "INSTANCE" <-- SemesterRegistry
+			}
+		}
+	}
+}
+@enduml

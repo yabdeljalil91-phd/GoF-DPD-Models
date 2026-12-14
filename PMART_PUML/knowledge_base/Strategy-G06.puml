@@ -1,0 +1,43 @@
+@startuml
+'Design pattern Strategy
+package "SynthLogistics v2.0" as SynthLogistics_v2.0 {
+	package com {
+		package synthlogistics {
+			package depot {
+				'DP role: context
+				class LaneCalculator {
+					-strategy: LanePolicy
+					<<Create>> LaneCalculator(s : LanePolicy)
+					setPolicy(s : LanePolicy)
+					loadLane(input : SynthLogistics_v2.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: strategy
+				interface LanePolicy {
+					score(input : SynthLogistics_v2.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class CachedLanePolicy {
+					score(input : SynthLogistics_v2.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class SmartLanePolicy {
+					score(input : SynthLogistics_v2.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class ManualLanePolicy {
+					score(input : SynthLogistics_v2.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				'DP role: concreteStrategy
+				class SimpleLanePolicy {
+					score(input : SynthLogistics_v2.0.java.lang.Object): JavaPrimitiveTypes.double
+				}
+				LanePolicy <|.. CachedLanePolicy
+				LanePolicy <|.. SmartLanePolicy
+				LanePolicy <|.. ManualLanePolicy
+				LanePolicy <|.. SimpleLanePolicy
+				LanePolicy "strategy" <-- LaneCalculator
+			}
+		}
+	}
+}
+@enduml

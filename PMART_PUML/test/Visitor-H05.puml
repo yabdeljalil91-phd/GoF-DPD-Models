@@ -1,0 +1,69 @@
+@startuml
+package "SynthIDE v1.1" as SynthIDE_v1.1 {
+	package dev {
+		package synthide {
+			package workspace {
+				interface SymbolInspector {
+					visitBufferNode(e : BufferNode)
+					visitBreakpointNode(e : BreakpointNode)
+					visitSnippetNode(e : SnippetNode)
+					visitPluginNode(e : PluginNode)
+				}
+				interface SymbolNode {
+					accept(v : SymbolInspector)
+				}
+				class ValidateSymbolInspector {
+					-result: SynthIDE_v1.1.java.lang.String
+					visitBufferNode(e : BufferNode)
+					visitBreakpointNode(e : BreakpointNode)
+					visitSnippetNode(e : SnippetNode)
+					visitPluginNode(e : PluginNode)
+				}
+				class PrintSymbolInspector {
+					-result: SynthIDE_v1.1.java.lang.String
+					visitBufferNode(e : BufferNode)
+					visitBreakpointNode(e : BreakpointNode)
+					visitSnippetNode(e : SnippetNode)
+					visitPluginNode(e : PluginNode)
+				}
+				class PriceSymbolInspector {
+					-result: SynthIDE_v1.1.java.lang.String
+					visitBufferNode(e : BufferNode)
+					visitBreakpointNode(e : BreakpointNode)
+					visitSnippetNode(e : SnippetNode)
+					visitPluginNode(e : PluginNode)
+				}
+				class BufferNode {
+					accept(v : SymbolInspector)
+					getBreakpoint(): SynthIDE_v1.1.java.lang.Object
+				}
+				class BreakpointNode {
+					accept(v : SymbolInspector)
+					getBreakpoint(): SynthIDE_v1.1.java.lang.Object
+				}
+				class SnippetNode {
+					accept(v : SymbolInspector)
+					getPlugin(): SynthIDE_v1.1.java.lang.Object
+				}
+				class PluginNode {
+					accept(v : SymbolInspector)
+					getPlugin(): SynthIDE_v1.1.java.lang.Object
+				}
+				SymbolInspector <|.. ValidateSymbolInspector
+				SymbolInspector <|.. PrintSymbolInspector
+				SymbolInspector <|.. PriceSymbolInspector
+				SymbolNode <|.. BufferNode
+				SymbolNode <|.. BreakpointNode
+				SymbolNode <|.. SnippetNode
+				SymbolNode <|.. PluginNode
+				SynthIDE_v1.1.java.lang.String "result" <-- ValidateSymbolInspector
+				SynthIDE_v1.1.java.lang.String "result" <-- PrintSymbolInspector
+				SynthIDE_v1.1.java.lang.String "result" <-- PriceSymbolInspector
+				SymbolNode "symbolNode" <-- RefactoringDao
+				PrintSymbolInspector "printSymbolInspector" <-- BufferDao
+				BufferNode "bufferNode" <-- RefactoringUtil
+			}
+		}
+	}
+}
+@enduml

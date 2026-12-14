@@ -1,0 +1,31 @@
+@startuml
+package "SynthHealth v2.2" as SynthHealth_v2.2 {
+	package org {
+		package synthhealth {
+			package clinic {
+				interface PrescriptionService {
+					getPrescription(id : SynthHealth_v2.2.java.lang.String): SynthHealth_v2.2.java.lang.Object
+					sync()
+				}
+				class DatabasePrescriptionService {
+					<<Create>> DatabasePrescriptionService()
+					getPrescription(id : SynthHealth_v2.2.java.lang.String): SynthHealth_v2.2.java.lang.Object
+					sync()
+				}
+				class LoggingPrescriptionServiceProxy {
+					-real: PrescriptionService
+					-log: SynthHealth_v2.2.java.util.ArrayList
+					getPrescription(id : SynthHealth_v2.2.java.lang.String): SynthHealth_v2.2.java.lang.Object
+					sync()
+				}
+				PrescriptionService <|.. DatabasePrescriptionService
+				PrescriptionService <|.. LoggingPrescriptionServiceProxy
+				PrescriptionService "real" <-- LoggingPrescriptionServiceProxy
+				SynthHealth_v2.2.java.util.ArrayList "log" <-- LoggingPrescriptionServiceProxy
+				LoggingPrescriptionServiceProxy "loggingPrescriptionServiceProxy" <-- PatientPanel
+				LoggingPrescriptionServiceProxy "loggingPrescriptionServiceProxy" <-- WardListener
+			}
+		}
+	}
+}
+@enduml

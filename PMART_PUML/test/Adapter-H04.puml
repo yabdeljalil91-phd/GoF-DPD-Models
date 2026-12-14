@@ -1,0 +1,32 @@
+@startuml
+package "SynthSchool v1.8" as SynthSchool_v1.8 {
+	package edu {
+		package synthschool {
+			package registry {
+				class TranscriptEditor {
+					-listeners: SynthSchool_v1.8.java.util.Vector
+					addTranscriptListener(l : TranscriptListener)
+					removeTranscriptListener(l : TranscriptListener)
+					#fireChanged()
+					getEnrollmentCount(): JavaPrimitiveTypes.int
+				}
+				interface TranscriptListener {
+					transcriptChanged(e : TranscriptEvent)
+					transcriptOpened(e : TranscriptEvent)
+				}
+				class TranscriptAdapter {
+					<<Create>> TranscriptAdapter()
+					transcriptChanged(e : TranscriptEvent)
+					transcriptOpened(e : TranscriptEvent)
+				}
+				SynthSchool_v1.8.java.util.EventListener <|-- TranscriptListener
+				TranscriptListener <|.. TranscriptAdapter
+				SynthSchool_v1.8.java.util.Vector "listeners" <-- TranscriptEditor
+				TranscriptEditor "transcriptEditor" <-- EnrollmentConfig
+				ExamUtil "examUtil" <-- TranscriptListener
+				TranscriptEditor "transcriptEditor" <-- ClassroomEvent
+			}
+		}
+	}
+}
+@enduml

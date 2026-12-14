@@ -1,0 +1,43 @@
+@startuml
+package "SynthGame v0.5" as SynthGame_v0.5 {
+	package org {
+		package synthgame {
+			package engine {
+				abstract class SpriteTemplate {
+					clone(): SynthGame_v0.5.java.lang.Object
+					process()
+					#spriteId: JavaPrimitiveTypes.int
+				}
+				class LegacySpriteTemplate {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> LegacySpriteTemplate(other : LegacySpriteTemplate)
+					clone(): SynthGame_v0.5.java.lang.Object
+					submit()
+				}
+				class AdvancedSpriteTemplate {
+					-color: JavaPrimitiveTypes.int
+					<<Create>> AdvancedSpriteTemplate(other : AdvancedSpriteTemplate)
+					clone(): SynthGame_v0.5.java.lang.Object
+					compute()
+				}
+				class SpriteRegistry {
+					-prototypes: SynthGame_v0.5.java.util.HashMap
+					register(key : SynthGame_v0.5.java.lang.String, p : SpriteTemplate)
+					create(key : SynthGame_v0.5.java.lang.String): SpriteTemplate
+				}
+				SynthGame_v0.5.java.lang.Cloneable <|.. SpriteTemplate
+				SpriteTemplate <|-- LegacySpriteTemplate
+				SpriteTemplate <|-- AdvancedSpriteTemplate
+				JavaPrimitiveTypes.int "spriteId" <-- SpriteTemplate
+				JavaPrimitiveTypes.int "color" <-- LegacySpriteTemplate
+				JavaPrimitiveTypes.int "color" <-- AdvancedSpriteTemplate
+				SynthGame_v0.5.java.util.HashMap "prototypes" <-- SpriteRegistry
+				QuestPanel <|-- DailyQuestPanel
+				SpellDao "spellDao" <-- SpriteRegistry
+				EnemyDao <|-- PortableEnemyDao
+				WeaponRegistry "INSTANCE" <-- WeaponRegistry
+			}
+		}
+	}
+}
+@enduml
