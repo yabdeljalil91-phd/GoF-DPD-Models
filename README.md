@@ -292,6 +292,8 @@ Binary detection of one pattern (`<pattern>` vs. `non…`) on `PMART_PUML/puml_t
 ├── scripts/
 │   ├── make_split_grouped.py             ← current grouped 70/30 split (run once)
 │   ├── make_split.py                     ← earlier split, kept for reference
+
+## 9. Contact : yassine.abdeljalil91@gmail.com
 │   ├── make_synthetic_puml.py            ← synthetic models
 │   └── synthetic_templates.py
 ├── outputs/                              ← created by the runs (not committed): one folder per notebook + caches
